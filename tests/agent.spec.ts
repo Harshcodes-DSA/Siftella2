@@ -1,0 +1,108 @@
+import {test,expect,type Page} from '@playwright/test'
+import {localPlan,inspect,validate} from '../src/agent/plan'
+import {samples} from '../src/imports/data'
+import {defaults} from '../src/cleaning/clean'
+
+const button=(page:Page,name:string)=>page.getByRole('button',{name,exact:true})
+async function send(page:Page,prompt:string){
+  await page.getByLabel('Message').fill(prompt)
+  await button(page,'Send').click()
+}
+test('offline multi-sheet analysis pauses, resumes, verifies, and stops',async({page})=>{
+  await page.goto('/')
+  await page.context().setOffline(true)
+  await button(page,'Analyze').click()
+  await button(page,'Send').click()
+  await button(page,'Pause').click()
+  await expect(button(page,'Resume')).toBeVisible()
+  await button(page,'Resume').click()
+  const result=page.locator('.live-results')
+  await expect(result).toContainText('4,830',{timeout:15000})
+  await expect(result).toContainText('425')
+  await expect(result).toContainText('2025-01')
+  await button(page,'Code').click()
+  await expect(page.locator('.live-code')).toContainText('SUM(amount)')
+  await expect(page.locator('.live-code')).not.toContainText('json.loads')
+  await send(page,'Compare sales and expenses by month')
+  await button(page,'Stop').click()
+  await expect(page.locator('.live')).toContainText('Stopped by you')
+  await button(page,'Edit question').click()
+  await expect(page.getByLabel('Message')).toHaveValue('Compare sales and expenses by month')
+})
+test('ranking from a real CSV, correction and mobile layout',async({page})=>{
+  await page.goto('/')
+  await page.getByLabel('Message').drop({files:'tests/fixtures/Monthly_Sales.csv'})
+  await page.getByLabel('Preview Monthly_Sales.csv').waitFor()
+  await button(page,'Analyze').click()
+  await send(page,'Top 3 months by total turnover')
+  await expect(page.locator('.live-results')).toContainText('70,000',{timeout:15000})
+  await expect(page.locator('.live')).toContainText('Retrying')
+  await expect(page.locator('.live-results tbody tr')).toHaveCount(3)
+  await expect(page.locator('.live-results tbody tr').first()).toContainText('21.88%')
+  await page.setViewportSize({width:390,height:844})
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390)
+  await send(page,'Median by Region')
+  await expect(page.getByRole('alert')).toContainText('different plan')
+})
+test('plan validation rejects raw code and invalid field references',()=>{
+  const sheets=samples.map(s=>inspect({file:s.name,table:s.tables[0],options:defaults(s.tables[0])}))
+  const [p]=localPlan('Total sales',sheets)
+  for(const change of [{op:'drop table cleaned'},{group:500},{limit:'1;import js'},{sheet:-1},{limit:100000}]){
+    expect(()=>validate({steps:[{...p,...change}]},sheets)).toThrow()
+  }
+})
+
+test('local model repairs an unsafe plan, respects privacy and never gets cell contents',async({page})=>{
+  const prompts:string[]=[]
+  await page.route('http://127.0.0.1:11434/api/**',route=>{
+    const endpoint=route.request().url().split('/').pop()
+    if(endpoint==='tags')return route.fulfill({json:{models:[{name:'test:local',size:42}]}})
+    if(endpoint==='show')return route.fulfill({json:{model_info:{'general.architecture':'qwen2'}}})
+    prompts.push(route.request().postData()!)
+    const step={sheet:0,group:0,metric:1,month:false,op:prompts.length===1?'exec':'avg',order:'top',limit:2}
+    return route.fulfill({json:{message:{content:JSON.stringify({steps:[step]})}}})
+  })
+  await page.goto('/')
+  await button(page,'Settings').click()
+  await page.getByLabel('Connect to Ollama').check()
+  await page.locator('.model-choice').filter({hasText:'test:local'}).click()
+  await button(page,'Done').click()
+  await page.getByLabel('Message').drop({files:'tests/fixtures/Monthly_Sales.csv'})
+  await page.getByLabel('Preview Monthly_Sales.csv').waitFor()
+  await button(page,'Analyze').click()
+  await page.getByLabel('Generate custom SQL').uncheck()
+  await send(page,'Which two calendar periods led on mean receipts?')
+  await expect(page.locator('.live-results')).toContainText('70,000',{timeout:12000})
+  expect(prompts).toHaveLength(2)
+  expect(prompts[1]).toContain('Invalid field')
+  expect(prompts[0]).not.toContain('January')
+  await button(page,'Settings').click()
+  await page.getByLabel('Dataset context').selectOption('none')
+  await button(page,'Done').click()
+  await send(page,'Total sales')
+  await expect(page.locator('.live-results')).toContainText('320,000',{timeout:12000})
+  expect(prompts).toHaveLength(2)
+})
+
+test('mistyped dates trigger a bounded execution retry and leave cleaning settings intact',async({page})=>{
+  await page.goto('/')
+  await button(page,'Data').click()
+  await page.getByLabel('Standardize dates').uncheck()
+  await page.getByLabel('Close',{exact:true}).click()
+  await button(page,'Analyze').click()
+  await send(page,'Total sales by month')
+  await expect(page.locator('.live-results')).toContainText('4,830',{timeout:12000})
+  await expect(page.locator('.live')).toContainText('Retrying SQL')
+  await button(page,'Data').click()
+  await expect(page.getByLabel('Standardize dates')).not.toBeChecked()
+})
+test('guided Python runs without SQL',async({page})=>{
+  await page.goto('/')
+  await button(page,'Analyze').click()
+  await button(page,'Python').click()
+  await button(page,'Send').click()
+  await expect(page.locator('.live-results')).toContainText('4,830',{timeout:15000})
+  await button(page,'Code').click()
+  await expect(page.locator('.live-code')).toContainText('json.loads')
+  await expect(page.locator('.live-code')).not.toContainText('analysis.sql')
+})

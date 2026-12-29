@@ -1,0 +1,399 @@
+{
+  "mode": "Scripted models, real browser workers. No live Ollama inference.",
+  "before": [
+    {
+      "lang": "SQL",
+      "q": "Sum Amount",
+      "calls": 1,
+      "rows": [
+        "9,007,199,254,740,992"
+      ],
+      "status": "Semantic verification incomplete · No follow-up result saved",
+      "cards": [
+        "SQL · Execution successful · Calculations agree · Numerical precision unverified · Approximate result · Semantic verification incomplete"
+      ],
+      "verified": false
+    },
+    {
+      "lang": "SQL",
+      "q": "Total Sales and count rows and average Sales where Region = East",
+      "calls": 1,
+      "rows": [
+        "5,6006933.33333"
+      ],
+      "status": "Semantic verification incomplete · No follow-up result saved",
+      "cards": [
+        "SQL · Execution successful · Calculations agree · Numerical precision unverified · Approximate result · Semantic verification incomplete"
+      ],
+      "verified": false
+    },
+    {
+      "lang": "Python",
+      "q": "Sum Amount",
+      "calls": 1,
+      "rows": [
+        "9007199254740993"
+      ],
+      "status": "Analysis complete",
+      "cards": [
+        "Python · Execution successful · Calculations agree · Verified · Checked against cleaned data · Exact arithmetic via signed decimal chunks"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "Python",
+      "q": "Double that",
+      "calls": 1,
+      "rows": [
+        "18,014,398,509,481,984",
+        "2"
+      ],
+      "status": "Semantic verification incomplete · No follow-up result saved",
+      "cards": [
+        "Python · Execution successful · Calculations agree · Numerical precision unverified · Approximate result · Semantic verification incomplete"
+      ],
+      "verified": false
+    },
+    {
+      "lang": "Python",
+      "q": "Total Sales and count rows and average Sales where Region = East",
+      "calls": 1,
+      "rows": [
+        "5,6006933.33333"
+      ],
+      "status": "Semantic verification incomplete · No follow-up result saved",
+      "cards": [
+        "Python · Execution successful · Calculations agree · Numerical precision unverified · Approximate result · Semantic verification incomplete"
+      ],
+      "verified": false
+    }
+  ],
+  "after": [
+    {
+      "lang": "SQL",
+      "q": "Sum Amount",
+      "calls": 1,
+      "rows": [
+        "9007199254740993"
+      ],
+      "status": "Analysis complete",
+      "cards": [
+        "SQL · Execution successful · Calculations agree · Verified · Checked against cleaned data · Exact arithmetic via signed decimal chunks"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "SQL",
+      "q": "Double that",
+      "calls": 2,
+      "rows": [
+        "18014398509481986"
+      ],
+      "status": "Analysis complete",
+      "cards": [
+        "SQL · Execution successful · Calculations agree · Verified · Checked against previous result · Exact arithmetic via signed decimal chunks"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "SQL",
+      "q": "Sum Amount",
+      "calls": 1,
+      "rows": [
+        "9007199254740993"
+      ],
+      "status": "Analysis complete",
+      "cards": [
+        "SQL · Execution successful · Calculations agree · Verified · Checked against cleaned data · Exact arithmetic via signed decimal chunks"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "SQL",
+      "q": "Multiply the previous verified total result by 2. Use the previous analysis result, not the original dataset. Return a single numerical value.",
+      "calls": 2,
+      "rows": [
+        "18014398509481986"
+      ],
+      "status": "Analysis complete",
+      "cards": [
+        "SQL · Execution successful · Calculations agree · Verified · Checked against previous result · Exact arithmetic via signed decimal chunks"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "SQL",
+      "q": "Total Sales and count rows and average Sales where Region = East",
+      "calls": 1,
+      "rows": [
+        "5,6006933.33333"
+      ],
+      "status": "Semantic verification incomplete · No follow-up result saved",
+      "cards": [
+        "SQL · Execution successful · Calculations agree · Metric comparisons against source rows · Semantic verification incomplete"
+      ],
+      "verified": false
+    },
+    {
+      "lang": "SQL",
+      "q": "Double that",
+      "calls": 1,
+      "rows": [],
+      "status": "Verification failed · Analysis stopped",
+      "cards": [],
+      "verified": false
+    },
+    {
+      "lang": "SQL",
+      "q": "Multiply the previous verified total result by 2. Use the previous analysis result, not the original dataset. Return a single numerical value.",
+      "calls": 1,
+      "rows": [],
+      "status": "Verification failed · Analysis stopped",
+      "cards": [],
+      "verified": false
+    },
+    {
+      "lang": "Python",
+      "q": "Sum Amount",
+      "calls": 1,
+      "rows": [
+        "9007199254740993"
+      ],
+      "status": "Analysis complete",
+      "cards": [
+        "Python · Execution successful · Calculations agree · Verified · Checked against cleaned data · Exact arithmetic via signed decimal chunks"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "Python",
+      "q": "Double that",
+      "calls": 2,
+      "rows": [
+        "18014398509481986"
+      ],
+      "status": "Analysis complete",
+      "cards": [
+        "Python · Execution successful · Calculations agree · Verified · Checked against previous result · Exact arithmetic via signed decimal chunks"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "Python",
+      "q": "Sum Amount",
+      "calls": 1,
+      "rows": [
+        "9007199254740993"
+      ],
+      "status": "Analysis complete",
+      "cards": [
+        "Python · Execution successful · Calculations agree · Verified · Checked against cleaned data · Exact arithmetic via signed decimal chunks"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "Python",
+      "q": "Multiply the previous verified total result by 2. Use the previous analysis result, not the original dataset. Return a single numerical value.",
+      "calls": 2,
+      "rows": [
+        "18014398509481986"
+      ],
+      "status": "Analysis complete",
+      "cards": [
+        "Python · Execution successful · Calculations agree · Verified · Checked against previous result · Exact arithmetic via signed decimal chunks"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "Python",
+      "q": "Total Sales and count rows and average Sales where Region = East",
+      "calls": 1,
+      "rows": [
+        "5,6006933.33333"
+      ],
+      "status": "Semantic verification incomplete · No follow-up result saved",
+      "cards": [
+        "Python · Execution successful · Calculations agree · Metric comparisons against source rows · Semantic verification incomplete"
+      ],
+      "verified": false
+    },
+    {
+      "lang": "Python",
+      "q": "Double that",
+      "calls": 1,
+      "rows": [],
+      "status": "Verification failed · Analysis stopped",
+      "cards": [],
+      "verified": false
+    },
+    {
+      "lang": "Python",
+      "q": "Multiply the previous verified total result by 2. Use the previous analysis result, not the original dataset. Return a single numerical value.",
+      "calls": 1,
+      "rows": [],
+      "status": "Verification failed · Analysis stopped",
+      "cards": [],
+      "verified": false
+    }
+  ],
+  "passed": [
+    "✓    1 tests/acceptance.spec.ts:37:1 › scalar routing and superficial metrics (81ms)",
+    "✓    2 tests/acceptance.spec.ts:48:2 › SQL live sum and scalar recovery (17.4s)",
+    "✓    3 tests/acceptance.spec.ts:62:2 › SQL independent metrics, ambiguous reference and changed data (11.3s)",
+    "✓    4 tests/acceptance.spec.ts:48:2 › Python live sum and scalar recovery (14.4s)",
+    "✓    5 tests/acceptance.spec.ts:62:2 › Python independent metrics, ambiguous reference and changed data (9.9s)",
+    "✓    6 tests/acceptance.spec.ts:86:1 › fronted filter, independent exact metric and shape rejection (112ms)",
+    "✓    7 tests/agent.spec.ts:11:1 › offline multi-sheet analysis pauses, resumes, verifies, and stops (8.8s)",
+    "✓    8 tests/agent.spec.ts:32:1 › ranking from a real CSV, correction and mobile layout (10.2s)",
+    "✓    9 tests/agent.spec.ts:47:1 › plan validation rejects raw code and invalid field references (111ms)",
+    "✓   10 tests/agent.spec.ts:55:1 › local model repairs an unsafe plan, respects privacy and never gets cell contents (11.6s)",
+    "✓   11 tests/agent.spec.ts:87:1 › mistyped dates trigger a bounded execution retry and leave cleaning settings intact (8.5s)",
+    "✓   12 tests/agent.spec.ts:99:1 › guided Python runs without SQL (8.5s)",
+    "✓   13 tests/analyst.spec.ts:17:1 › the sample question includes both cleaned sheets and respects date and field names (76ms)",
+    "✓   14 tests/analyst.spec.ts:32:1 › offline questions, monthly comparisons, filters, edits and invalidation (10.0s)",
+    "✓   15 tests/analyst.spec.ts:63:1 › answers reflect cleaning changes and grouped sums, and reject unsupported operations (8.2s)",
+    "✓   16 tests/analyst.spec.ts:79:1 › invalid GGUF leaves built-in available and JSON data can be queried (6.9s)",
+    "✓   17 tests/cleaning.spec.ts:11:1 › calendar, money, blanks and identifiers stay exact (43ms)",
+    "✓   18 tests/cleaning.spec.ts:37:1 › sample comparison reproduces the mockup and highlights three changes (9.3s)",
+    "✓   19 tests/cleaning.spec.ts:60:1 › local CSV cleaning, filters, removal, export and undo (8.7s)",
+    "✓   20 tests/cleaning.spec.ts:102:1 › sheet rules stay separate and JSON null differs from literal text (7.0s)",
+    "✓   21 tests/cleaning.spec.ts:129:1 › Find duplicates goes directly to matching pairs without editing the draft (6.7s)",
+    "✓   22 tests/context.spec.ts:13:1 › guided grouping looks up customer regions and keeps ranking context (8.9s)",
+    "✓   23 tests/context.spec.ts:23:2 › SQL joins files, feeds verified steps forward and keeps prior rows local (13.0s)",
+    "✓   24 tests/context.spec.ts:23:2 › Python joins files, feeds verified steps forward and keeps prior rows local (13.1s)",
+    "✓   25 tests/context.spec.ts:67:1 › guided joins reject repeated dimension keys (5.7s)",
+    "✓   26 tests/context.spec.ts:81:2 › SQL catches two matching inflated regional totals and repairs them (9.4s)",
+    "✓   27 tests/context.spec.ts:81:2 › Python catches two matching inflated regional totals and repairs them (8.8s)",
+    "✓   28 tests/custom.spec.ts:3:1 › rejects host access, attributes and SQL side effects (47ms)",
+    "✓   29 tests/custom.spec.ts:7:1 › custom question uses model code and retries on disagreement (8.5s)",
+    "✓   30 tests/custom.spec.ts:41:1 › accepts a verified one-number Python vector (7.3s)",
+    "✓   31 tests/custom.spec.ts:70:1 › rejects scalar aggregate before LIMIT and duplicate verification queries (25ms)",
+    "✓   32 tests/custom.spec.ts:77:1 › repairs a scalar loop observed with the offline coder before verification (7.6s)",
+    "✓   33 tests/direct.spec.ts:3:1 › direct library verifies file integrity without Ollama or credentials (5.8s)",
+    "✓   34 tests/direct.spec.ts:26:1 › direct transfers pause, resume and cancel from the library (5.8s)",
+    "✓   35 tests/direct.spec.ts:44:1 › the 16 GB recommendation uses the larger direct Coder model (5.7s)",
+    "✓   36 tests/engine.spec.ts:4:1 › inference covers common types and preserves original values (17ms)",
+    "✓   37 tests/engine.spec.ts:20:1 › CSV quoted fields survive streaming, type inspection and header changes offline (6.3s)",
+    "✓   38 tests/engine.spec.ts:37:1 › paged CSV matches across blocks, can jump and never feeds a sample to analysis (8.1s)",
+    "✓   39 tests/gpu.spec.ts:10:1 › no adapter blocks the large transfer (5.8s)",
+    "✓   40 tests/gpu.spec.ts:24:1 › real WebLLM worker requests the 7B config and cancels (6.0s)",
+    "✓   41 tests/gpu.spec.ts:39:3 › SQL executes alone with simulated WebGPU inference (8.2s)",
+    "✓   42 tests/gpu.spec.ts:39:3 › Python executes alone with simulated WebGPU inference (8.1s)",
+    "✓   43 tests/guided-scope.spec.ts:24:40 › SQL guided scope matrix (30.1s)",
+    "✓   44 tests/guided-scope.spec.ts:24:40 › Python guided scope matrix (29.3s)",
+    "✓   45 tests/guided-scope.spec.ts:51:40 › SQL guided model cannot omit a local filter (8.3s)",
+    "✓   46 tests/guided-scope.spec.ts:51:40 › Python guided model cannot omit a local filter (8.3s)",
+    "✓   47 tests/guided-scope.spec.ts:81:1 › scope verification rejects dropped predicates and different rows even at equal sums (61ms)",
+    "✓   48 tests/home.spec.ts:3:1 › homepage fits desktop, small windows and phones using only local assets (9.3s)",
+    "✓   49 tests/home.spec.ts:33:1 › mode, inline answer, reset and validation (6.4s)",
+    "✓   50 tests/home.spec.ts:58:1 › settings preserve drafts and change Enter behavior (6.1s)",
+    "✓   51 tests/home.spec.ts:77:1 › prompts and the workspace demo preserve the workspace across sections (6.9s)",
+    "✓   52 tests/home.spec.ts:116:1 › mobile menu works with keyboard and touch-sized controls (5.0s)",
+    "✓   53 tests/identifiers.spec.ts:9:1 › B02 audit identifiers before and after default cleaning (8ms)",
+    "✓   54 tests/identifiers.spec.ts:15:1 › identifier spelling, missing states, duplicate identity and ordinary transformations (111ms)",
+    "✓   55 tests/identifiers.spec.ts:36:1 › numeric-only keys stay text with or without an explicit key name (88ms)",
+    "✓   56 tests/identifiers.spec.ts:45:1 › formula-like identifiers use a safe, exact JSON export (13ms)",
+    "✓   57 tests/identifiers.spec.ts:55:3 › csv comparison, reset, export, reimport and source integrity (8.9s)",
+    "✓   58 tests/identifiers.spec.ts:55:3 › xlsx comparison, reset, export, reimport and source integrity (10.6s)",
+    "✓   59 tests/identifiers.spec.ts:55:3 › json comparison, reset, export, reimport and source integrity (8.8s)",
+    "✓   60 tests/identifiers.spec.ts:100:1 › unfamiliar header keeps colliding date keys and explicit null survives blank removal (2ms)",
+    "✓   61 tests/identifiers.spec.ts:106:3 › SQL digit-only exact cross-file key join with real engine and stubbed model (8.0s)",
+    "✓   62 tests/identifiers.spec.ts:106:3 › Python digit-only exact cross-file key join with real engine and stubbed model (8.0s)",
+    "✓   63 tests/identifiers.spec.ts:106:3 › SQL mixed exact cross-file key join with real engine and stubbed model (7.1s)",
+    "✓   64 tests/identifiers.spec.ts:106:3 › Python mixed exact cross-file key join with real engine and stubbed model (7.2s)",
+    "✓   65 tests/imports.spec.ts:36:1 › picker loads CSV locally with pagination and optional headers (7.0s)",
+    "✓   66 tests/imports.spec.ts:73:1 › mixed drop imports JSON and CSV, keeps good files, handles duplicates and re-adding (8.6s)",
+    "✓   67 tests/imports.spec.ts:107:3 › opens a real multi-sheet xlsx workbook with a mobile preview (5.9s)",
+    "✓   68 tests/imports.spec.ts:107:3 › opens a real multi-sheet xls workbook with a mobile preview (6.2s)",
+    "✓   69 tests/imports.spec.ts:131:1 › malformed, empty and oversized inputs do not replace the draft (5.9s)",
+    "✓   70 tests/models.spec.ts:3:1 › Ollama uses the saved model, scoped context and session history only (12.5s)",
+    "✓   71 tests/models.spec.ts:60:1 › library searches, filters, estimates memory and gates downloads (5.2s)",
+    "✓   72 tests/models.spec.ts:73:1 › model transfers can pause, resume, cancel and recover from errors (5.9s)",
+    "✓   73 tests/models.spec.ts:101:1 › offline connection failure is visible and a cancelled reply stays dismissed (5.6s)",
+    "✓   74 tests/models.spec.ts:130:1 › desktop starts bundled runtime and keeps the external connection separate (5.0s)",
+    "✓   75 tests/precision.spec.ts:12:2 › SQL F1 exact guided, custom and prior (11.6s)",
+    "✓   76 tests/precision.spec.ts:12:2 › SQL F2 exact guided, custom and prior (13.4s)",
+    "✓   77 tests/precision.spec.ts:12:2 › SQL F3 exact guided, custom and prior (10.7s)",
+    "✓   78 tests/precision.spec.ts:12:2 › SQL ledger exact guided, custom and prior (10.8s)",
+    "✓   79 tests/precision.spec.ts:12:2 › SQL carry exact guided, custom and prior (11.9s)",
+    "✓   80 tests/precision.spec.ts:12:2 › Python F1 exact guided, custom and prior (9.0s)",
+    "✓   81 tests/precision.spec.ts:12:2 › Python F2 exact guided, custom and prior (9.5s)",
+    "✓   82 tests/precision.spec.ts:12:2 › Python F3 exact guided, custom and prior (10.5s)",
+    "✓   83 tests/precision.spec.ts:12:2 › Python ledger exact guided, custom and prior (10.3s)",
+    "✓   84 tests/precision.spec.ts:12:2 › Python carry exact guided, custom and prior (9.1s)",
+    "✓   85 tests/precision.spec.ts:58:1 › exact decimal boundaries, profiles, bounds and unsafe memory (89ms)",
+    "✓   86 tests/precision.spec.ts:80:36 › SQL exact grouped lookup and approximate arithmetic boundary (13.4s)",
+    "✓   87 tests/precision.spec.ts:80:36 › Python exact grouped lookup and approximate arithmetic boundary (11.7s)",
+    "✓   88 tests/precision.spec.ts:128:36 › SQL JSON decimal lexemes and grouped cancellation (6.3s)",
+    "✓   89 tests/precision.spec.ts:128:36 › Python JSON decimal lexemes and grouped cancellation (6.5s)",
+    "✓   90 tests/reliability.spec.ts:4:1 › synthetic control totals (9ms)",
+    "✓   91 tests/reliability.spec.ts:10:2 › SQL explicit routing and fresh scope (21.0s)",
+    "✓   92 tests/reliability.spec.ts:10:2 › Python explicit routing and fresh scope (19.2s)",
+    "✓   93 tests/reliability.spec.ts:39:1 › routing separates explanations, ambiguous engines and new turns (63ms)",
+    "✓   94 tests/reliability.spec.ts:49:1 › static references and duplicate checks fail before running programs (53ms)",
+    "✓   95 tests/reliability.spec.ts:59:1 › unfamiliar fixture, nullable metrics, invalid dates, grouping, ranking and equal-but-wrong answers (52ms)",
+    "✓   96 tests/reliability.spec.ts:79:36 › SQL custom schema recovery and standalone prompt isolation (9.0s)",
+    "✓   97 tests/reliability.spec.ts:79:36 › Python custom schema recovery and standalone prompt isolation (8.6s)",
+    "✓   98 tests/reliability.spec.ts:120:1 › non-executable model check prompts a targeted repair (15ms)",
+    "✓   99 tests/reliability.spec.ts:131:1 › blocked file operations give a safe in-memory repair instruction (14ms)",
+    "✓  100 tests/robustness.spec.ts:10:1 › schema preflight and retry guidance reject unresolved positions and bound parameters (14ms)",
+    "✓  101 tests/robustness.spec.ts:18:1 › superficial variants cannot serve as independent programs (7ms)",
+    "✓  102 tests/robustness.spec.ts:24:1 › independent references reject wrong statistics, wrong grouping and hidden duplicates (51ms)",
+    "✓  103 tests/robustness.spec.ts:37:36 › SQL advanced worker, independent results and targeted recovery (13.3s)",
+    "✓  104 tests/robustness.spec.ts:37:36 › Python advanced worker, independent results and targeted recovery (12.8s)",
+    "✓  105 tests/robustness.spec.ts:108:1 › ambiguous ranking, mixed input and a disguised filtered repeat fail closed (10ms)",
+    "✓  106 tests/robustness.spec.ts:116:36 › SQL fractional predicate preserves membership and rejects wrong rank with equal values (28ms)",
+    "✓  107 tests/robustness.spec.ts:116:36 › Python fractional predicate preserves membership and rejects wrong rank with equal values (5ms)",
+    "✓  108 tests/security.spec.ts:5:1 › B05 same-length cached CPU model must be authenticated before offering reuse (4.6s)",
+    "✓  109 tests/security.spec.ts:24:1 › B06 hosted browser policy blocks unrelated fetch before routing (4.0s)",
+    "✓  110 tests/security.spec.ts:39:1 › B07 invalid local model metadata rejected before use (4.8s)",
+    "✓  111 tests/security.spec.ts:48:1 › B06 bound generated execution and output shapes before submission (26ms)",
+    "✓  112 tests/security.spec.ts:57:1 › streamed digest, truncation, import header, source and response limits (81ms)",
+    "✓  113 tests/security.spec.ts:78:1 › real browser CacheStorage rejects corrupted WebLLM config offline (6.2s)",
+    "✓  114 tests/security.spec.ts:98:1 › loopback rejects redirects even to an allowed asset domain (5.4s)",
+    "✓  115 tests/security.spec.ts:109:1 › scope canary, no outside traffic, failed response redaction, reset and dataset isolation (9.6s)",
+    "✓  116 tests/security.spec.ts:166:3 › analysis worker termination on cancel (5.7s)",
+    "✓  117 tests/security.spec.ts:166:3 › analysis worker termination on deadline (51.3s)",
+    "✓  118 tests/security.spec.ts:194:3 › SQL worker failures do not echo cell data into activity or repairs (7.6s)",
+    "✓  119 tests/security.spec.ts:194:3 › Python worker failures do not echo cell data into activity or repairs (6.9s)",
+    "✓  120 tests/semantic.spec.ts:37:2 › SQL B03 omitted filter exhausts budget (8.5s)",
+    "✓  121 tests/semantic.spec.ts:37:2 › Python B03 omitted filter exhausts budget (7.0s)",
+    "✓  122 tests/semantic.spec.ts:63:2 › SQL correct filter and automatic repair (9.6s)",
+    "✓  123 tests/semantic.spec.ts:73:2 › SQL rejects equal-sum wrong rows, wrong metric, wrong aggregation and limit (16.9s)",
+    "✓  124 tests/semantic.spec.ts:81:2 › SQL wrong source table despite equal output (9.4s)",
+    "✓  125 tests/semantic.spec.ts:85:2 › SQL multiple, numeric and date predicates (12.5s)",
+    "✓  126 tests/semantic.spec.ts:99:2 › SQL incomplete intent and follow-up isolation (11.7s)",
+    "✓  127 tests/semantic.spec.ts:118:2 › SQL incorrect grouping and incorrect intermediate cannot verify a chain (10.8s)",
+    "✓  128 tests/semantic.spec.ts:127:4 › SQL rejects duplicate join keys (5.9s)",
+    "✓  129 tests/semantic.spec.ts:127:4 › SQL rejects missing join keys (6.0s)",
+    "✓  130 tests/semantic.spec.ts:63:2 › Python correct filter and automatic repair (9.3s)",
+    "✓  131 tests/semantic.spec.ts:73:2 › Python rejects equal-sum wrong rows, wrong metric, wrong aggregation and limit (14.6s)",
+    "✓  132 tests/semantic.spec.ts:81:2 › Python wrong source table despite equal output (7.7s)",
+    "✓  133 tests/semantic.spec.ts:85:2 › Python multiple, numeric and date predicates (15.6s)",
+    "✓  134 tests/semantic.spec.ts:99:2 › Python incomplete intent and follow-up isolation (16.1s)",
+    "✓  135 tests/semantic.spec.ts:118:2 › Python incorrect grouping and incorrect intermediate cannot verify a chain (10.9s)",
+    "✓  136 tests/semantic.spec.ts:127:4 › Python rejects duplicate join keys (7.1s)",
+    "✓  137 tests/semantic.spec.ts:127:4 › Python rejects missing join keys (7.1s)",
+    "✓  138 tests/semantic.spec.ts:138:2 › SQL inflated cross join and wrong grouping rejected on source data (9.0s)",
+    "✓  139 tests/semantic.spec.ts:138:2 › Python inflated cross join and wrong grouping rejected on source data (9.6s)",
+    "✓  140 tests/semantic.spec.ts:149:1 › Python earlier customer request with region labels cannot seed verified follow-ups (9.6s)",
+    "✓  141 tests/shell.spec.ts:3:1 › design preview uses local assets and supports keyboard interaction (5.7s)",
+    "✓  142 tests/shell.spec.ts:31:1 › minimum desktop width and narrow layouts fit (5.3s)",
+    "✓  143 tests/shortcuts.spec.ts:3:1 › local shortcuts work directly on uploaded data offline (7.9s)",
+    "✓  144 tests/verification.spec.ts:6:1 › rejects empty widths, large integer errors and aliases masquerading as checks (22ms)",
+    "✓  145 tests/verification.spec.ts:13:1 › source checks only cover complete unambiguous requests (8ms)",
+    "✓  146 tests/verification.spec.ts:25:3 › SQL retries invalid JSON and matching wrong calculations within a shared budget (9.2s)",
+    "✓  147 tests/verification.spec.ts:25:3 › Python retries invalid JSON and matching wrong calculations within a shared budget (10.3s)",
+    "✓  148 tests/verification.spec.ts:62:1 › cross-file checks preserve ID text, reject dropped or repeated groups and handle reversed file order (28ms)",
+    "✓  149 tests/verification.spec.ts:70:1 › reject ambiguous lookup rows and missing matches before analysis (11ms)",
+    "✓  150 tests/verification.spec.ts:78:1 › scalar follow-up checks use the prior answer and respect scope (31ms)",
+    "✓  151 tests/verification.spec.ts:89:1 › explicit two-file join cannot pass with a single source (5ms)",
+    "✓  152 tests/workspace-results.spec.ts:8:3 › SQL binds independent calculations to the requested column (13ms)",
+    "✓  153 tests/workspace-results.spec.ts:8:3 › Python binds independent calculations to the requested column (9ms)",
+    "✓  154 tests/workspace-results.spec.ts:20:1 › workspace views show scoped KPIs, chronological activity and executed code (12.5s)",
+    "✓  155 tests/workspace-viewer.spec.ts:3:40 › SQL viewer uses worker execution, copies the full active program and preserves steps (10.1s)",
+    "✓  156 tests/workspace-viewer.spec.ts:3:40 › Python viewer uses worker execution, copies the full active program and preserves steps (10.4s)",
+    "✓  157 tests/workspace-viewer.spec.ts:56:1 › custom SQLite shows the runtime replacement for a duplicate check (9.3s)",
+    "✓  158 tests/workspace-viewer.spec.ts:86:1 › custom Python verification shows the sandbox script and excludes the payload (7.7s)"
+  ]
+}

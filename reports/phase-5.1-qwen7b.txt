@@ -1,0 +1,104 @@
+{
+  "steps": [
+    {
+      "plan": "Join orders to customers by CustomerID",
+      "sql": "SELECT t1.c1 AS Region, SUM(t0.c2) AS Total FROM t0 JOIN t1 ON t0.c1 = t1.c0 GROUP BY t1.c1",
+      "check": "SELECT t1.c1 AS Region, SUM(t0.c2) AS Total FROM t0 JOIN t1 ON t0.c1 = t1.c0 GROUP BY t1.c1"
+    },
+    {
+      "plan": "Find the difference between highest and lowest regional totals",
+      "sql": "SELECT MAX(Total) - MIN(Total) AS Difference FROM (SELECT t1.c1 AS Region, SUM(t0.c2) AS Total FROM t0 JOIN t1 ON t0.c1 = t1.c0 GROUP BY t1.c1)",
+      "check": "SELECT MAX(Total) - MIN(Total) AS Difference FROM (SELECT t1.c1 AS Region, SUM(t0.c2) AS Total FROM t0 JOIN t1 ON t0.c1 = t1.c0 GROUP BY t1.c1)"
+    }
+  ]
+}
+Live
+workspace
+Edit question
+
+Join orders to customers by CustomerID. First sum Sales by Region, then return the difference between highest and lowest regional totals as one number.
+
+Possible file matches (1)
+Analysis complete
+Join orders to customers by CustomerID
+Find the difference between highest and lowest regional totals
+Code
+Results
+Join orders to customers by CustomerID
+Region	Total
+North	150
+South	110
+SQL calculations agree · Review both for intent
+Find the difference between highest and lowest regional totals
+Difference
+40
+SQL calculations agree · Review both for intent
+Activity · 13 events
+
+13　Analysis complete
+
+12　Verified · Find the difference between highest and lowest regional totals
+
+11　Comparing calculations
+
+10　Repeated SQL · checking arithmetic with a different expression on the same rows
+
+09　Running read-only SQL
+
+08　Verified · Join orders to customers by CustomerID
+
+07　Comparing calculations
+
+06　Repeated SQL · checking arithmetic with a different expression on the same rows
+
+05　Running read-only SQL
+
+04　Plan ready
+
+03　Writing SQL with qwen2.5-coder:7b
+
+02　Possible match · t0.c1 ↔ t1.c0 · many to one · 3 shared keys · 0/0 unmatched rows
+
+01　Reading 2 cleaned sheets
+{
+  "plan": "Double the difference",
+  "sql": "SELECT c0 * 2 AS Difference FROM prev",
+  "check": "SELECT c0 * 2 AS Difference FROM prev"
+}
+Live
+workspace
+Edit question
+
+Double that difference. Return one number.
+
+Previous questions (1)
+Possible file matches (1)
+Analysis complete
+Double the difference
+Code
+Results
+Double the difference
+Difference
+80
+SQL calculations agree · Review both for intent
+Activity · 10 events
+
+10　Analysis complete
+
+09　Verified · Double the difference
+
+08　Comparing calculations
+
+07　Repeated SQL · checking arithmetic with a different expression on the same rows
+
+06　Running read-only SQL
+
+05　Plan ready
+
+04　Writing SQL with qwen2.5-coder:7b
+
+03　Possible match · t0.c1 ↔ t1.c0 · many to one · 3 shared keys · 0/0 unmatched rows
+
+02　Continuing · Join orders to customers by CustomerID. First sum Sales by Region, then return the difference between highest and lowest regional totals as one number.
+
+01　Reading 2 cleaned sheets

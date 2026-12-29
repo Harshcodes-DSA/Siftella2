@@ -1,0 +1,532 @@
+{
+  "decision": "PASS",
+  "issue": "B01",
+  "rootCause": "The planner ignored unresolved modifiers and both the engine and arithmetic check used that same unrestricted plan.",
+  "files": [
+    "src/agent/plan.ts",
+    "src/agent/engine.worker.ts",
+    "src/agent/guidedScope.ts",
+    "tests/guided-scope.spec.ts",
+    "web/index.html"
+  ],
+  "implementation": "Resolve one categorical equality locally, restrict input to matching row indices, re-resolve the requested scope and verify membership before verifying values. Clarify unsupported scopes.",
+  "liveModel": false,
+  "environment": "Chromium via CHROMIUM_PATH=/usr/bin/chromium with offline npm configuration",
+  "baseline": "Two new matrix tests failed before implementation. 17 cases per language. null means no result. Each final null required an explicit limitation or clarification.",
+  "intermediate": "15 of 16 passed on an intermediate build. Existing error wording restored. No existing tests changed.",
+  "commands": {
+    "npm run build": "PASS including tsc",
+    "npm test": "67 passed (4.8m)",
+    "npm run build:web": "PASS including tsc",
+    "node scripts/check-web.mjs": "Verified offline"
+  },
+  "regression": {
+    "existing": 62,
+    "added": 5,
+    "passed": 67,
+    "failed": 0,
+    "skipped": 0
+  },
+  "tests": [
+    "✓   1 tests/agent.spec.ts:11:1 › offline multi-sheet analysis pauses, resumes, verifies, and stops (5.9s)",
+    "✓   2 tests/agent.spec.ts:32:1 › ranking from a real CSV, correction and mobile layout (4.6s)",
+    "✓   3 tests/agent.spec.ts:47:1 › plan validation rejects raw code and invalid field references (45ms)",
+    "✓   4 tests/agent.spec.ts:55:1 › local model repairs an unsafe plan, respects privacy and never gets cell contents (7.7s)",
+    "✓   5 tests/agent.spec.ts:87:1 › mistyped dates trigger a bounded execution retry and leave cleaning settings intact (4.9s)",
+    "✓   6 tests/agent.spec.ts:99:1 › guided Python runs without SQL (5.0s)",
+    "✓   7 tests/analyst.spec.ts:17:1 › the sample question includes both cleaned sheets and respects date and field names (39ms)",
+    "✓   8 tests/analyst.spec.ts:32:1 › offline questions, monthly comparisons, filters, edits and invalidation (6.7s)",
+    "✓   9 tests/analyst.spec.ts:63:1 › answers reflect cleaning changes and grouped sums, and reject unsupported operations (5.1s)",
+    "✓  10 tests/analyst.spec.ts:79:1 › invalid GGUF leaves built-in available and JSON data can be queried (3.1s)",
+    "✓  11 tests/cleaning.spec.ts:11:1 › calendar, money, blanks and identifiers stay exact (15ms)",
+    "✓  12 tests/cleaning.spec.ts:37:1 › sample comparison reproduces the mockup and highlights three changes (3.3s)",
+    "✓  13 tests/cleaning.spec.ts:60:1 › local CSV cleaning, filters, removal, export and undo (4.4s)",
+    "✓  14 tests/cleaning.spec.ts:102:1 › sheet rules stay separate and JSON null differs from literal text (4.2s)",
+    "✓  15 tests/cleaning.spec.ts:129:1 › Find duplicates goes directly to matching pairs without editing the draft (3.4s)",
+    "✓  16 tests/context.spec.ts:13:1 › guided grouping looks up customer regions and keeps ranking context (5.9s)",
+    "✓  17 tests/context.spec.ts:23:2 › SQL joins files, feeds verified steps forward and keeps prior rows local (8.3s)",
+    "✓  18 tests/context.spec.ts:23:2 › Python joins files, feeds verified steps forward and keeps prior rows local (9.0s)",
+    "✓  19 tests/context.spec.ts:65:1 › guided joins reject repeated dimension keys (3.1s)",
+    "✓  20 tests/context.spec.ts:79:2 › SQL catches two matching inflated regional totals and repairs them (5.7s)",
+    "✓  21 tests/context.spec.ts:79:2 › Python catches two matching inflated regional totals and repairs them (5.6s)",
+    "✓  22 tests/custom.spec.ts:3:1 › rejects host access, attributes and SQL side effects (24ms)",
+    "✓  23 tests/custom.spec.ts:7:1 › custom question uses model code and retries on disagreement (5.9s)",
+    "✓  24 tests/custom.spec.ts:41:1 › accepts a verified one-number Python vector (4.7s)",
+    "✓  25 tests/custom.spec.ts:70:1 › rejects scalar aggregate before LIMIT and duplicate verification queries (19ms)",
+    "✓  26 tests/custom.spec.ts:77:1 › repairs a scalar loop observed with the offline coder before verification (4.9s)",
+    "✓  27 tests/direct.spec.ts:3:1 › direct library verifies file integrity without Ollama or credentials (3.8s)",
+    "✓  28 tests/direct.spec.ts:26:1 › direct transfers pause, resume and cancel from the library (4.1s)",
+    "✓  29 tests/direct.spec.ts:44:1 › the 16 GB recommendation uses the larger direct Coder model (3.4s)",
+    "✓  30 tests/engine.spec.ts:4:1 › inference covers common types and preserves original values (14ms)",
+    "✓  31 tests/engine.spec.ts:20:1 › CSV quoted fields survive streaming, type inspection and header changes offline (3.6s)",
+    "✓  32 tests/engine.spec.ts:37:1 › paged CSV matches across blocks, can jump and never feeds a sample to analysis (5.2s)",
+    "✓  33 tests/gpu.spec.ts:10:1 › no adapter blocks the large transfer (3.1s)",
+    "✓  34 tests/gpu.spec.ts:24:1 › real WebLLM worker requests the 7B config and cancels (3.6s)",
+    "✓  35 tests/gpu.spec.ts:39:3 › SQL executes alone with simulated WebGPU inference (4.7s)",
+    "✓  36 tests/gpu.spec.ts:39:3 › Python executes alone with simulated WebGPU inference (4.6s)",
+    "✓  37 tests/guided-scope.spec.ts:24:40 › SQL guided scope matrix (22.9s)",
+    "✓  38 tests/guided-scope.spec.ts:24:40 › Python guided scope matrix (22.5s)",
+    "✓  39 tests/guided-scope.spec.ts:51:40 › SQL guided model cannot omit a local filter (4.9s)",
+    "✓  40 tests/guided-scope.spec.ts:51:40 › Python guided model cannot omit a local filter (5.0s)",
+    "✓  41 tests/guided-scope.spec.ts:81:1 › scope verification rejects dropped predicates and different rows even at equal sums (29ms)",
+    "✓  42 tests/home.spec.ts:3:1 › homepage fits desktop, small windows and phones using only local assets (5.4s)",
+    "✓  43 tests/home.spec.ts:33:1 › mode, inline answer, reset and validation (3.5s)",
+    "✓  44 tests/home.spec.ts:58:1 › settings preserve drafts and change Enter behavior (3.7s)",
+    "✓  45 tests/home.spec.ts:77:1 › prompts and the workspace demo preserve the workspace across sections (4.1s)",
+    "✓  46 tests/home.spec.ts:116:1 › mobile menu works with keyboard and touch-sized controls (3.4s)",
+    "✓  47 tests/imports.spec.ts:36:1 › picker loads CSV locally with pagination and optional headers (4.0s)",
+    "✓  48 tests/imports.spec.ts:73:1 › mixed drop imports JSON and CSV, keeps good files, handles duplicates and re-adding (5.4s)",
+    "✓  49 tests/imports.spec.ts:107:3 › opens a real multi-sheet xlsx workbook with a mobile preview (3.3s)",
+    "✓  50 tests/imports.spec.ts:107:3 › opens a real multi-sheet xls workbook with a mobile preview (3.3s)",
+    "✓  51 tests/imports.spec.ts:131:1 › malformed, empty and oversized inputs do not replace the draft (3.8s)",
+    "✓  52 tests/models.spec.ts:3:1 › Ollama uses the saved model, scoped context and session history only (7.7s)",
+    "✓  53 tests/models.spec.ts:60:1 › library searches, filters, estimates memory and gates downloads (2.9s)",
+    "✓  54 tests/models.spec.ts:73:1 › model transfers can pause, resume, cancel and recover from errors (3.4s)",
+    "✓  55 tests/models.spec.ts:101:1 › offline connection failure is visible and a cancelled reply stays dismissed (3.4s)",
+    "✓  56 tests/models.spec.ts:130:1 › desktop starts bundled runtime and keeps the external connection separate (3.2s)",
+    "✓  57 tests/shell.spec.ts:3:1 › design preview uses local assets and supports keyboard interaction (2.8s)",
+    "✓  58 tests/shell.spec.ts:31:1 › minimum desktop width and narrow layouts fit (2.7s)",
+    "✓  59 tests/shortcuts.spec.ts:3:1 › local shortcuts work directly on uploaded data offline (4.0s)",
+    "✓  60 tests/verification.spec.ts:6:1 › rejects empty widths, large integer errors and aliases masquerading as checks (15ms)",
+    "✓  61 tests/verification.spec.ts:13:1 › source checks only cover complete unambiguous requests (9ms)",
+    "✓  62 tests/verification.spec.ts:25:3 › SQL retries invalid JSON and matching wrong calculations within a shared budget (5.5s)",
+    "✓  63 tests/verification.spec.ts:25:3 › Python retries invalid JSON and matching wrong calculations within a shared budget (5.4s)",
+    "✓  64 tests/verification.spec.ts:62:1 › cross-file checks preserve ID text, reject dropped or repeated groups and handle reversed file order (10ms)",
+    "✓  65 tests/verification.spec.ts:70:1 › reject ambiguous lookup rows and missing matches before analysis (3ms)",
+    "✓  66 tests/verification.spec.ts:78:1 › scalar follow-up checks use the prior answer and respect scope (9ms)",
+    "✓  67 tests/verification.spec.ts:89:1 › explicit two-file join cannot pass with a single source (4ms)"
+  ],
+  "cases": [
+    {
+      "language": "SQL",
+      "question": "Total East Sales",
+      "fixture": "audit",
+      "expected": 23,
+      "before": 63,
+      "after": 23,
+      "beforeMessage": [],
+      "afterMessage": [],
+      "decision": "PASS"
+    },
+    {
+      "language": "SQL",
+      "question": "Total West Sales",
+      "fixture": "audit",
+      "expected": 40,
+      "before": 63,
+      "after": 40,
+      "beforeMessage": [],
+      "afterMessage": [],
+      "decision": "PASS"
+    },
+    {
+      "language": "SQL",
+      "question": "Total Sales",
+      "fixture": "audit",
+      "expected": 63,
+      "before": 63,
+      "after": 63,
+      "beforeMessage": [],
+      "afterMessage": [],
+      "decision": "PASS"
+    },
+    {
+      "language": "SQL",
+      "question": "Average East Sales",
+      "fixture": "audit",
+      "expected": 11.5,
+      "before": 21,
+      "after": 11.5,
+      "beforeMessage": [],
+      "afterMessage": [],
+      "decision": "PASS"
+    },
+    {
+      "language": "SQL",
+      "question": "tOtAl eAsT sALeS",
+      "fixture": "audit",
+      "expected": 23,
+      "before": 63,
+      "after": 23,
+      "beforeMessage": [],
+      "afterMessage": [],
+      "decision": "PASS"
+    },
+    {
+      "language": "SQL",
+      "question": "Total North Sales",
+      "fixture": "audit",
+      "expected": null,
+      "before": 63,
+      "after": null,
+      "beforeMessage": [],
+      "afterMessage": [
+        "This calculation needs a different plan. Please clarify the scope. Use one exact category value and one measure, or use custom analysis for more complex conditions."
+      ],
+      "decision": "PASS"
+    },
+    {
+      "language": "SQL",
+      "question": "Total East and West Sales",
+      "fixture": "audit",
+      "expected": null,
+      "before": 63,
+      "after": null,
+      "beforeMessage": [],
+      "afterMessage": [
+        "This calculation needs a different plan. Please clarify the scope. Use one exact category value and one measure, or use custom analysis for more complex conditions."
+      ],
+      "decision": "PASS"
+    },
+    {
+      "language": "SQL",
+      "question": "Total Sales excluding West",
+      "fixture": "audit",
+      "expected": null,
+      "before": null,
+      "after": null,
+      "beforeMessage": [
+        "This calculation needs a different plan. Try “Top 3 regions by total Sales” or “Average Sales by Region”."
+      ],
+      "afterMessage": [
+        "Unsupported guided condition. Please clarify or use custom analysis."
+      ],
+      "decision": "PASS"
+    },
+    {
+      "language": "SQL",
+      "question": "Total Sales > 10",
+      "fixture": "audit",
+      "expected": null,
+      "before": null,
+      "after": null,
+      "beforeMessage": [
+        "This calculation needs a different plan. Try “Top 3 regions by total Sales” or “Average Sales by Region”."
+      ],
+      "afterMessage": [
+        "Unsupported guided condition. Please clarify or use custom analysis."
+      ],
+      "decision": "PASS"
+    },
+    {
+      "language": "SQL",
+      "question": "Total Sales by Zone",
+      "fixture": "audit",
+      "expected": "East23|West40",
+      "before": "East23|West40",
+      "after": "East23|West40",
+      "beforeMessage": [],
+      "afterMessage": [],
+      "decision": "PASS"
+    },
+    {
+      "language": "SQL",
+      "question": "Total Red Bay Weight",
+      "fixture": "freight",
+      "expected": 20,
+      "before": 49,
+      "after": 20,
+      "beforeMessage": [],
+      "afterMessage": [],
+      "decision": "PASS"
+    },
+    {
+      "language": "SQL",
+      "question": "Average Weight for Ferry",
+      "fixture": "freight",
+      "expected": 18.5,
+      "before": null,
+      "after": 18.5,
+      "beforeMessage": [
+        "This calculation needs a different plan. Try “Top 3 regions by total Sales” or “Average Sales by Region”."
+      ],
+      "afterMessage": [],
+      "decision": "PASS"
+    },
+    {
+      "language": "SQL",
+      "question": "Total Weight after 2025-04-01",
+      "fixture": "freight",
+      "expected": null,
+      "before": 49,
+      "after": null,
+      "beforeMessage": [],
+      "afterMessage": [
+        "Unsupported guided condition. Please clarify or use custom analysis."
+      ],
+      "decision": "PASS"
+    },
+    {
+      "language": "SQL",
+      "question": "Total Weight before April",
+      "fixture": "freight",
+      "expected": null,
+      "before": 49,
+      "after": null,
+      "beforeMessage": [],
+      "afterMessage": [
+        "Unsupported guided condition. Please clarify or use custom analysis."
+      ],
+      "decision": "PASS"
+    },
+    {
+      "language": "SQL",
+      "question": "Total Oak Ferry Weight",
+      "fixture": "freight",
+      "expected": null,
+      "before": 49,
+      "after": null,
+      "beforeMessage": [],
+      "afterMessage": [
+        "This calculation needs a different plan. Please clarify the scope. Use one exact category value and one measure, or use custom analysis for more complex conditions."
+      ],
+      "decision": "PASS"
+    },
+    {
+      "language": "SQL",
+      "question": "Total Lake Cost",
+      "fixture": "ambiguous category",
+      "expected": null,
+      "before": 16,
+      "after": null,
+      "beforeMessage": [],
+      "afterMessage": [
+        "This calculation needs a different plan. Please clarify the scope. Use one exact category value and one measure, or use custom analysis for more complex conditions."
+      ],
+      "decision": "PASS"
+    },
+    {
+      "language": "SQL",
+      "question": "Total Lake Cost",
+      "fixture": "duplicate measure",
+      "expected": null,
+      "before": "All rows16|All rows7",
+      "after": null,
+      "beforeMessage": [],
+      "afterMessage": [
+        "This calculation needs a different plan. Please clarify the scope. Use one exact category value and one measure, or use custom analysis for more complex conditions."
+      ],
+      "decision": "PASS"
+    },
+    {
+      "language": "Python",
+      "question": "Total East Sales",
+      "fixture": "audit",
+      "expected": 23,
+      "before": 63,
+      "after": 23,
+      "beforeMessage": [],
+      "afterMessage": [],
+      "decision": "PASS"
+    },
+    {
+      "language": "Python",
+      "question": "Total West Sales",
+      "fixture": "audit",
+      "expected": 40,
+      "before": 63,
+      "after": 40,
+      "beforeMessage": [],
+      "afterMessage": [],
+      "decision": "PASS"
+    },
+    {
+      "language": "Python",
+      "question": "Total Sales",
+      "fixture": "audit",
+      "expected": 63,
+      "before": 63,
+      "after": 63,
+      "beforeMessage": [],
+      "afterMessage": [],
+      "decision": "PASS"
+    },
+    {
+      "language": "Python",
+      "question": "Average East Sales",
+      "fixture": "audit",
+      "expected": 11.5,
+      "before": 21,
+      "after": 11.5,
+      "beforeMessage": [],
+      "afterMessage": [],
+      "decision": "PASS"
+    },
+    {
+      "language": "Python",
+      "question": "tOtAl eAsT sALeS",
+      "fixture": "audit",
+      "expected": 23,
+      "before": 63,
+      "after": 23,
+      "beforeMessage": [],
+      "afterMessage": [],
+      "decision": "PASS"
+    },
+    {
+      "language": "Python",
+      "question": "Total North Sales",
+      "fixture": "audit",
+      "expected": null,
+      "before": 63,
+      "after": null,
+      "beforeMessage": [],
+      "afterMessage": [
+        "This calculation needs a different plan. Please clarify the scope. Use one exact category value and one measure, or use custom analysis for more complex conditions."
+      ],
+      "decision": "PASS"
+    },
+    {
+      "language": "Python",
+      "question": "Total East and West Sales",
+      "fixture": "audit",
+      "expected": null,
+      "before": 63,
+      "after": null,
+      "beforeMessage": [],
+      "afterMessage": [
+        "This calculation needs a different plan. Please clarify the scope. Use one exact category value and one measure, or use custom analysis for more complex conditions."
+      ],
+      "decision": "PASS"
+    },
+    {
+      "language": "Python",
+      "question": "Total Sales excluding West",
+      "fixture": "audit",
+      "expected": null,
+      "before": null,
+      "after": null,
+      "beforeMessage": [
+        "This calculation needs a different plan. Try “Top 3 regions by total Sales” or “Average Sales by Region”."
+      ],
+      "afterMessage": [
+        "Unsupported guided condition. Please clarify or use custom analysis."
+      ],
+      "decision": "PASS"
+    },
+    {
+      "language": "Python",
+      "question": "Total Sales > 10",
+      "fixture": "audit",
+      "expected": null,
+      "before": null,
+      "after": null,
+      "beforeMessage": [
+        "This calculation needs a different plan. Try “Top 3 regions by total Sales” or “Average Sales by Region”."
+      ],
+      "afterMessage": [
+        "Unsupported guided condition. Please clarify or use custom analysis."
+      ],
+      "decision": "PASS"
+    },
+    {
+      "language": "Python",
+      "question": "Total Sales by Zone",
+      "fixture": "audit",
+      "expected": "East23|West40",
+      "before": "East23|West40",
+      "after": "East23|West40",
+      "beforeMessage": [],
+      "afterMessage": [],
+      "decision": "PASS"
+    },
+    {
+      "language": "Python",
+      "question": "Total Red Bay Weight",
+      "fixture": "freight",
+      "expected": 20,
+      "before": 49,
+      "after": 20,
+      "beforeMessage": [],
+      "afterMessage": [],
+      "decision": "PASS"
+    },
+    {
+      "language": "Python",
+      "question": "Average Weight for Ferry",
+      "fixture": "freight",
+      "expected": 18.5,
+      "before": null,
+      "after": 18.5,
+      "beforeMessage": [
+        "This calculation needs a different plan. Try “Top 3 regions by total Sales” or “Average Sales by Region”."
+      ],
+      "afterMessage": [],
+      "decision": "PASS"
+    },
+    {
+      "language": "Python",
+      "question": "Total Weight after 2025-04-01",
+      "fixture": "freight",
+      "expected": null,
+      "before": 49,
+      "after": null,
+      "beforeMessage": [],
+      "afterMessage": [
+        "Unsupported guided condition. Please clarify or use custom analysis."
+      ],
+      "decision": "PASS"
+    },
+    {
+      "language": "Python",
+      "question": "Total Weight before April",
+      "fixture": "freight",
+      "expected": null,
+      "before": 49,
+      "after": null,
+      "beforeMessage": [],
+      "afterMessage": [
+        "Unsupported guided condition. Please clarify or use custom analysis."
+      ],
+      "decision": "PASS"
+    },
+    {
+      "language": "Python",
+      "question": "Total Oak Ferry Weight",
+      "fixture": "freight",
+      "expected": null,
+      "before": 49,
+      "after": null,
+      "beforeMessage": [],
+      "afterMessage": [
+        "This calculation needs a different plan. Please clarify the scope. Use one exact category value and one measure, or use custom analysis for more complex conditions."
+      ],
+      "decision": "PASS"
+    },
+    {
+      "language": "Python",
+      "question": "Total Lake Cost",
+      "fixture": "ambiguous category",
+      "expected": null,
+      "before": 16,
+      "after": null,
+      "beforeMessage": [],
+      "afterMessage": [
+        "This calculation needs a different plan. Please clarify the scope. Use one exact category value and one measure, or use custom analysis for more complex conditions."
+      ],
+      "decision": "PASS"
+    },
+    {
+      "language": "Python",
+      "question": "Total Lake Cost",
+      "fixture": "duplicate measure",
+      "expected": null,
+      "before": "All rows16|All rows7",
+      "after": null,
+      "beforeMessage": [],
+      "afterMessage": [
+        "This calculation needs a different plan. Please clarify the scope. Use one exact category value and one measure, or use custom analysis for more complex conditions."
+      ],
+      "decision": "PASS"
+    }
+  ],
+  "additionalChecks": [
+    "SQL and Python guided paths each received an unfiltered mock model plan and returned 23 with Zone = East.",
+    "Equal-total row substitution, dropped predicate, duplicate input indices and injected predicate were rejected."
+  ],
+  "limitations": [
+    "Single exact text category with one named numeric measure. Numeric, date and compound conditions require clarification or custom mode.",
+    "Scope parsing is shared. Row membership is recomputed separately. No general natural-language proof.",
+    "Custom model intent verification and identifier cleaning remain unchanged."
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "platform": "linux",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "measurements": [
+    {
+      "engine": "SQL",
+      "size": 1000,
+      "expected": 2.5,
+      "requests": [],
+      "browser": "156.0.8078.79",
+      "peakMiB": 802,
+      "baseMiB": 714,
+      "importMs": 835,
+      "analysisMs": 2104,
+      "actual": 2.5,
+      "check": [
+        "SQL · Checked against cleaned rows · Exact arithmetic via signed decimal chunks · Shares approximate"
+      ],
+      "pass": true
+    },
+    {
+      "engine": "Python",
+      "size": 1000,
+      "expected": 2.5,
+      "requests": [],
+      "browser": "156.0.8078.79",
+      "peakMiB": 806,
+      "baseMiB": 715,
+      "importMs": 970,
+      "analysisMs": 1703,
+      "actual": 2.5,
+      "check": [
+        "Python · Checked against cleaned rows · Exact arithmetic via signed decimal chunks · Shares approximate"
+      ],
+      "pass": true
+    },
+    {
+      "engine": "SQL",
+      "size": 10000,
+      "expected": 25,
+      "requests": [],
+      "browser": "156.0.8078.79",
+      "peakMiB": 831,
+      "baseMiB": 716,
+      "importMs": 1185,
+      "analysisMs": 2225,
+      "actual": 25,
+      "check": [
+        "SQL · Checked against cleaned rows · Exact arithmetic via signed decimal chunks · Shares approximate"
+      ],
+      "pass": true
+    },
+    {
+      "engine": "Python",
+      "size": 10000,
+      "expected": 25,
+      "requests": [],
+      "browser": "156.0.8078.79",
+      "peakMiB": 818,
+      "baseMiB": 715,
+      "importMs": 830,
+      "analysisMs": 2116,
+      "actual": 25,
+      "check": [
+        "Python · Checked against cleaned rows · Exact arithmetic via signed decimal chunks · Shares approximate"
+      ],
+      "pass": true
+    },
+    {
+      "engine": "SQL",
+      "size": 100000,
+      "expected": 250,
+      "requests": [],
+      "browser": "156.0.8078.79",
+      "peakMiB": 920,
+      "baseMiB": 720,
+      "importMs": 2118,
+      "analysisMs": 4122,
+      "actual": 250,
+      "check": [
+        "SQL · Checked against cleaned rows · Exact arithmetic via signed decimal chunks · Shares approximate"
+      ],
+      "pass": true
+    },
+    {
+      "engine": "Python",
+      "size": 100000,
+      "expected": 250,
+      "requests": [],
+      "browser": "156.0.8078.79",
+      "peakMiB": 933,
+      "baseMiB": 716,
+      "importMs": 1680,
+      "analysisMs": 4189,
+      "actual": 250,
+      "check": [
+        "Python · Checked against cleaned rows · Exact arithmetic via signed decimal chunks · Shares approximate"
+      ],
+      "pass": true
+    }
+  ]
+}

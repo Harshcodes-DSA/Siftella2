@@ -1,0 +1,623 @@
+{
+  "batch": 2,
+  "issue": "B02",
+  "decision": "PASS",
+  "rootCause": "Import, cleaning and profiling used different identifier rules. The cleaner missed camel-case suffixes and applied date normalization before profiling. It also trimmed and filled recognized keys. Numeric profiling could coerce codes or account numbers, and JSON parsing could round large integers before conversion to text.",
+  "filesModified": [
+    "src/agent/guidedScope.ts",
+    "src/agent/plan.ts",
+    "src/ai/answer.ts",
+    "src/cleaning/clean.ts",
+    "src/cleaning/profile.ts",
+    "src/components/FilePreview.tsx",
+    "src/components/QuickResults.tsx",
+    "src/imports/reader.worker.ts",
+    "src/imports/schema.ts",
+    "web/index.html"
+  ],
+  "filesCreated": [
+    "src/imports/identifiers.ts",
+    "tests/identifiers.spec.ts",
+    "reports/stabilization_batch_2_verification.md",
+    "reports/stabilization_batch_2_test_results.json"
+  ],
+  "environment": "Linux, Node 24.22.3, Chromium 156.0.8078.79, CHROMIUM_PATH=/usr/bin/chromium, npm_config_offline=true",
+  "before": {
+    "command": "node_modules/.bin/playwright test identifiers.spec.ts",
+    "failed": 2,
+    "actual": [
+      "2024-01-02",
+      "2024-01-02",
+      "001"
+    ],
+    "distinct": 2
+  },
+  "after": {
+    "expected": [
+      "2024-1-2",
+      "2024-01-02",
+      "001"
+    ],
+    "actual": [
+      "2024-1-2",
+      "2024-01-02",
+      "001"
+    ],
+    "distinct": 3
+  },
+  "collisions": {
+    "columns": [
+      "CustomerID",
+      "CustomerId",
+      "Customer_ID",
+      "customer_id",
+      "Order ID",
+      "ProductCode",
+      "SKU",
+      "AccountNumber",
+      "EmployeeID",
+      "TransactionID",
+      "Fleet-Key",
+      "WarehouseRef"
+    ],
+    "expectedAndObserved": [
+      "2024-1-2",
+      "2024-01-02",
+      "000123",
+      "123",
+      "001",
+      "1",
+      "12345678901234567890",
+      "12345678901234567891",
+      "ABC-001",
+      "abc-001",
+      "1E10",
+      "",
+      "null",
+      null,
+      " A ",
+      "A",
+      " A",
+      "A ",
+      "   ",
+      "$012",
+      "£23.50",
+      "23.50",
+      "X,\"Y\""
+    ],
+    "distinctPerColumn": 23,
+    "exactRepeatsRemovedPerColumn": 1,
+    "falseDuplicates": 0,
+    "dateControl": [
+      "2025-1-2",
+      "2025-01-02"
+    ],
+    "amountControl": [
+      " $20.00 ",
+      "20.00"
+    ]
+  },
+  "offlineAudit": [
+    {
+      "stage": "input",
+      "name": "Original data",
+      "values": [
+        "2024-1-2",
+        "2024-01-02",
+        "001"
+      ]
+    },
+    {
+      "stage": "input",
+      "name": "Cleaned data",
+      "values": [
+        "2024-1-2",
+        "2024-01-02",
+        "001"
+      ]
+    },
+    {
+      "stage": "reimport",
+      "name": "Original data",
+      "values": [
+        "2024-1-2",
+        "2024-01-02",
+        "001"
+      ]
+    },
+    {
+      "stage": "reimport",
+      "name": "Cleaned data",
+      "values": [
+        "2024-1-2",
+        "2024-01-02",
+        "001"
+      ]
+    }
+  ],
+  "roundTrips": [
+    {
+      "ext": "csv",
+      "bytes": 231,
+      "before": "6a7e477a545b3c962ad1caf567a73b1f7d8245c5e8cfd309c2b6e46a5796cf2e",
+      "after": "6a7e477a545b3c962ad1caf567a73b1f7d8245c5e8cfd309c2b6e46a5796cf2e",
+      "values": [
+        "2024-1-2",
+        "2024-01-02",
+        "12345678901234567890",
+        " A ",
+        "",
+        "000123",
+        "abc-001",
+        "ABC-001",
+        "1E10"
+      ],
+      "export": "Ledger-cleaned.csv"
+    },
+    {
+      "ext": "xlsx",
+      "bytes": 17028,
+      "before": "1ee1e1f02dffe9ab7bc0bfd2637546e69d867ee2a135dd63cb6c90fe7da6af96",
+      "after": "1ee1e1f02dffe9ab7bc0bfd2637546e69d867ee2a135dd63cb6c90fe7da6af96",
+      "values": [
+        "2024-1-2",
+        "2024-01-02",
+        "12345678901234567890",
+        " A ",
+        "",
+        "000123",
+        "abc-001",
+        "ABC-001",
+        "1E10"
+      ],
+      "export": "Ledger-cleaned.csv"
+    },
+    {
+      "ext": "json",
+      "bytes": 502,
+      "before": "d81e69230a689205430bef524c28ad5c804f476b9e45cef8463344950751b448",
+      "after": "d81e69230a689205430bef524c28ad5c804f476b9e45cef8463344950751b448",
+      "values": [
+        "2024-1-2",
+        "2024-01-02",
+        "12345678901234567890",
+        " A ",
+        "",
+        null,
+        "null",
+        "1E10",
+        "@X"
+      ],
+      "export": "Ledger-cleaned.json"
+    }
+  ],
+  "joins": [
+    {
+      "lang": "SQL",
+      "keys": [
+        "000123",
+        "123",
+        "001",
+        "1",
+        "12345678901234567890",
+        "12345678901234567891"
+      ],
+      "rows": [
+        "Alpha9",
+        "Beta12"
+      ],
+      "expected": [
+        "Alpha9",
+        "Beta12"
+      ]
+    },
+    {
+      "lang": "Python",
+      "keys": [
+        "000123",
+        "123",
+        "001",
+        "1",
+        "12345678901234567890",
+        "12345678901234567891"
+      ],
+      "rows": [
+        "Alpha9",
+        "Beta12"
+      ],
+      "expected": [
+        "Alpha9",
+        "Beta12"
+      ]
+    },
+    {
+      "lang": "SQL",
+      "keys": [
+        "2024-1-2",
+        "2024-01-02",
+        "000123",
+        "123",
+        "001",
+        "1",
+        "12345678901234567890",
+        "12345678901234567891",
+        "ABC-001",
+        "abc-001",
+        " A ",
+        "A"
+      ],
+      "rows": [
+        "Alpha36",
+        "Beta42"
+      ],
+      "expected": [
+        "Alpha36",
+        "Beta42"
+      ]
+    },
+    {
+      "lang": "Python",
+      "keys": [
+        "2024-1-2",
+        "2024-01-02",
+        "000123",
+        "123",
+        "001",
+        "1",
+        "12345678901234567890",
+        "12345678901234567891",
+        "ABC-001",
+        "abc-001",
+        " A ",
+        "A"
+      ],
+      "rows": [
+        "Alpha36",
+        "Beta42"
+      ],
+      "expected": [
+        "Alpha36",
+        "Beta42"
+      ]
+    }
+  ],
+  "model": "Intercepted synthetic responses, real SQLite and MicroPython execution",
+  "commands": {
+    "npm run build": "built in 26.67s",
+    "npm run build:web": "built in 30.24s",
+    "node scripts/check-web.mjs": "Verified offline",
+    "npm test": "79 passed (5.6m)"
+  },
+  "summary": {
+    "baseline": 67,
+    "new": 12,
+    "passed": 79,
+    "failed": 0,
+    "skipped": 0
+  },
+  "tests": [
+    {
+      "test": "tests/agent.spec.ts:11:1 › offline multi-sheet analysis pauses, resumes, verifies, and stops (13.3s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/agent.spec.ts:32:1 › ranking from a real CSV, correction and mobile layout (13.2s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/agent.spec.ts:47:1 › plan validation rejects raw code and invalid field references (158ms)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/agent.spec.ts:55:1 › local model repairs an unsafe plan, respects privacy and never gets cell contents (11.1s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/agent.spec.ts:87:1 › mistyped dates trigger a bounded execution retry and leave cleaning settings intact (5.0s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/agent.spec.ts:99:1 › guided Python runs without SQL (5.3s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/analyst.spec.ts:17:1 › the sample question includes both cleaned sheets and respects date and field names (31ms)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/analyst.spec.ts:32:1 › offline questions, monthly comparisons, filters, edits and invalidation (6.7s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/analyst.spec.ts:63:1 › answers reflect cleaning changes and grouped sums, and reject unsupported operations (4.4s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/analyst.spec.ts:79:1 › invalid GGUF leaves built-in available and JSON data can be queried (3.3s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/cleaning.spec.ts:11:1 › calendar, money, blanks and identifiers stay exact (16ms)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/cleaning.spec.ts:37:1 › sample comparison reproduces the mockup and highlights three changes (4.1s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/cleaning.spec.ts:60:1 › local CSV cleaning, filters, removal, export and undo (4.7s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/cleaning.spec.ts:102:1 › sheet rules stay separate and JSON null differs from literal text (3.9s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/cleaning.spec.ts:129:1 › Find duplicates goes directly to matching pairs without editing the draft (3.2s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/context.spec.ts:13:1 › guided grouping looks up customer regions and keeps ranking context (5.7s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/context.spec.ts:23:2 › SQL joins files, feeds verified steps forward and keeps prior rows local (8.4s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/context.spec.ts:23:2 › Python joins files, feeds verified steps forward and keeps prior rows local (8.7s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/context.spec.ts:65:1 › guided joins reject repeated dimension keys (3.2s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/context.spec.ts:79:2 › SQL catches two matching inflated regional totals and repairs them (5.4s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/context.spec.ts:79:2 › Python catches two matching inflated regional totals and repairs them (5.4s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/custom.spec.ts:3:1 › rejects host access, attributes and SQL side effects (15ms)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/custom.spec.ts:7:1 › custom question uses model code and retries on disagreement (5.3s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/custom.spec.ts:41:1 › accepts a verified one-number Python vector (4.4s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/custom.spec.ts:70:1 › rejects scalar aggregate before LIMIT and duplicate verification queries (4ms)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/custom.spec.ts:77:1 › repairs a scalar loop observed with the offline coder before verification (4.5s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/direct.spec.ts:3:1 › direct library verifies file integrity without Ollama or credentials (3.3s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/direct.spec.ts:26:1 › direct transfers pause, resume and cancel from the library (3.1s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/direct.spec.ts:44:1 › the 16 GB recommendation uses the larger direct Coder model (3.0s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/engine.spec.ts:4:1 › inference covers common types and preserves original values (8ms)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/engine.spec.ts:20:1 › CSV quoted fields survive streaming, type inspection and header changes offline (3.3s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/engine.spec.ts:37:1 › paged CSV matches across blocks, can jump and never feeds a sample to analysis (4.5s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/gpu.spec.ts:10:1 › no adapter blocks the large transfer (3.6s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/gpu.spec.ts:24:1 › real WebLLM worker requests the 7B config and cancels (3.7s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/gpu.spec.ts:39:3 › SQL executes alone with simulated WebGPU inference (4.6s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/gpu.spec.ts:39:3 › Python executes alone with simulated WebGPU inference (5.1s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/guided-scope.spec.ts:24:40 › SQL guided scope matrix (21.5s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/guided-scope.spec.ts:24:40 › Python guided scope matrix (21.5s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/guided-scope.spec.ts:51:40 › SQL guided model cannot omit a local filter (4.9s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/guided-scope.spec.ts:51:40 › Python guided model cannot omit a local filter (4.8s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/guided-scope.spec.ts:81:1 › scope verification rejects dropped predicates and different rows even at equal sums (35ms)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/home.spec.ts:3:1 › homepage fits desktop, small windows and phones using only local assets (4.7s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/home.spec.ts:33:1 › mode, inline answer, reset and validation (2.8s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/home.spec.ts:58:1 › settings preserve drafts and change Enter behavior (3.5s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/home.spec.ts:77:1 › prompts and the workspace demo preserve the workspace across sections (3.7s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/home.spec.ts:116:1 › mobile menu works with keyboard and touch-sized controls (2.8s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/identifiers.spec.ts:9:1 › B02 audit identifiers before and after default cleaning (2ms)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/identifiers.spec.ts:15:1 › identifier spelling, missing states, duplicate identity and ordinary transformations (58ms)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/identifiers.spec.ts:36:1 › numeric-only keys stay text with or without an explicit key name (20ms)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/identifiers.spec.ts:45:1 › formula-like identifiers use a safe, exact JSON export (4ms)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/identifiers.spec.ts:55:3 › csv comparison, reset, export, reimport and source integrity (4.4s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/identifiers.spec.ts:55:3 › xlsx comparison, reset, export, reimport and source integrity (4.4s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/identifiers.spec.ts:55:3 › json comparison, reset, export, reimport and source integrity (4.2s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/identifiers.spec.ts:100:1 › unfamiliar header keeps colliding date keys and explicit null survives blank removal (9ms)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/identifiers.spec.ts:106:3 › SQL digit-only exact cross-file key join with real engine and stubbed model (4.2s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/identifiers.spec.ts:106:3 › Python digit-only exact cross-file key join with real engine and stubbed model (4.4s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/identifiers.spec.ts:106:3 › SQL mixed exact cross-file key join with real engine and stubbed model (4.5s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/identifiers.spec.ts:106:3 › Python mixed exact cross-file key join with real engine and stubbed model (4.3s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/imports.spec.ts:36:1 › picker loads CSV locally with pagination and optional headers (3.5s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/imports.spec.ts:73:1 › mixed drop imports JSON and CSV, keeps good files, handles duplicates and re-adding (4.8s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/imports.spec.ts:107:3 › opens a real multi-sheet xlsx workbook with a mobile preview (3.3s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/imports.spec.ts:107:3 › opens a real multi-sheet xls workbook with a mobile preview (3.3s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/imports.spec.ts:131:1 › malformed, empty and oversized inputs do not replace the draft (3.2s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/models.spec.ts:3:1 › Ollama uses the saved model, scoped context and session history only (8.6s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/models.spec.ts:60:1 › library searches, filters, estimates memory and gates downloads (3.4s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/models.spec.ts:73:1 › model transfers can pause, resume, cancel and recover from errors (3.6s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/models.spec.ts:101:1 › offline connection failure is visible and a cancelled reply stays dismissed (3.1s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/models.spec.ts:130:1 › desktop starts bundled runtime and keeps the external connection separate (2.9s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/shell.spec.ts:3:1 › design preview uses local assets and supports keyboard interaction (2.8s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/shell.spec.ts:31:1 › minimum desktop width and narrow layouts fit (2.4s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/shortcuts.spec.ts:3:1 › local shortcuts work directly on uploaded data offline (3.8s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/verification.spec.ts:6:1 › rejects empty widths, large integer errors and aliases masquerading as checks (3ms)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/verification.spec.ts:13:1 › source checks only cover complete unambiguous requests (5ms)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/verification.spec.ts:25:3 › SQL retries invalid JSON and matching wrong calculations within a shared budget (5.5s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/verification.spec.ts:25:3 › Python retries invalid JSON and matching wrong calculations within a shared budget (5.3s)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/verification.spec.ts:62:1 › cross-file checks preserve ID text, reject dropped or repeated groups and handle reversed file order (6ms)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/verification.spec.ts:70:1 › reject ambiguous lookup rows and missing matches before analysis (2ms)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/verification.spec.ts:78:1 › scalar follow-up checks use the prior answer and respect scope (7ms)",
+      "status": "PASS"
+    },
+    {
+      "test": "tests/verification.spec.ts:89:1 › explicit two-file join cannot pass with a single source (1ms)",
+      "status": "PASS"
+    }
+  ],
+  "limitations": [
+    "Identification depends on headings and available values. Explicit ID markers take priority. Unknown columns get extra protection for padded integers, long digits and colliding year-first dates. A single unlabeled date or ordinary integer can still be indistinguishable from a measure. Confirm header selection. The streaming inspection badge can differ from the conservative full-column decision.",
+    "CSV has no native null. Missing JSON properties and absent Excel cells become blanks. The blank-row option still removes wholly empty text rows. Use JSON with explicit null for typed missing identifiers. CSV opened in other spreadsheet programs may be auto-converted.",
+    "XLSX tests used text cells. Excel numeric/date cells use workbook display formatting. Precision or original spelling lost upstream cannot be recovered. Legacy XLS and external spreadsheet resaves were not tested.",
+    "Use quoted JSON strings for exact tokens across browsers. Modern Chromium exposed the original large integer token. Without token support the importer rejects unsafe integers. Unquoted decimals or exponents in unnamed arrays can already have changed representation.",
+    "Guided filters that require folding an identifier ask for custom analysis. Missing and empty join keys are excluded from automatic relationship matching. Explicit user or model casts can still change identifiers. No live model, GPU or external service was used. B03 remains open."
+  ]
+}

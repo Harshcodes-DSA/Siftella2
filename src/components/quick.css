@@ -1,0 +1,16 @@
+.home .quick-dialog { width:min(94vw,820px); }
+.home .quick-dialog h2 { font-size:clamp(23px,3vw,34px); margin-bottom:14px; }
+.quick-dialog .file-selectors,.quick-controls {display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
+.quick-dialog select { max-width:100%;min-width:0;padding:7px;border:1px solid #11111155;border-radius:10px;font-size:14px;font-weight:500; }
+.quick-dialog small { margin-left:auto;color:var(--muted) }
+.home .quick-controls label {font-size:13px; min-width:0;flex-wrap:wrap}
+.quick-controls select { max-width:min(180px,68vw) }
+.quick-stat {padding:13px 16px;border-radius:12px;background:var(--color-ink);color:var(--color-cream);font-size:15px;font-weight:550;overflow-wrap:anywhere;margin-bottom:14px}
+.plot {overflow:auto}
+.plot svg {width:100%;min-width:540px;font-size:12px;fill:currentColor}
+.quick-dialog .file-pages { margin:0 0 8px }
+.quick-dialog .file-pages button {border-radius:8px}
+.quick-dialog button:disabled {opacity:.4}
+.quick-dialog .table-scroll {border:1px solid var(--line);border-radius:12px}
+.quick-dialog .table-scroll th:first-child {width:auto;min-width:8em;text-align:left;white-space:normal;padding-left:12px}
+.quick-dialog .table-scroll thead th {background:#1111110a}

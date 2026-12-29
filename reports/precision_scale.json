@@ -1,0 +1,102 @@
+{
+  "platform": "linux",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "measurements": [
+    {
+      "engine": "SQL",
+      "size": 1000,
+      "expected": 49500,
+      "requests": [],
+      "browser": "156.0.8078.79",
+      "peakMiB": 804,
+      "baseMiB": 717,
+      "importMs": 788,
+      "analysisMs": 2210,
+      "actual": 49500,
+      "check": [
+        "SQL · Checked against cleaned rows"
+      ],
+      "pass": true
+    },
+    {
+      "engine": "Python",
+      "size": 1000,
+      "expected": 49500,
+      "requests": [],
+      "browser": "156.0.8078.79",
+      "peakMiB": 797,
+      "baseMiB": 715,
+      "importMs": 630,
+      "analysisMs": 1578,
+      "actual": 49500,
+      "check": [
+        "Python · Checked against cleaned rows"
+      ],
+      "pass": true
+    },
+    {
+      "engine": "SQL",
+      "size": 10000,
+      "expected": 495000,
+      "requests": [],
+      "browser": "156.0.8078.79",
+      "peakMiB": 826,
+      "baseMiB": 715,
+      "importMs": 670,
+      "analysisMs": 2167,
+      "actual": 495000,
+      "check": [
+        "SQL · Checked against cleaned rows"
+      ],
+      "pass": true
+    },
+    {
+      "engine": "Python",
+      "size": 10000,
+      "expected": 495000,
+      "requests": [],
+      "browser": "156.0.8078.79",
+      "peakMiB": 803,
+      "baseMiB": 717,
+      "importMs": 730,
+      "analysisMs": 1965,
+      "actual": 495000,
+      "check": [
+        "Python · Checked against cleaned rows"
+      ],
+      "pass": true
+    },
+    {
+      "engine": "SQL",
+      "size": 100000,
+      "expected": 4950000,
+      "requests": [],
+      "browser": "156.0.8078.79",
+      "peakMiB": 883,
+      "baseMiB": 718,
+      "importMs": 1705,
+      "analysisMs": 2815,
+      "actual": 4950000,
+      "check": [
+        "SQL · Checked against cleaned rows"
+      ],
+      "pass": true
+    },
+    {
+      "engine": "Python",
+      "size": 100000,
+      "expected": 4950000,
+      "requests": [],
+      "browser": "156.0.8078.79",
+      "peakMiB": 884,
+      "baseMiB": 720,
+      "importMs": 1461,
+      "analysisMs": 3437,
+      "actual": 4950000,
+      "check": [
+        "Python · Checked against cleaned rows"
+      ],
+      "pass": true
+    }
+  ]
+}

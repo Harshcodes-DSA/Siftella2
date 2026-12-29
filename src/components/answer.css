@@ -1,0 +1,39 @@
+.local-answer { overflow-wrap:anywhere; }
+.answer-top,.answer-top>span,.local-answer button,.answer-bottom,.thinking,.model-options h3 {
+  display:flex; align-items:center; gap:7px;
+}
+.answer-top,.answer-bottom { font-size:13px; font-weight:540; }
+.answer-top>span { margin-right:auto; min-width:0; white-space:nowrap; }
+.answer-top>span span { overflow:hidden; text-overflow:ellipsis; }
+.answer-top>span svg,.thinking svg,.model-options svg { color:var(--color-orange); flex-shrink:0; }
+.local-answer button { padding:5px; flex-shrink:0; }
+.local-answer button:hover { text-decoration:underline; text-decoration-color:var(--color-orange); }
+.local-answer h2 { display:block; font-size:clamp(21px,3vw,34px); line-height:1.16; margin:10px 0 16px; max-height:3.5em; overflow:auto; }
+.answer-body { max-height:clamp(170px,calc(100svh - 530px),455px); overflow:auto; scrollbar-color:#1114 transparent; scrollbar-width:thin; border-block:1px solid var(--line); }
+.answer-body article,.answer-body>p,.thinking { padding:10px 4px; }
+.answer-body article+article { border-top:1px solid var(--line); }
+.answer-body small,.answer-body p,.answer-bottom { color:var(--muted); }
+.answer-body small { display:block; font-size:13px; }
+.answer-body h3 { font-size:clamp(19px,2.3vw,26px); font-weight:650; letter-spacing:-.04em; line-height:1.25; padding-left:12px; border-left:3px solid var(--color-orange); margin:7px 0 3px; }
+.answer-body article p { font-size:14px; }
+.answer-table { overflow:auto; border:1px solid var(--line); border-radius:13px; margin-top:10px; }
+.answer-table table { width:100%; font-variant-numeric:tabular-nums; font-size:14px; }
+.answer-table :is(th,td) { padding:4px 14px; text-align:right; white-space:nowrap; }
+.answer-table :is(th,td):first-child { text-align:left; }
+.answer-table th { background:#11111109; font-weight:580; }
+.answer-table td { border-top:1px solid var(--line); }
+.answer-bottom { justify-content:space-between; margin-top:5px; font-size:12px; }
+.local-answer+.composer { margin-top:14px; min-height:0; padding-block:15px; }
+.answer-body p {white-space:pre-wrap}
+.answer-body summary {cursor:pointer;padding:8px 4px;font-size:14px}
+@media(max-width:540px) {
+  .answer-top { font-size:12px; gap:3px; }
+  .answer-body { max-height:clamp(155px,calc(100svh - 535px),390px); }
+  .answer-table :is(th,td) { padding:4px 9px; font-size:13px; }
+  .answer-bottom { font-size:11px; }
+}
+.local-answer+.composer .prompt textarea { min-height:1.45em; height:1.45em; }
+.local-answer+.composer .prompt textarea:not(:placeholder-shown) { height:2.7em; }
+.local-answer+.composer .prompt textarea:focus-visible:placeholder-shown { outline:none; }
+.local-answer+.composer:focus-within { box-shadow:0 0 0 2px var(--color-orange); }
+.local-answer~.suggestions { margin-top:16px; }

@@ -1,0 +1,826 @@
+{
+  "batch": 3,
+  "issue": "B03",
+  "decision": "PASS",
+  "scope": "B03 only, supported verification and fail-closed trust handling",
+  "rootCause": "The custom worker compared rectangular output values with verifyRows. A false return from the optional source check meant unsupported intent, yet the worker stored every agreeing output in a list called verified. The runner unconditionally logged Verified. The result card could simultaneously say Review both for intent. The session remembered any successfully completed answer and described it to the next model as verified.",
+  "architecture": [
+    "The existing local model still supplies plans and two dynamic programs. SQLite and MicroPython run independently. No model statement about intent or correctness grants trust.",
+    "The worker checks execution, then numerical agreement. semantic.ts resolves supported complete questions from the cleaned schemas and rows. For simple scalar aggregates it selects the unique measure, parses supported equality and comparison conditions and computes the expected number locally. It independently reads each supported whole program, compares source, measure, operation, ordered row indices and predicates. Different memberships fail even at equal sums. Equivalent populations with unproven conditions remain incomplete.",
+    "For grouped questions the existing reference computes every group locally, checking lookup uniqueness, coverage and exact keys. The new verifier additionally requires a supported primary grouping expression and matching field and join indices for full status. Group order is immaterial unless explicitly requested. Recognized top/bottom value lists are checked for count, direction and contents. A matching ranked output alone stays incomplete.",
+    "Supported two-step questions check a grouped first step followed by a range or total. Other intermediate outputs can remain available as provisional inputs within the same run. Incomplete evidence propagates through that run. A failed step never advances the queue. Only complete chains can populate the next request. Prior scalar operations use the trusted local value and require a recognizable reference to prev.",
+    "The runner reports execution and agreement separately, then uses the same verdict function for cards and activity. Incomplete runs use an explicit summary and no checkmark. The previous memory snapshot is consumed at launch to avoid stale fallback after failure, cancellation or an unresolved answer. Repair prompts describe intermediate evidence and use fixed diagnostic guidance without attaching source rows."
+  ],
+  "statuses": {
+    "Execution successful": "Both programs ran. No claim about their agreement or the question.",
+    "Calculations agree": "Dimensions, order and values match within the existing numerical tolerance. Scope remains unchecked.",
+    "Verified": "The independent reference matches the result and the supported program structure binds it to the requested inputs or a trusted scalar. All preceding steps must qualify.",
+    "Semantic verification incomplete": "Execution and comparison succeeded, but some intent or program evidence could not be established. The answer remains visible for review and is excluded from follow-up memory.",
+    "Verification failed": "A mismatch, unsafe input relationship or other blocking error prevented successful verification. The error detail identifies the cause. Failed attempts do not enter the result list."
+  },
+  "filesModified": [
+    "src/agent/LiveAnalysis.tsx",
+    "src/agent/engine.worker.ts",
+    "src/agent/run.ts",
+    "src/agent/verification.ts",
+    "src/ai/ollama.ts",
+    "src/ai/useAnalyst.ts",
+    "tests/context.spec.ts",
+    "web/index.html"
+  ],
+  "filesCreated": [
+    "src/agent/semantic.ts",
+    "tests/semantic.spec.ts",
+    "reports/stabilization_batch_3_verification.md",
+    "reports/stabilization_batch_3_test_results.json"
+  ],
+  "audit": {
+    "csv": "Zone,Sales\nEast,17\nWest,40\nEast,6",
+    "expected": 23,
+    "question": "Sum Sales for East only",
+    "redCommand": "node_modules/.bin/playwright test semantic.spec.ts",
+    "before": [
+      {
+        "lang": "SQL",
+        "q": "Sum Sales for East only",
+        "calls": 1,
+        "rows": [
+          "63"
+        ],
+        "status": "Analysis complete",
+        "cards": [
+          "SQL calculations agree · Review both for intent"
+        ],
+        "verified": true
+      },
+      {
+        "lang": "Python",
+        "q": "Sum Sales for East only",
+        "calls": 1,
+        "rows": [
+          "63"
+        ],
+        "status": "Analysis complete",
+        "cards": [
+          "Python calculations agree · Review both for intent"
+        ],
+        "verified": true
+      }
+    ],
+    "after": [
+      {
+        "lang": "SQL",
+        "q": "Sum Sales for East only",
+        "calls": 3,
+        "rows": [],
+        "status": "Verification failed · Analysis stopped",
+        "cards": [],
+        "verified": false
+      },
+      {
+        "lang": "Python",
+        "q": "Sum Sales for East only",
+        "calls": 3,
+        "rows": [],
+        "status": "Verification failed · Analysis stopped",
+        "cards": [],
+        "verified": false
+      },
+      {
+        "lang": "SQL",
+        "q": "Sum Sales for East only",
+        "calls": 1,
+        "rows": [
+          "23"
+        ],
+        "status": "Analysis complete",
+        "cards": [
+          "SQL calculations agree · Verified · Checked against cleaned data"
+        ],
+        "verified": true
+      },
+      {
+        "lang": "SQL",
+        "q": "Sum Sales for East only",
+        "calls": 2,
+        "rows": [
+          "23"
+        ],
+        "status": "Analysis complete",
+        "cards": [
+          "SQL calculations agree · Verified · Checked against cleaned data"
+        ],
+        "verified": true
+      },
+      {
+        "lang": "Python",
+        "q": "Sum Sales for East only",
+        "calls": 1,
+        "rows": [
+          "23"
+        ],
+        "status": "Analysis complete",
+        "cards": [
+          "Python calculations agree · Verified · Checked against cleaned data"
+        ],
+        "verified": true
+      },
+      {
+        "lang": "Python",
+        "q": "Sum Sales for East only",
+        "calls": 2,
+        "rows": [
+          "23"
+        ],
+        "status": "Analysis complete",
+        "cards": [
+          "Python calculations agree · Verified · Checked against cleaned data"
+        ],
+        "verified": true
+      }
+    ]
+  },
+  "environment": "Linux Chromium, CHROMIUM_PATH=/usr/bin/chromium, npm_config_offline=true",
+  "commands": {
+    "npm test": "100 passed (8.6m)",
+    "npm run build": "built in 20.11s",
+    "npm run build:web": "built in 23.55s",
+    "node scripts/check-web.mjs": "Verified offline"
+  },
+  "summary": {
+    "existing": 79,
+    "added": 21,
+    "passed": 100,
+    "failed": 0,
+    "skipped": 0
+  },
+  "testResults": [
+    "tests/agent.spec.ts:11:1 › offline multi-sheet analysis pauses, resumes, verifies, and stops (11.6s)",
+    "tests/agent.spec.ts:32:1 › ranking from a real CSV, correction and mobile layout (10.4s)",
+    "tests/agent.spec.ts:47:1 › plan validation rejects raw code and invalid field references (43ms)",
+    "tests/agent.spec.ts:55:1 › local model repairs an unsafe plan, respects privacy and never gets cell contents (11.2s)",
+    "tests/agent.spec.ts:87:1 › mistyped dates trigger a bounded execution retry and leave cleaning settings intact (7.1s)",
+    "tests/agent.spec.ts:99:1 › guided Python runs without SQL (7.6s)",
+    "tests/analyst.spec.ts:17:1 › the sample question includes both cleaned sheets and respects date and field names (60ms)",
+    "tests/analyst.spec.ts:32:1 › offline questions, monthly comparisons, filters, edits and invalidation (8.5s)",
+    "tests/analyst.spec.ts:63:1 › answers reflect cleaning changes and grouped sums, and reject unsupported operations (5.6s)",
+    "tests/analyst.spec.ts:79:1 › invalid GGUF leaves built-in available and JSON data can be queried (3.5s)",
+    "tests/cleaning.spec.ts:11:1 › calendar, money, blanks and identifiers stay exact (15ms)",
+    "tests/cleaning.spec.ts:37:1 › sample comparison reproduces the mockup and highlights three changes (3.5s)",
+    "tests/cleaning.spec.ts:60:1 › local CSV cleaning, filters, removal, export and undo (4.6s)",
+    "tests/cleaning.spec.ts:102:1 › sheet rules stay separate and JSON null differs from literal text (4.2s)",
+    "tests/cleaning.spec.ts:129:1 › Find duplicates goes directly to matching pairs without editing the draft (3.4s)",
+    "tests/context.spec.ts:13:1 › guided grouping looks up customer regions and keeps ranking context (5.7s)",
+    "tests/context.spec.ts:23:2 › SQL joins files, feeds verified steps forward and keeps prior rows local (9.0s)",
+    "tests/context.spec.ts:23:2 › Python joins files, feeds verified steps forward and keeps prior rows local (8.7s)",
+    "tests/context.spec.ts:67:1 › guided joins reject repeated dimension keys (3.0s)",
+    "tests/context.spec.ts:81:2 › SQL catches two matching inflated regional totals and repairs them (5.7s)",
+    "tests/context.spec.ts:81:2 › Python catches two matching inflated regional totals and repairs them (5.6s)",
+    "tests/custom.spec.ts:3:1 › rejects host access, attributes and SQL side effects (23ms)",
+    "tests/custom.spec.ts:7:1 › custom question uses model code and retries on disagreement (5.6s)",
+    "tests/custom.spec.ts:41:1 › accepts a verified one-number Python vector (4.5s)",
+    "tests/custom.spec.ts:70:1 › rejects scalar aggregate before LIMIT and duplicate verification queries (8ms)",
+    "tests/custom.spec.ts:77:1 › repairs a scalar loop observed with the offline coder before verification (4.5s)",
+    "tests/direct.spec.ts:3:1 › direct library verifies file integrity without Ollama or credentials (3.4s)",
+    "tests/direct.spec.ts:26:1 › direct transfers pause, resume and cancel from the library (3.3s)",
+    "tests/direct.spec.ts:44:1 › the 16 GB recommendation uses the larger direct Coder model (2.9s)",
+    "tests/engine.spec.ts:4:1 › inference covers common types and preserves original values (11ms)",
+    "tests/engine.spec.ts:20:1 › CSV quoted fields survive streaming, type inspection and header changes offline (3.6s)",
+    "tests/engine.spec.ts:37:1 › paged CSV matches across blocks, can jump and never feeds a sample to analysis (4.8s)",
+    "tests/gpu.spec.ts:10:1 › no adapter blocks the large transfer (3.0s)",
+    "tests/gpu.spec.ts:24:1 › real WebLLM worker requests the 7B config and cancels (3.3s)",
+    "tests/gpu.spec.ts:39:3 › SQL executes alone with simulated WebGPU inference (5.6s)",
+    "tests/gpu.spec.ts:39:3 › Python executes alone with simulated WebGPU inference (5.9s)",
+    "tests/guided-scope.spec.ts:24:40 › SQL guided scope matrix (23.1s)",
+    "tests/guided-scope.spec.ts:24:40 › Python guided scope matrix (22.3s)",
+    "tests/guided-scope.spec.ts:51:40 › SQL guided model cannot omit a local filter (5.4s)",
+    "tests/guided-scope.spec.ts:51:40 › Python guided model cannot omit a local filter (5.2s)",
+    "tests/guided-scope.spec.ts:81:1 › scope verification rejects dropped predicates and different rows even at equal sums (52ms)",
+    "tests/home.spec.ts:3:1 › homepage fits desktop, small windows and phones using only local assets (7.4s)",
+    "tests/home.spec.ts:33:1 › mode, inline answer, reset and validation (3.9s)",
+    "tests/home.spec.ts:58:1 › settings preserve drafts and change Enter behavior (5.7s)",
+    "tests/home.spec.ts:77:1 › prompts and the workspace demo preserve the workspace across sections (4.7s)",
+    "tests/home.spec.ts:116:1 › mobile menu works with keyboard and touch-sized controls (3.0s)",
+    "tests/identifiers.spec.ts:9:1 › B02 audit identifiers before and after default cleaning (3ms)",
+    "tests/identifiers.spec.ts:15:1 › identifier spelling, missing states, duplicate identity and ordinary transformations (116ms)",
+    "tests/identifiers.spec.ts:36:1 › numeric-only keys stay text with or without an explicit key name (24ms)",
+    "tests/identifiers.spec.ts:45:1 › formula-like identifiers use a safe, exact JSON export (5ms)",
+    "tests/identifiers.spec.ts:55:3 › csv comparison, reset, export, reimport and source integrity (4.6s)",
+    "tests/identifiers.spec.ts:55:3 › xlsx comparison, reset, export, reimport and source integrity (5.0s)",
+    "tests/identifiers.spec.ts:55:3 › json comparison, reset, export, reimport and source integrity (4.3s)",
+    "tests/identifiers.spec.ts:100:1 › unfamiliar header keeps colliding date keys and explicit null survives blank removal (1ms)",
+    "tests/identifiers.spec.ts:106:3 › SQL digit-only exact cross-file key join with real engine and stubbed model (4.9s)",
+    "tests/identifiers.spec.ts:106:3 › Python digit-only exact cross-file key join with real engine and stubbed model (4.7s)",
+    "tests/identifiers.spec.ts:106:3 › SQL mixed exact cross-file key join with real engine and stubbed model (4.6s)",
+    "tests/identifiers.spec.ts:106:3 › Python mixed exact cross-file key join with real engine and stubbed model (4.5s)",
+    "tests/imports.spec.ts:36:1 › picker loads CSV locally with pagination and optional headers (4.0s)",
+    "tests/imports.spec.ts:73:1 › mixed drop imports JSON and CSV, keeps good files, handles duplicates and re-adding (5.5s)",
+    "tests/imports.spec.ts:107:3 › opens a real multi-sheet xlsx workbook with a mobile preview (4.9s)",
+    "tests/imports.spec.ts:107:3 › opens a real multi-sheet xls workbook with a mobile preview (3.9s)",
+    "tests/imports.spec.ts:131:1 › malformed, empty and oversized inputs do not replace the draft (3.4s)",
+    "tests/models.spec.ts:3:1 › Ollama uses the saved model, scoped context and session history only (10.2s)",
+    "tests/models.spec.ts:60:1 › library searches, filters, estimates memory and gates downloads (3.4s)",
+    "tests/models.spec.ts:73:1 › model transfers can pause, resume, cancel and recover from errors (3.6s)",
+    "tests/models.spec.ts:101:1 › offline connection failure is visible and a cancelled reply stays dismissed (3.4s)",
+    "tests/models.spec.ts:130:1 › desktop starts bundled runtime and keeps the external connection separate (3.6s)",
+    "tests/semantic.spec.ts:37:2 › SQL B03 omitted filter exhausts budget (6.2s)",
+    "tests/semantic.spec.ts:37:2 › Python B03 omitted filter exhausts budget (6.1s)",
+    "tests/semantic.spec.ts:63:2 › SQL correct filter and automatic repair (6.3s)",
+    "tests/semantic.spec.ts:73:2 › SQL rejects equal-sum wrong rows, wrong metric, wrong aggregation and limit (13.5s)",
+    "tests/semantic.spec.ts:81:2 › SQL wrong source table despite equal output (7.8s)",
+    "tests/semantic.spec.ts:85:2 › SQL multiple, numeric and date predicates (9.5s)",
+    "tests/semantic.spec.ts:99:2 › SQL incomplete intent and follow-up isolation (8.2s)",
+    "tests/semantic.spec.ts:118:2 › SQL incorrect grouping and incorrect intermediate cannot verify a chain (8.7s)",
+    "tests/semantic.spec.ts:127:4 › SQL rejects duplicate join keys (4.1s)",
+    "tests/semantic.spec.ts:127:4 › SQL rejects missing join keys (4.0s)",
+    "tests/semantic.spec.ts:63:2 › Python correct filter and automatic repair (6.6s)",
+    "tests/semantic.spec.ts:73:2 › Python rejects equal-sum wrong rows, wrong metric, wrong aggregation and limit (13.9s)",
+    "tests/semantic.spec.ts:81:2 › Python wrong source table despite equal output (6.8s)",
+    "tests/semantic.spec.ts:85:2 › Python multiple, numeric and date predicates (9.9s)",
+    "tests/semantic.spec.ts:99:2 › Python incomplete intent and follow-up isolation (8.6s)",
+    "tests/semantic.spec.ts:118:2 › Python incorrect grouping and incorrect intermediate cannot verify a chain (8.6s)",
+    "tests/semantic.spec.ts:127:4 › Python rejects duplicate join keys (3.8s)",
+    "tests/semantic.spec.ts:127:4 › Python rejects missing join keys (3.7s)",
+    "tests/semantic.spec.ts:138:2 › SQL inflated cross join and wrong grouping rejected on source data (6.3s)",
+    "tests/semantic.spec.ts:138:2 › Python inflated cross join and wrong grouping rejected on source data (6.2s)",
+    "tests/semantic.spec.ts:149:1 › Python earlier customer request with region labels cannot seed verified follow-ups (6.3s)",
+    "tests/shell.spec.ts:3:1 › design preview uses local assets and supports keyboard interaction (3.2s)",
+    "tests/shell.spec.ts:31:1 › minimum desktop width and narrow layouts fit (2.7s)",
+    "tests/shortcuts.spec.ts:3:1 › local shortcuts work directly on uploaded data offline (4.1s)",
+    "tests/verification.spec.ts:6:1 › rejects empty widths, large integer errors and aliases masquerading as checks (35ms)",
+    "tests/verification.spec.ts:13:1 › source checks only cover complete unambiguous requests (10ms)",
+    "tests/verification.spec.ts:25:3 › SQL retries invalid JSON and matching wrong calculations within a shared budget (5.7s)",
+    "tests/verification.spec.ts:25:3 › Python retries invalid JSON and matching wrong calculations within a shared budget (5.9s)",
+    "tests/verification.spec.ts:62:1 › cross-file checks preserve ID text, reject dropped or repeated groups and handle reversed file order (10ms)",
+    "tests/verification.spec.ts:70:1 › reject ambiguous lookup rows and missing matches before analysis (12ms)",
+    "tests/verification.spec.ts:78:1 › scalar follow-up checks use the prior answer and respect scope (7ms)",
+    "tests/verification.spec.ts:89:1 › explicit two-file join cannot pass with a single source (2ms)"
+  ],
+  "browserCases": [
+    {
+      "lang": "SQL",
+      "q": "Sum Sales for East only",
+      "calls": 3,
+      "rows": [],
+      "status": "Verification failed · Analysis stopped",
+      "cards": [],
+      "verified": false
+    },
+    {
+      "lang": "Python",
+      "q": "Sum Sales for East only",
+      "calls": 3,
+      "rows": [],
+      "status": "Verification failed · Analysis stopped",
+      "cards": [],
+      "verified": false
+    },
+    {
+      "lang": "SQL",
+      "q": "Sum Sales for East only",
+      "calls": 1,
+      "rows": [
+        "23"
+      ],
+      "status": "Analysis complete",
+      "cards": [
+        "SQL calculations agree · Verified · Checked against cleaned data"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "SQL",
+      "q": "Sum Sales for East only",
+      "calls": 2,
+      "rows": [
+        "23"
+      ],
+      "status": "Analysis complete",
+      "cards": [
+        "SQL calculations agree · Verified · Checked against cleaned data"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "SQL",
+      "q": "Sum Load for Pier only",
+      "calls": 3,
+      "rows": [],
+      "status": "Verification failed · Analysis stopped",
+      "cards": [],
+      "verified": false
+    },
+    {
+      "lang": "SQL",
+      "q": "Sum Load",
+      "calls": 3,
+      "rows": [],
+      "status": "Verification failed · Analysis stopped",
+      "cards": [],
+      "verified": false
+    },
+    {
+      "lang": "SQL",
+      "q": "Sum Load",
+      "calls": 3,
+      "rows": [],
+      "status": "Verification failed · Analysis stopped",
+      "cards": [],
+      "verified": false
+    },
+    {
+      "lang": "SQL",
+      "q": "Top 2 Load values",
+      "calls": 3,
+      "rows": [],
+      "status": "Verification failed · Analysis stopped",
+      "cards": [],
+      "verified": false
+    },
+    {
+      "lang": "SQL",
+      "q": "Sum Load",
+      "calls": 3,
+      "rows": [],
+      "status": "Verification failed · Analysis stopped",
+      "cards": [],
+      "verified": false
+    },
+    {
+      "lang": "SQL",
+      "q": "Sum Load where Depth > 4",
+      "calls": 2,
+      "rows": [
+        "24"
+      ],
+      "status": "Analysis complete",
+      "cards": [
+        "SQL calculations agree · Verified · Checked against cleaned data"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "SQL",
+      "q": "Sum Load where Date >= 2025-01-04",
+      "calls": 2,
+      "rows": [
+        "18"
+      ],
+      "status": "Analysis complete",
+      "cards": [
+        "SQL calculations agree · Verified · Checked against cleaned data"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "SQL",
+      "q": "Sum Load where Bay = Pier and Depth > 4",
+      "calls": 2,
+      "rows": [
+        "6"
+      ],
+      "status": "Analysis complete",
+      "cards": [
+        "SQL calculations agree · Verified · Checked against cleaned data"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "SQL",
+      "q": "Sum Load",
+      "calls": 1,
+      "rows": [
+        "36"
+      ],
+      "status": "Analysis complete",
+      "cards": [
+        "SQL calculations agree · Verified · Checked against cleaned data"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "SQL",
+      "q": "Give me the important total",
+      "calls": 1,
+      "rows": [
+        "36"
+      ],
+      "status": "Semantic verification incomplete · No follow-up result saved",
+      "cards": [
+        "SQL calculations agree · Semantic verification incomplete · Review intent before relying on this result"
+      ],
+      "verified": false
+    },
+    {
+      "lang": "SQL",
+      "q": "Compute risk-adjusted throughput",
+      "calls": 1,
+      "rows": [
+        "36"
+      ],
+      "status": "Semantic verification incomplete · No follow-up result saved",
+      "cards": [
+        "SQL calculations agree · Semantic verification incomplete · Review intent before relying on this result"
+      ],
+      "verified": false
+    },
+    {
+      "lang": "SQL",
+      "q": "Sum the products of Load and Depth",
+      "calls": 1,
+      "rows": [
+        "210"
+      ],
+      "status": "Semantic verification incomplete · No follow-up result saved",
+      "cards": [
+        "SQL calculations agree · Semantic verification incomplete · Review intent before relying on this result"
+      ],
+      "verified": false
+    },
+    {
+      "lang": "SQL",
+      "q": "Double that",
+      "calls": 1,
+      "rows": [
+        "36"
+      ],
+      "status": "Semantic verification incomplete · No follow-up result saved",
+      "cards": [
+        "SQL calculations agree · Semantic verification incomplete · Review intent before relying on this result"
+      ],
+      "verified": false
+    },
+    {
+      "lang": "SQL",
+      "q": "Total Load by Bay",
+      "calls": 3,
+      "rows": [],
+      "status": "Verification failed · Analysis stopped",
+      "cards": [],
+      "verified": false
+    },
+    {
+      "lang": "SQL",
+      "q": "Sum Load by Bay, then calculate the range",
+      "calls": 3,
+      "rows": [],
+      "status": "Verification failed · Analysis stopped",
+      "cards": [],
+      "verified": false
+    },
+    {
+      "lang": "SQL",
+      "q": "Sum Weight by Route",
+      "calls": 0,
+      "rows": [],
+      "status": "Verification failed · Analysis stopped",
+      "cards": [],
+      "verified": false
+    },
+    {
+      "lang": "SQL",
+      "q": "Sum Weight by Route",
+      "calls": 0,
+      "rows": [],
+      "status": "Verification failed · Analysis stopped",
+      "cards": [],
+      "verified": false
+    },
+    {
+      "lang": "Python",
+      "q": "Sum Sales for East only",
+      "calls": 1,
+      "rows": [
+        "23"
+      ],
+      "status": "Analysis complete",
+      "cards": [
+        "Python calculations agree · Verified · Checked against cleaned data"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "Python",
+      "q": "Sum Sales for East only",
+      "calls": 2,
+      "rows": [
+        "23"
+      ],
+      "status": "Analysis complete",
+      "cards": [
+        "Python calculations agree · Verified · Checked against cleaned data"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "Python",
+      "q": "Sum Load for Pier only",
+      "calls": 3,
+      "rows": [],
+      "status": "Verification failed · Analysis stopped",
+      "cards": [],
+      "verified": false
+    },
+    {
+      "lang": "Python",
+      "q": "Sum Load",
+      "calls": 3,
+      "rows": [],
+      "status": "Verification failed · Analysis stopped",
+      "cards": [],
+      "verified": false
+    },
+    {
+      "lang": "Python",
+      "q": "Sum Load",
+      "calls": 3,
+      "rows": [],
+      "status": "Verification failed · Analysis stopped",
+      "cards": [],
+      "verified": false
+    },
+    {
+      "lang": "Python",
+      "q": "Top 2 Load values",
+      "calls": 3,
+      "rows": [],
+      "status": "Verification failed · Analysis stopped",
+      "cards": [],
+      "verified": false
+    },
+    {
+      "lang": "Python",
+      "q": "Sum Load",
+      "calls": 3,
+      "rows": [],
+      "status": "Verification failed · Analysis stopped",
+      "cards": [],
+      "verified": false
+    },
+    {
+      "lang": "Python",
+      "q": "Sum Load where Depth > 4",
+      "calls": 2,
+      "rows": [
+        "24"
+      ],
+      "status": "Analysis complete",
+      "cards": [
+        "Python calculations agree · Verified · Checked against cleaned data"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "Python",
+      "q": "Sum Load where Date >= 2025-01-04",
+      "calls": 2,
+      "rows": [
+        "18"
+      ],
+      "status": "Analysis complete",
+      "cards": [
+        "Python calculations agree · Verified · Checked against cleaned data"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "Python",
+      "q": "Sum Load where Bay = Pier and Depth > 4",
+      "calls": 2,
+      "rows": [
+        "6"
+      ],
+      "status": "Analysis complete",
+      "cards": [
+        "Python calculations agree · Verified · Checked against cleaned data"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "Python",
+      "q": "Sum Load",
+      "calls": 1,
+      "rows": [
+        "36"
+      ],
+      "status": "Analysis complete",
+      "cards": [
+        "Python calculations agree · Verified · Checked against cleaned data"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "Python",
+      "q": "Give me the important total",
+      "calls": 1,
+      "rows": [
+        "36"
+      ],
+      "status": "Semantic verification incomplete · No follow-up result saved",
+      "cards": [
+        "Python calculations agree · Semantic verification incomplete · Review intent before relying on this result"
+      ],
+      "verified": false
+    },
+    {
+      "lang": "Python",
+      "q": "Compute risk-adjusted throughput",
+      "calls": 1,
+      "rows": [
+        "36"
+      ],
+      "status": "Semantic verification incomplete · No follow-up result saved",
+      "cards": [
+        "Python calculations agree · Semantic verification incomplete · Review intent before relying on this result"
+      ],
+      "verified": false
+    },
+    {
+      "lang": "Python",
+      "q": "Sum the products of Load and Depth",
+      "calls": 1,
+      "rows": [
+        "210"
+      ],
+      "status": "Semantic verification incomplete · No follow-up result saved",
+      "cards": [
+        "Python calculations agree · Semantic verification incomplete · Review intent before relying on this result"
+      ],
+      "verified": false
+    },
+    {
+      "lang": "Python",
+      "q": "Double that",
+      "calls": 1,
+      "rows": [
+        "36"
+      ],
+      "status": "Semantic verification incomplete · No follow-up result saved",
+      "cards": [
+        "Python calculations agree · Semantic verification incomplete · Review intent before relying on this result"
+      ],
+      "verified": false
+    },
+    {
+      "lang": "Python",
+      "q": "Total Load by Bay",
+      "calls": 3,
+      "rows": [],
+      "status": "Verification failed · Analysis stopped",
+      "cards": [],
+      "verified": false
+    },
+    {
+      "lang": "Python",
+      "q": "Sum Load by Bay, then calculate the range",
+      "calls": 3,
+      "rows": [],
+      "status": "Verification failed · Analysis stopped",
+      "cards": [],
+      "verified": false
+    },
+    {
+      "lang": "Python",
+      "q": "Sum Weight by Route",
+      "calls": 0,
+      "rows": [],
+      "status": "Verification failed · Analysis stopped",
+      "cards": [],
+      "verified": false
+    },
+    {
+      "lang": "Python",
+      "q": "Sum Weight by Route",
+      "calls": 0,
+      "rows": [],
+      "status": "Verification failed · Analysis stopped",
+      "cards": [],
+      "verified": false
+    },
+    {
+      "lang": "SQL",
+      "q": "Sum Weight by Route",
+      "calls": 3,
+      "rows": [],
+      "status": "Verification failed · Analysis stopped",
+      "cards": [],
+      "verified": false
+    },
+    {
+      "lang": "Python",
+      "q": "Sum Weight by Route",
+      "calls": 3,
+      "rows": [],
+      "status": "Verification failed · Analysis stopped",
+      "cards": [],
+      "verified": false
+    },
+    {
+      "lang": "Python",
+      "q": "Sum Sales by customer, then calculate the total",
+      "calls": 1,
+      "rows": [
+        "North150",
+        "South90",
+        "South20",
+        "260"
+      ],
+      "status": "Semantic verification incomplete · No follow-up result saved",
+      "cards": [
+        "Python calculations agree · Semantic verification incomplete · Review intent before relying on this result",
+        "Python calculations agree · Semantic verification incomplete · Review intent before relying on this result"
+      ],
+      "verified": false
+    }
+  ],
+  "supplementaryVerifierOnly": [
+    {
+      "language": "SQL",
+      "q": "Sum Load for Port only",
+      "main": "SELECT sum(c1) FROM t0 WHERE c0='Ridge'",
+      "value": 18,
+      "expected": "reject",
+      "actual": "reject"
+    },
+    {
+      "language": "SQL",
+      "q": "Sum Load where Depth >= 3 and Date < 2024-09-01",
+      "main": "SELECT sum(c1) FROM t0 WHERE c2>=3 AND c3<'2024-09-01'",
+      "value": 18,
+      "expected": "source",
+      "actual": "source"
+    },
+    {
+      "language": "SQL",
+      "q": "Sum Load where Depth >= 3 and Date < 2024-09-01",
+      "main": "SELECT max(c1) FROM t0 WHERE c2>=3 AND c3<'2024-09-01'",
+      "value": 18,
+      "expected": "reject",
+      "actual": "reject"
+    },
+    {
+      "language": "SQL",
+      "q": "Sum Load where Depth >= 3 and Date < 2024-09-01",
+      "main": "SELECT sum(c1) FROM t0 WHERE c2>=5",
+      "value": 18,
+      "expected": "incomplete",
+      "actual": "incomplete"
+    },
+    {
+      "language": "SQL",
+      "q": "Sum Load for Port or Ridge",
+      "main": "SELECT sum(c1) FROM t0",
+      "value": 36,
+      "expected": "incomplete",
+      "actual": "incomplete"
+    },
+    {
+      "language": "Python",
+      "q": "Sum Load for Port only",
+      "main": "result = [[sum(r[1] for r in rows if r[0]=='Ridge')]]",
+      "value": 18,
+      "expected": "reject",
+      "actual": "reject"
+    },
+    {
+      "language": "Python",
+      "q": "Sum Load where Depth >= 3 and Date < 2024-09-01",
+      "main": "result = [[sum(r[1] for r in rows if r[2]>=3 and r[3]<'2024-09-01')]]",
+      "value": 18,
+      "expected": "source",
+      "actual": "source"
+    },
+    {
+      "language": "Python",
+      "q": "Sum Load where Depth >= 3 and Date < 2024-09-01",
+      "main": "result = [[max(r[1] for r in rows if r[2]>=3 and r[3]<'2024-09-01')]]",
+      "value": 18,
+      "expected": "reject",
+      "actual": "reject"
+    },
+    {
+      "language": "Python",
+      "q": "Sum Load where Depth >= 3 and Date < 2024-09-01",
+      "main": "result = [[sum(r[1] for r in rows if r[2]>=5)]]",
+      "value": 18,
+      "expected": "incomplete",
+      "actual": "incomplete"
+    },
+    {
+      "language": "Python",
+      "q": "Sum Load for Port or Ridge",
+      "main": "result = [[sum(r[1] for r in rows)]]",
+      "value": 36,
+      "expected": "incomplete",
+      "actual": "incomplete"
+    }
+  ],
+  "model": "Simulated local API responses. Real browser SQL and Python execution in Playwright. Supplementary verifier probes used supplied outputs.",
+  "limitations": [
+    "An unresolved follow-up can still run against the original sheets. In the simulated Double that case the model returned 36. It was displayed as incomplete, with no trusted previous result and no saved follow-up context.",
+    "This is a conservative verifier for specific request and code forms. It does not prove arbitrary natural language or arbitrary SQL or Python semantics. Unsupported syntax, loops, complex joins and unfamiliar calculations can produce a useful answer with incomplete verification.",
+    "Scalar scope support includes an unambiguous measure, categorical equality, safe integer comparisons, ISO date comparisons and conjunctions. It does not establish locale-specific dates, identifier filters, missing-measure semantics or arbitrary Boolean logic. Row membership is reconstructed for recognized expressions, not instrumented inside arbitrary programs.",
+    "Full grouping, two-step and prior-scalar checks cover specific primary expression shapes. The alternate program supplies agreement, not an independent proof of its lineage. Rank checks can reject wrong values or limits without certifying arbitrary ranking code. Source resolution uses cleaned sheets and relationship candidates, not external business rules.",
+    "Model replies were simulated locally. The browser executed actual generated-program fixtures in SQLite and MicroPython. No live Qwen, WebGPU or Ollama inference, cloud service or production deployment was tested."
+  ]
+}

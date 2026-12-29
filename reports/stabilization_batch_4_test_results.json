@@ -1,0 +1,365 @@
+{
+  "batch": 4,
+  "decision": "PARTIAL",
+  "issues": [
+    "B05",
+    "B06",
+    "B07"
+  ],
+  "environment": "Linux Chromium 156.0.8078.79, Node 24.22.3, CHROMIUM_PATH=/usr/bin/chromium, npm_config_offline=true",
+  "commands": {
+    "npm run build": "built in 14.83s",
+    "npm run build:web": "built in 13.69s",
+    "node scripts/check-web.mjs": "Verified offline",
+    "npm test": "112 passed (8.3m)",
+    "node --input-type=module < /tmp/f4loop.mjs": "PASS. Synthetic HTTP loopback server. Identical script saved as scripts/check-privacy-loopback.mjs."
+  },
+  "baselineReproduction": {
+    "command": "node_modules/.bin/playwright test security.spec.ts",
+    "expectedFailures": 4,
+    "observedFailures": 4
+  },
+  "findings": [
+    {
+      "issue": "B05",
+      "severity": "Medium",
+      "before": "CPU restore trusted file size. Manual use did not rehash. A simulated storage file reporting the catalog size exposed Use model.",
+      "after": "Streaming SHA-256 and actual length gate restore and reuse. The same simulated file was rejected. A separate 128-byte fixture with one byte changed and identical length failed the digest check.",
+      "status": "PASS for controlled CPU integrity checks"
+    },
+    {
+      "issue": "B06",
+      "severity": "Medium",
+      "before": "The hosted build lacked a packaged policy. A controlled fetch reached the test interceptor once.",
+      "after": "The same browser request generated a connect-src violation. The interceptor saw zero requests. The standalone entry now has an exact script digest.",
+      "status": "PASS for tested Chromium policy"
+    },
+    {
+      "issue": "B07",
+      "severity": "Low",
+      "before": "A numeric string passed as a model size through JavaScript coercion and appeared in the model picker.",
+      "after": "Local listing validation now requires positive safe integer sizes and constrained names. The malformed item was hidden while the valid one remained.",
+      "status": "PASS for metadata fixture"
+    },
+    {
+      "issue": "B06",
+      "severity": "Medium",
+      "before": "A literal range with two million elements passed preflight. It was never executed. The previous test stopped at this first failing assertion.",
+      "after": "Static range checks, query complexity controls and result dimensions rejected the representative oversized inputs. Runtime budgets and parent termination remain separate controls.",
+      "status": "PARTIAL for general resource containment"
+    }
+  ],
+  "summary": {
+    "existing": 100,
+    "added": 12,
+    "passed": 112,
+    "failed": 0,
+    "skipped": 0
+  },
+  "tests": [
+    "tests/agent.spec.ts:11:1 › offline multi-sheet analysis pauses, resumes, verifies, and stops (8.1s)",
+    "tests/agent.spec.ts:32:1 › ranking from a real CSV, correction and mobile layout (3.8s)",
+    "tests/agent.spec.ts:47:1 › plan validation rejects raw code and invalid field references (49ms)",
+    "tests/agent.spec.ts:55:1 › local model repairs an unsafe plan, respects privacy and never gets cell contents (6.6s)",
+    "tests/agent.spec.ts:87:1 › mistyped dates trigger a bounded execution retry and leave cleaning settings intact (4.1s)",
+    "tests/agent.spec.ts:99:1 › guided Python runs without SQL (4.8s)",
+    "tests/analyst.spec.ts:17:1 › the sample question includes both cleaned sheets and respects date and field names (40ms)",
+    "tests/analyst.spec.ts:32:1 › offline questions, monthly comparisons, filters, edits and invalidation (6.5s)",
+    "tests/analyst.spec.ts:63:1 › answers reflect cleaning changes and grouped sums, and reject unsupported operations (4.7s)",
+    "tests/analyst.spec.ts:79:1 › invalid GGUF leaves built-in available and JSON data can be queried (2.4s)",
+    "tests/cleaning.spec.ts:11:1 › calendar, money, blanks and identifiers stay exact (9ms)",
+    "tests/cleaning.spec.ts:37:1 › sample comparison reproduces the mockup and highlights three changes (2.8s)",
+    "tests/cleaning.spec.ts:60:1 › local CSV cleaning, filters, removal, export and undo (3.5s)",
+    "tests/cleaning.spec.ts:102:1 › sheet rules stay separate and JSON null differs from literal text (3.0s)",
+    "tests/cleaning.spec.ts:129:1 › Find duplicates goes directly to matching pairs without editing the draft (2.6s)",
+    "tests/context.spec.ts:13:1 › guided grouping looks up customer regions and keeps ranking context (5.1s)",
+    "tests/context.spec.ts:23:2 › SQL joins files, feeds verified steps forward and keeps prior rows local (7.8s)",
+    "tests/context.spec.ts:23:2 › Python joins files, feeds verified steps forward and keeps prior rows local (8.1s)",
+    "tests/context.spec.ts:67:1 › guided joins reject repeated dimension keys (2.8s)",
+    "tests/context.spec.ts:81:2 › SQL catches two matching inflated regional totals and repairs them (4.7s)",
+    "tests/context.spec.ts:81:2 › Python catches two matching inflated regional totals and repairs them (4.8s)",
+    "tests/custom.spec.ts:3:1 › rejects host access, attributes and SQL side effects (24ms)",
+    "tests/custom.spec.ts:7:1 › custom question uses model code and retries on disagreement (4.5s)",
+    "tests/custom.spec.ts:41:1 › accepts a verified one-number Python vector (3.7s)",
+    "tests/custom.spec.ts:70:1 › rejects scalar aggregate before LIMIT and duplicate verification queries (17ms)",
+    "tests/custom.spec.ts:77:1 › repairs a scalar loop observed with the offline coder before verification (3.7s)",
+    "tests/direct.spec.ts:3:1 › direct library verifies file integrity without Ollama or credentials (2.8s)",
+    "tests/direct.spec.ts:26:1 › direct transfers pause, resume and cancel from the library (2.7s)",
+    "tests/direct.spec.ts:44:1 › the 16 GB recommendation uses the larger direct Coder model (2.4s)",
+    "tests/engine.spec.ts:4:1 › inference covers common types and preserves original values (17ms)",
+    "tests/engine.spec.ts:20:1 › CSV quoted fields survive streaming, type inspection and header changes offline (2.8s)",
+    "tests/engine.spec.ts:37:1 › paged CSV matches across blocks, can jump and never feeds a sample to analysis (4.0s)",
+    "tests/gpu.spec.ts:10:1 › no adapter blocks the large transfer (2.3s)",
+    "tests/gpu.spec.ts:24:1 › real WebLLM worker requests the 7B config and cancels (2.8s)",
+    "tests/gpu.spec.ts:39:3 › SQL executes alone with simulated WebGPU inference (4.8s)",
+    "tests/gpu.spec.ts:39:3 › Python executes alone with simulated WebGPU inference (4.6s)",
+    "tests/guided-scope.spec.ts:24:40 › SQL guided scope matrix (23.1s)",
+    "tests/guided-scope.spec.ts:24:40 › Python guided scope matrix (20.8s)",
+    "tests/guided-scope.spec.ts:51:40 › SQL guided model cannot omit a local filter (4.6s)",
+    "tests/guided-scope.spec.ts:51:40 › Python guided model cannot omit a local filter (5.2s)",
+    "tests/guided-scope.spec.ts:81:1 › scope verification rejects dropped predicates and different rows even at equal sums (28ms)",
+    "tests/home.spec.ts:3:1 › homepage fits desktop, small windows and phones using only local assets (4.3s)",
+    "tests/home.spec.ts:33:1 › mode, inline answer, reset and validation (2.5s)",
+    "tests/home.spec.ts:58:1 › settings preserve drafts and change Enter behavior (2.9s)",
+    "tests/home.spec.ts:77:1 › prompts and the workspace demo preserve the workspace across sections (3.3s)",
+    "tests/home.spec.ts:116:1 › mobile menu works with keyboard and touch-sized controls (2.5s)",
+    "tests/identifiers.spec.ts:9:1 › B02 audit identifiers before and after default cleaning (11ms)",
+    "tests/identifiers.spec.ts:15:1 › identifier spelling, missing states, duplicate identity and ordinary transformations (91ms)",
+    "tests/identifiers.spec.ts:36:1 › numeric-only keys stay text with or without an explicit key name (27ms)",
+    "tests/identifiers.spec.ts:45:1 › formula-like identifiers use a safe, exact JSON export (7ms)",
+    "tests/identifiers.spec.ts:55:3 › csv comparison, reset, export, reimport and source integrity (3.9s)",
+    "tests/identifiers.spec.ts:55:3 › xlsx comparison, reset, export, reimport and source integrity (4.1s)",
+    "tests/identifiers.spec.ts:55:3 › json comparison, reset, export, reimport and source integrity (4.0s)",
+    "tests/identifiers.spec.ts:100:1 › unfamiliar header keeps colliding date keys and explicit null survives blank removal (22ms)",
+    "tests/identifiers.spec.ts:106:3 › SQL digit-only exact cross-file key join with real engine and stubbed model (4.2s)",
+    "tests/identifiers.spec.ts:106:3 › Python digit-only exact cross-file key join with real engine and stubbed model (3.9s)",
+    "tests/identifiers.spec.ts:106:3 › SQL mixed exact cross-file key join with real engine and stubbed model (3.9s)",
+    "tests/identifiers.spec.ts:106:3 › Python mixed exact cross-file key join with real engine and stubbed model (3.9s)",
+    "tests/imports.spec.ts:36:1 › picker loads CSV locally with pagination and optional headers (2.7s)",
+    "tests/imports.spec.ts:73:1 › mixed drop imports JSON and CSV, keeps good files, handles duplicates and re-adding (3.5s)",
+    "tests/imports.spec.ts:107:3 › opens a real multi-sheet xlsx workbook with a mobile preview (2.8s)",
+    "tests/imports.spec.ts:107:3 › opens a real multi-sheet xls workbook with a mobile preview (2.5s)",
+    "tests/imports.spec.ts:131:1 › malformed, empty and oversized inputs do not replace the draft (2.6s)",
+    "tests/models.spec.ts:3:1 › Ollama uses the saved model, scoped context and session history only (8.6s)",
+    "tests/models.spec.ts:60:1 › library searches, filters, estimates memory and gates downloads (2.6s)",
+    "tests/models.spec.ts:73:1 › model transfers can pause, resume, cancel and recover from errors (2.9s)",
+    "tests/models.spec.ts:101:1 › offline connection failure is visible and a cancelled reply stays dismissed (2.9s)",
+    "tests/models.spec.ts:130:1 › desktop starts bundled runtime and keeps the external connection separate (2.5s)",
+    "tests/security.spec.ts:5:1 › B05 same-length cached CPU model must be authenticated before offering reuse (2.4s)",
+    "tests/security.spec.ts:24:1 › B06 hosted browser policy blocks unrelated fetch before routing (2.5s)",
+    "tests/security.spec.ts:39:1 › B07 invalid local model metadata rejected before use (2.4s)",
+    "tests/security.spec.ts:48:1 › B06 bound generated execution and output shapes before submission (10ms)",
+    "tests/security.spec.ts:57:1 › streamed digest, truncation, import header, source and response limits (28ms)",
+    "tests/security.spec.ts:78:1 › real browser CacheStorage rejects corrupted WebLLM config offline (3.0s)",
+    "tests/security.spec.ts:98:1 › loopback rejects redirects even to an allowed asset domain (2.7s)",
+    "tests/security.spec.ts:109:1 › scope canary, no outside traffic, failed response redaction, reset and dataset isolation (6.1s)",
+    "tests/security.spec.ts:166:3 › analysis worker termination on cancel (3.0s)",
+    "tests/security.spec.ts:166:3 › analysis worker termination on deadline (47.9s)",
+    "tests/security.spec.ts:194:3 › SQL worker failures do not echo cell data into activity or repairs (5.1s)",
+    "tests/security.spec.ts:194:3 › Python worker failures do not echo cell data into activity or repairs (4.7s)",
+    "tests/semantic.spec.ts:37:2 › SQL B03 omitted filter exhausts budget (5.1s)",
+    "tests/semantic.spec.ts:37:2 › Python B03 omitted filter exhausts budget (5.6s)",
+    "tests/semantic.spec.ts:63:2 › SQL correct filter and automatic repair (6.4s)",
+    "tests/semantic.spec.ts:73:2 › SQL rejects equal-sum wrong rows, wrong metric, wrong aggregation and limit (13.0s)",
+    "tests/semantic.spec.ts:81:2 › SQL wrong source table despite equal output (5.5s)",
+    "tests/semantic.spec.ts:85:2 › SQL multiple, numeric and date predicates (8.7s)",
+    "tests/semantic.spec.ts:99:2 › SQL incomplete intent and follow-up isolation (7.3s)",
+    "tests/semantic.spec.ts:118:2 › SQL incorrect grouping and incorrect intermediate cannot verify a chain (7.8s)",
+    "tests/semantic.spec.ts:127:4 › SQL rejects duplicate join keys (3.8s)",
+    "tests/semantic.spec.ts:127:4 › SQL rejects missing join keys (3.8s)",
+    "tests/semantic.spec.ts:63:2 › Python correct filter and automatic repair (6.1s)",
+    "tests/semantic.spec.ts:73:2 › Python rejects equal-sum wrong rows, wrong metric, wrong aggregation and limit (12.9s)",
+    "tests/semantic.spec.ts:81:2 › Python wrong source table despite equal output (5.6s)",
+    "tests/semantic.spec.ts:85:2 › Python multiple, numeric and date predicates (8.8s)",
+    "tests/semantic.spec.ts:99:2 › Python incomplete intent and follow-up isolation (7.3s)",
+    "tests/semantic.spec.ts:118:2 › Python incorrect grouping and incorrect intermediate cannot verify a chain (7.7s)",
+    "tests/semantic.spec.ts:127:4 › Python rejects duplicate join keys (3.0s)",
+    "tests/semantic.spec.ts:127:4 › Python rejects missing join keys (3.2s)",
+    "tests/semantic.spec.ts:138:2 › SQL inflated cross join and wrong grouping rejected on source data (5.4s)",
+    "tests/semantic.spec.ts:138:2 › Python inflated cross join and wrong grouping rejected on source data (5.3s)",
+    "tests/semantic.spec.ts:149:1 › Python earlier customer request with region labels cannot seed verified follow-ups (5.6s)",
+    "tests/shell.spec.ts:3:1 › design preview uses local assets and supports keyboard interaction (2.2s)",
+    "tests/shell.spec.ts:31:1 › minimum desktop width and narrow layouts fit (1.9s)",
+    "tests/shortcuts.spec.ts:3:1 › local shortcuts work directly on uploaded data offline (3.1s)",
+    "tests/verification.spec.ts:6:1 › rejects empty widths, large integer errors and aliases masquerading as checks (5ms)",
+    "tests/verification.spec.ts:13:1 › source checks only cover complete unambiguous requests (5ms)",
+    "tests/verification.spec.ts:25:3 › SQL retries invalid JSON and matching wrong calculations within a shared budget (4.8s)",
+    "tests/verification.spec.ts:25:3 › Python retries invalid JSON and matching wrong calculations within a shared budget (4.9s)",
+    "tests/verification.spec.ts:62:1 › cross-file checks preserve ID text, reject dropped or repeated groups and handle reversed file order (12ms)",
+    "tests/verification.spec.ts:70:1 › reject ambiguous lookup rows and missing matches before analysis (3ms)",
+    "tests/verification.spec.ts:78:1 › scalar follow-up checks use the prior answer and respect scope (5ms)",
+    "tests/verification.spec.ts:89:1 › explicit two-file join cannot pass with a single source (3ms)"
+  ],
+  "changed": [
+    "scripts/web.mjs",
+    "src/agent/custom.ts",
+    "src/agent/engine.worker.ts",
+    "src/agent/run.ts",
+    "src/ai/direct.ts",
+    "src/ai/gpu.ts",
+    "src/ai/gpu.worker.ts",
+    "src/ai/model.ts",
+    "src/ai/ollama.ts",
+    "src/ai/useAnalyst.ts",
+    "src/imports/bridge.ts",
+    "vite.config.ts",
+    "web/index.html"
+  ],
+  "created": [
+    "src/ai/integrity.ts",
+    "tests/security.spec.ts",
+    "scripts/check-privacy-loopback.mjs",
+    "reports/privacy_and_security_threat_model.md",
+    "reports/stabilization_batch_4_verification.md",
+    "reports/stabilization_batch_4_test_results.json"
+  ],
+  "network": {
+    "mockRoutes": {
+      "perRequest": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        false
+      ],
+      "external": []
+    },
+    "loopback": {
+      "calls": [
+        {
+          "url": "/api/tags",
+          "marker": false,
+          "filename": false,
+          "credentials": false,
+          "referrer": false
+        },
+        {
+          "url": "/api/tags",
+          "marker": false,
+          "filename": false,
+          "credentials": false,
+          "referrer": false
+        },
+        {
+          "url": "/api/show",
+          "marker": false,
+          "filename": false,
+          "credentials": false,
+          "referrer": false
+        },
+        {
+          "url": "/api/chat",
+          "marker": false,
+          "filename": true,
+          "credentials": false,
+          "referrer": false
+        },
+        {
+          "url": "/api/tags",
+          "marker": false,
+          "filename": false,
+          "credentials": false,
+          "referrer": false
+        },
+        {
+          "url": "/api/show",
+          "marker": false,
+          "filename": false,
+          "credentials": false,
+          "referrer": false
+        },
+        {
+          "url": "/api/chat",
+          "marker": true,
+          "filename": true,
+          "credentials": false,
+          "referrer": false
+        },
+        {
+          "url": "/api/tags",
+          "marker": false,
+          "filename": false,
+          "credentials": false,
+          "referrer": false
+        },
+        {
+          "url": "/api/show",
+          "marker": false,
+          "filename": false,
+          "credentials": false,
+          "referrer": false
+        },
+        {
+          "url": "/api/chat",
+          "marker": false,
+          "filename": false,
+          "credentials": false,
+          "referrer": false
+        }
+      ],
+      "outside": []
+    },
+    "policy": {
+      "before": 1,
+      "after": 0,
+      "directive": "connect-src"
+    }
+  },
+  "integrity": {
+    "moduleSha256Base64": "50cEf37lcJj9hLE9zBMtnmCyFztg2PUb1Gg4BGrOPm4=",
+    "originals": [
+      {
+        "ext": "csv",
+        "bytes": 231,
+        "before": "6a7e477a545b3c962ad1caf567a73b1f7d8245c5e8cfd309c2b6e46a5796cf2e",
+        "after": "6a7e477a545b3c962ad1caf567a73b1f7d8245c5e8cfd309c2b6e46a5796cf2e",
+        "values": [
+          "2024-1-2",
+          "2024-01-02",
+          "12345678901234567890",
+          " A ",
+          "",
+          "000123",
+          "abc-001",
+          "ABC-001",
+          "1E10"
+        ],
+        "export": "Ledger-cleaned.csv"
+      },
+      {
+        "ext": "xlsx",
+        "bytes": 17028,
+        "before": "1ee1e1f02dffe9ab7bc0bfd2637546e69d867ee2a135dd63cb6c90fe7da6af96",
+        "after": "1ee1e1f02dffe9ab7bc0bfd2637546e69d867ee2a135dd63cb6c90fe7da6af96",
+        "values": [
+          "2024-1-2",
+          "2024-01-02",
+          "12345678901234567890",
+          " A ",
+          "",
+          "000123",
+          "abc-001",
+          "ABC-001",
+          "1E10"
+        ],
+        "export": "Ledger-cleaned.csv"
+      },
+      {
+        "ext": "json",
+        "bytes": 502,
+        "before": "d81e69230a689205430bef524c28ad5c804f476b9e45cef8463344950751b448",
+        "after": "d81e69230a689205430bef524c28ad5c804f476b9e45cef8463344950751b448",
+        "values": [
+          "2024-1-2",
+          "2024-01-02",
+          "12345678901234567890",
+          " A ",
+          "",
+          null,
+          "null",
+          "1E10",
+          "@X"
+        ],
+        "export": "Ledger-cleaned.json"
+      }
+    ]
+  },
+  "evidence": [
+    "Local model requests use fixed loopback destinations. The browser test rejected a redirect even to a permitted asset domain. The optional launcher bridge now requests a same-origin URL with redirects rejected and no cookies or referrer. No live launcher was tested.",
+    "The separate HTTP probe bound only to loopback, served the standalone website and used a synthetic local API. Ten requests arrived including three chat requests in Summary, Sample and None order. The row marker appeared only in Sample. Summary and Sample included the filename. None included neither. No credentials, referrer or unexpected external routes were observed.",
+    "An intercepted six-request chat sequence saw the marker only on calls two and four, both authorized Sample calls. Clearing the workspace removed the old row and conversation before dataset B. The test checked localStorage, sessionStorage, failed response text and unexpected routes. SQL and Python failure tests separately checked visible activity, console output and three attempted generation requests each.",
+    "The hosted CSP test used a controlled invalid hostname with a browser route to prevent external delivery. Chromium enforced the policy before routing. The standalone offline smoke test exercised local imports, export, analysis and responsive layouts. The report generator also recomputed the standalone module digest.",
+    "The WebLLM test inserted a corrupt synthetic config into real Chromium Cache Storage. A real dedicated worker, with simulated adapter capabilities and downloads disabled, rejected and evicted it without an external request. The config test does not establish complete model validation. Managed GGUF restore used simulated OPFS metadata. A separate small-file check used a SHA-256 digest computed by Node.",
+    "Existing transfer tests verified rejection of truncated downloads, pause, resume, cancellation and retry controls with intercepted responses. No large weights were fetched. The local model picker now checks listing metadata. Imported GGUF validation checks version, minimum layout and plausible counts, without claiming authenticity.",
+    "The selected language runs in its own analytical path. The analysis worker restricts fetch to embedded runtime URLs. SQL uses in-memory SQLite, query-only mode, trusted schema off and a 32,768-page main database ceiling. Python uses a restricted lexer and 16 MiB custom interpreter heap. The shared worker deadline is 45 seconds per step. Custom outputs are limited to 100 rows, 32 columns and roughly 500,000 serialized characters. Python input is capped at 1,500,000 characters.",
+    "Cancellation tests deliberately withheld the SQL dispatch after real worker initialization to simulate a stalled step. Stop and the actual 45-second watchdog called Worker.terminate and published no result. These tests did not run a harmful infinite loop. Representative forbidden operations were rejected by application validation. No sandbox escape or memory-exhaustion experiment was conducted."
+  ],
+  "limitations": [
+    "No independent browser-process, OS or per-sheet sandbox. All attachments in a request are available to the selected runtime. Keyword and shape checks are defense in depth. SQL temporary allocations, dynamic loops, JSON serialization and browser memory spikes are not comprehensively bounded.",
+    "No real Qwen, hardware WebGPU inference, real Ollama process, live launcher or large downloads were used. Existing pin values were not independently re-sourced. Imported GGUF files have structural checks only. A valid header cannot authenticate weights.",
+    "No production response-header audit, cross-browser certification or monitoring of a real provider’s outbound traffic. Allowlisted model domains receive asset requests. Data typed into prompts, names and summaries can itself be sensitive.",
+    "Reset clears app context, not every runtime buffer or server log. Model caches are intentionally persistent. Hashing large models and checking cache hits can add latency and memory pressure. Large-model performance remains unmeasured.",
+    "One invalid browser cache entry was tested. Full recovery after device failure, quota exhaustion and real multi-gigabyte transfers remains unverified. CPU retries restart the transfer. GPU retries can reuse surviving validated assets."
+  ]
+}

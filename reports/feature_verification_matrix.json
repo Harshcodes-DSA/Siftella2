@@ -1,0 +1,1416 @@
+{
+  "scope": "Siftella Antigravity website 5.4",
+  "legend": {
+    "PASS": "Implemented and verified within stated limits",
+    "PARTIAL": "Implemented with gaps",
+    "FAIL": "Incorrect behavior reproduced",
+    "MISSING": "Functionality absent in scoped package",
+    "NOT VERIFIED": "Insufficient current evidence",
+    "DEFERRED": "Owner-paused future phase"
+  },
+  "mapping": "R numbers refer to ROADMAP.md lines. X rows separate cross-cutting checks, additional requests and scope boundaries. Overlap is intentional. Counts are not completion percentages.",
+  "counts": {
+    "NOT VERIFIED": 21,
+    "PASS": 53,
+    "PARTIAL": 26,
+    "MISSING": 8,
+    "FAIL": 3,
+    "DEFERRED": 1
+  },
+  "requirements": [
+    {
+      "id": "R7",
+      "phase": "1",
+      "requirement": "Set up the desktop application with Tauri and React.",
+      "status": "NOT VERIFIED",
+      "evidence": "Legacy Tauri manifest and Rust source present only in parent workspace. React web build passed. No desktop run.",
+      "paths": [
+        "src/main.tsx",
+        "src/theme.css",
+        "src/components/ui.tsx",
+        "public/siftella.svg",
+        "tests/shell.spec.ts"
+      ]
+    },
+    {
+      "id": "R8",
+      "phase": "1",
+      "requirement": "Establish the project folder structure.",
+      "status": "PASS",
+      "evidence": "Web components, palette tokens, local fonts, keyboard and logo smoke tests.",
+      "paths": [
+        "src/main.tsx",
+        "src/theme.css",
+        "src/components/ui.tsx",
+        "public/siftella.svg",
+        "tests/shell.spec.ts"
+      ]
+    },
+    {
+      "id": "R9",
+      "phase": "1",
+      "requirement": "Integrate the Siftella logo.",
+      "status": "PASS",
+      "evidence": "Web components, palette tokens, local fonts, keyboard and logo smoke tests.",
+      "paths": [
+        "src/main.tsx",
+        "src/theme.css",
+        "src/components/ui.tsx",
+        "public/siftella.svg",
+        "tests/shell.spec.ts"
+      ]
+    },
+    {
+      "id": "R10",
+      "phase": "1",
+      "requirement": "Configure typography, icons and animations.",
+      "status": "PASS",
+      "evidence": "Web components, palette tokens, local fonts, keyboard and logo smoke tests.",
+      "paths": [
+        "src/main.tsx",
+        "src/theme.css",
+        "src/components/ui.tsx",
+        "public/siftella.svg",
+        "tests/shell.spec.ts"
+      ]
+    },
+    {
+      "id": "R11",
+      "phase": "1",
+      "requirement": "Provide reusable buttons, cards and inputs.",
+      "status": "PASS",
+      "evidence": "Web components, palette tokens, local fonts, keyboard and logo smoke tests.",
+      "paths": [
+        "src/main.tsx",
+        "src/theme.css",
+        "src/components/ui.tsx",
+        "public/siftella.svg",
+        "tests/shell.spec.ts"
+      ]
+    },
+    {
+      "id": "R12",
+      "phase": "1",
+      "requirement": "Apply the 60/30/10 palette of cream `#F3EEE3`, ink black `#111111` and burnt orange `#D9541E`.",
+      "status": "PARTIAL",
+      "evidence": "Exact three tokens verified. No objective 60/30/10 area measurement or tolerance was specified.",
+      "paths": [
+        "src/main.tsx",
+        "src/theme.css",
+        "src/components/ui.tsx",
+        "public/siftella.svg",
+        "tests/shell.spec.ts"
+      ]
+    },
+    {
+      "id": "R18",
+      "phase": "2",
+      "requirement": "Siftella header and logo.",
+      "status": "PASS",
+      "evidence": "Browser interactions and layout tests. Visual identity is assessed by asset and design tokens.",
+      "paths": [
+        "src/Home.tsx",
+        "src/home.css",
+        "src/components/HomeNavigation.tsx",
+        "tests/home.spec.ts"
+      ]
+    },
+    {
+      "id": "R19",
+      "phase": "2",
+      "requirement": "“Your private analyst.” headline.",
+      "status": "PASS",
+      "evidence": "Browser interactions and layout tests. Visual identity is assessed by asset and design tokens.",
+      "paths": [
+        "src/Home.tsx",
+        "src/home.css",
+        "src/components/HomeNavigation.tsx",
+        "tests/home.spec.ts"
+      ]
+    },
+    {
+      "id": "R20",
+      "phase": "2",
+      "requirement": "Message input bar.",
+      "status": "PASS",
+      "evidence": "Browser interactions and layout tests. Visual identity is assessed by asset and design tokens.",
+      "paths": [
+        "src/Home.tsx",
+        "src/home.css",
+        "src/components/HomeNavigation.tsx",
+        "tests/home.spec.ts"
+      ]
+    },
+    {
+      "id": "R21",
+      "phase": "2",
+      "requirement": "File attachment cards.",
+      "status": "PASS",
+      "evidence": "Browser interactions and layout tests. Visual identity is assessed by asset and design tokens.",
+      "paths": [
+        "src/Home.tsx",
+        "src/home.css",
+        "src/components/HomeNavigation.tsx",
+        "tests/home.spec.ts"
+      ]
+    },
+    {
+      "id": "R22",
+      "phase": "2",
+      "requirement": "Add files, Analyze and Dashboard controls.",
+      "status": "PARTIAL",
+      "evidence": "Add files and Analyze work. Dashboard toggles but submission goes to ordinary chat (B04).",
+      "paths": [
+        "src/Home.tsx",
+        "src/home.css",
+        "src/components/HomeNavigation.tsx",
+        "tests/home.spec.ts"
+      ]
+    },
+    {
+      "id": "R23",
+      "phase": "2",
+      "requirement": "Drag-and-drop interface.",
+      "status": "PASS",
+      "evidence": "Browser interactions and layout tests. Visual identity is assessed by asset and design tokens.",
+      "paths": [
+        "src/Home.tsx",
+        "src/home.css",
+        "src/components/HomeNavigation.tsx",
+        "tests/home.spec.ts"
+      ]
+    },
+    {
+      "id": "R24",
+      "phase": "2",
+      "requirement": "Settings navigation.",
+      "status": "PASS",
+      "evidence": "Browser interactions and layout tests. Visual identity is assessed by asset and design tokens.",
+      "paths": [
+        "src/Home.tsx",
+        "src/home.css",
+        "src/components/HomeNavigation.tsx",
+        "tests/home.spec.ts"
+      ]
+    },
+    {
+      "id": "R25",
+      "phase": "2",
+      "requirement": "Responsive layouts and smooth transitions.",
+      "status": "PARTIAL",
+      "evidence": "Tested browser viewports and transition hooks. Smoothness across devices unmeasured.",
+      "paths": [
+        "src/Home.tsx",
+        "src/home.css",
+        "src/components/HomeNavigation.tsx",
+        "tests/home.spec.ts"
+      ]
+    },
+    {
+      "id": "R31",
+      "phase": "3",
+      "requirement": "CSV, Excel and JSON support.",
+      "status": "PASS",
+      "evidence": "Real synthetic file imports and schema checks in Chromium.",
+      "paths": [
+        "src/imports/reader.worker.ts",
+        "src/imports/schema.ts",
+        "tests/imports.spec.ts",
+        "tests/engine.spec.ts"
+      ]
+    },
+    {
+      "id": "R32",
+      "phase": "3",
+      "requirement": "Multiple-file selection.",
+      "status": "PASS",
+      "evidence": "Real synthetic file imports and schema checks in Chromium.",
+      "paths": [
+        "src/imports/reader.worker.ts",
+        "src/imports/schema.ts",
+        "tests/imports.spec.ts",
+        "tests/engine.spec.ts"
+      ]
+    },
+    {
+      "id": "R33",
+      "phase": "3",
+      "requirement": "Local file processing.",
+      "status": "PASS",
+      "evidence": "Real synthetic file imports and schema checks in Chromium.",
+      "paths": [
+        "src/imports/reader.worker.ts",
+        "src/imports/schema.ts",
+        "tests/imports.spec.ts",
+        "tests/engine.spec.ts"
+      ]
+    },
+    {
+      "id": "R34",
+      "phase": "3",
+      "requirement": "Automatic column and data type detection.",
+      "status": "PARTIAL",
+      "evidence": "Inference tested. Identifier rules differ during cleaning (B02).",
+      "paths": [
+        "src/imports/reader.worker.ts",
+        "src/imports/schema.ts",
+        "tests/imports.spec.ts",
+        "tests/engine.spec.ts"
+      ]
+    },
+    {
+      "id": "R35",
+      "phase": "3",
+      "requirement": "Missing value detection.",
+      "status": "PASS",
+      "evidence": "Real synthetic file imports and schema checks in Chromium.",
+      "paths": [
+        "src/imports/reader.worker.ts",
+        "src/imports/schema.ts",
+        "tests/imports.spec.ts",
+        "tests/engine.spec.ts"
+      ]
+    },
+    {
+      "id": "R36",
+      "phase": "3",
+      "requirement": "Duplicate detection.",
+      "status": "PASS",
+      "evidence": "Real synthetic file imports and schema checks in Chromium.",
+      "paths": [
+        "src/imports/reader.worker.ts",
+        "src/imports/schema.ts",
+        "tests/imports.spec.ts",
+        "tests/engine.spec.ts"
+      ]
+    },
+    {
+      "id": "R37",
+      "phase": "3",
+      "requirement": "Large dataset handling for paged CSV inspection. See PROGRESS.md for verified limits.",
+      "status": "PASS",
+      "evidence": "Paged inspection only. 100,003-row regression. See report for larger probe.",
+      "paths": [
+        "src/imports/reader.worker.ts",
+        "src/imports/schema.ts",
+        "tests/imports.spec.ts",
+        "tests/engine.spec.ts"
+      ]
+    },
+    {
+      "id": "R38",
+      "phase": "3",
+      "requirement": "Original file protection.",
+      "status": "PASS",
+      "evidence": "Before and after SHA-256 matched in isolated CSV flows. Export produces a new file.",
+      "paths": [
+        "src/imports/reader.worker.ts",
+        "src/imports/schema.ts",
+        "tests/imports.spec.ts",
+        "tests/engine.spec.ts"
+      ]
+    },
+    {
+      "id": "R46",
+      "phase": "4.1",
+      "requirement": "Integrate Ollama.",
+      "status": "PASS",
+      "evidence": "Loopback API exercised with intercepted responses. No live service during audit.",
+      "paths": [
+        "src/ai/ollama.ts",
+        "src/ai/analyst.worker.ts",
+        "tests/models.spec.ts"
+      ]
+    },
+    {
+      "id": "R47",
+      "phase": "4.1",
+      "requirement": "Connect installed local models.",
+      "status": "NOT VERIFIED",
+      "evidence": "Installed model discovery simulated. No local daemon listening.",
+      "paths": [
+        "src/ai/ollama.ts",
+        "src/ai/analyst.worker.ts",
+        "tests/models.spec.ts"
+      ]
+    },
+    {
+      "id": "R48",
+      "phase": "4.1",
+      "requirement": "Enable offline AI conversations.",
+      "status": "NOT VERIFIED",
+      "evidence": "Offline UI and guided execution passed. Real offline conversation not repeated.",
+      "paths": [
+        "src/ai/ollama.ts",
+        "src/ai/analyst.worker.ts",
+        "tests/models.spec.ts"
+      ]
+    },
+    {
+      "id": "R49",
+      "phase": "4.1",
+      "requirement": "Provide dataset context to the model.",
+      "status": "PASS",
+      "evidence": "Summary, sample and disabled branches covered with test doubles. No raw marker in custom summary requests.",
+      "paths": [
+        "src/ai/ollama.ts",
+        "src/ai/analyst.worker.ts",
+        "tests/models.spec.ts"
+      ]
+    },
+    {
+      "id": "R53",
+      "phase": "4.2",
+      "requirement": "Browse and search models.",
+      "status": "PASS",
+      "evidence": "UI and mocked transfer tests.",
+      "paths": [
+        "src/components/ModelSettings.tsx",
+        "src/ai/useLibrary.ts",
+        "tests/models.spec.ts"
+      ]
+    },
+    {
+      "id": "R54",
+      "phase": "4.2",
+      "requirement": "Download and manage models.",
+      "status": "PARTIAL",
+      "evidence": "Mocked management and cancellation. Full model transfers not repeated.",
+      "paths": [
+        "src/components/ModelSettings.tsx",
+        "src/ai/useLibrary.ts",
+        "tests/models.spec.ts"
+      ]
+    },
+    {
+      "id": "R55",
+      "phase": "4.2",
+      "requirement": "Display download progress.",
+      "status": "PASS",
+      "evidence": "UI and mocked transfer tests.",
+      "paths": [
+        "src/components/ModelSettings.tsx",
+        "src/ai/useLibrary.ts",
+        "tests/models.spec.ts"
+      ]
+    },
+    {
+      "id": "R56",
+      "phase": "4.2",
+      "requirement": "Import compatible models from disk (single GGUF).",
+      "status": "NOT VERIFIED",
+      "evidence": "Import path and invalid GGUF rejection present. No compatible weights loaded.",
+      "paths": [
+        "src/components/ModelSettings.tsx",
+        "src/ai/useLibrary.ts",
+        "tests/models.spec.ts"
+      ]
+    },
+    {
+      "id": "R57",
+      "phase": "4.2",
+      "requirement": "Detect hardware compatibility.",
+      "status": "PARTIAL",
+      "evidence": "Feature and limit gates exist. Hardware fit and free VRAM cannot be guaranteed.",
+      "paths": [
+        "src/components/ModelSettings.tsx",
+        "src/ai/useLibrary.ts",
+        "tests/models.spec.ts"
+      ]
+    },
+    {
+      "id": "R61",
+      "phase": "4.3",
+      "requirement": "Select a default AI model.",
+      "status": "PASS",
+      "evidence": "Browser settings, persistence, privacy scope and local API tests.",
+      "paths": [
+        "src/ai/useLibrary.ts",
+        "src/ai/ollama.ts",
+        "src/components/ModelSettings.tsx",
+        "tests/models.spec.ts"
+      ]
+    },
+    {
+      "id": "R62",
+      "phase": "4.3",
+      "requirement": "Configure model preferences.",
+      "status": "PASS",
+      "evidence": "Browser settings, persistence, privacy scope and local API tests.",
+      "paths": [
+        "src/ai/useLibrary.ts",
+        "src/ai/ollama.ts",
+        "src/components/ModelSettings.tsx",
+        "tests/models.spec.ts"
+      ]
+    },
+    {
+      "id": "R63",
+      "phase": "4.3",
+      "requirement": "Manage local storage.",
+      "status": "PARTIAL",
+      "evidence": "Removal controls exist. Full persistence and deletion after genuine GPU download untested.",
+      "paths": [
+        "src/ai/useLibrary.ts",
+        "src/ai/ollama.ts",
+        "src/components/ModelSettings.tsx",
+        "tests/models.spec.ts"
+      ]
+    },
+    {
+      "id": "R64",
+      "phase": "4.3",
+      "requirement": "Configure privacy preferences.",
+      "status": "PASS",
+      "evidence": "Browser settings, persistence, privacy scope and local API tests.",
+      "paths": [
+        "src/ai/useLibrary.ts",
+        "src/ai/ollama.ts",
+        "src/components/ModelSettings.tsx",
+        "tests/models.spec.ts"
+      ]
+    },
+    {
+      "id": "R68",
+      "phase": "4.4",
+      "requirement": "Download compact GGUF models directly in the model library.",
+      "status": "PARTIAL",
+      "evidence": "Integrity and transfer paths exercised without a full download.",
+      "paths": [
+        "src/ai/direct.ts",
+        "src/ai/model.ts",
+        "tests/direct.spec.ts",
+        "PROGRESS.md"
+      ]
+    },
+    {
+      "id": "R69",
+      "phase": "4.4",
+      "requirement": "Display progress, pause, resume and cancel a transfer.",
+      "status": "PASS",
+      "evidence": "Browser CPU path. Transfer controls and checks inspected. Historical model runs only.",
+      "paths": [
+        "src/ai/direct.ts",
+        "src/ai/model.ts",
+        "tests/direct.spec.ts",
+        "PROGRESS.md"
+      ]
+    },
+    {
+      "id": "R70",
+      "phase": "4.4",
+      "requirement": "Check available storage, display RAM guidance and verify model integrity.",
+      "status": "PARTIAL",
+      "evidence": "Download hashes checked. Capacity estimates and cached file trust have limits (B05).",
+      "paths": [
+        "src/ai/direct.ts",
+        "src/ai/model.ts",
+        "tests/direct.spec.ts",
+        "PROGRESS.md"
+      ]
+    },
+    {
+      "id": "R71",
+      "phase": "4.4",
+      "requirement": "Load, select, restore, unload and delete models stored on this device.",
+      "status": "NOT VERIFIED",
+      "evidence": "Real saved model lifecycle not reproduced.",
+      "paths": [
+        "src/ai/direct.ts",
+        "src/ai/model.ts",
+        "tests/direct.spec.ts",
+        "PROGRESS.md"
+      ]
+    },
+    {
+      "id": "R72",
+      "phase": "4.4",
+      "requirement": "Run local chat and provide a local generation path for Phase 5 without Ollama.",
+      "status": "NOT VERIFIED",
+      "evidence": "Wllama generation code present. No live weights exercised.",
+      "paths": [
+        "src/ai/direct.ts",
+        "src/ai/model.ts",
+        "tests/direct.spec.ts",
+        "PROGRESS.md"
+      ]
+    },
+    {
+      "id": "R73",
+      "phase": "4.4",
+      "requirement": "Keep the existing Ollama and manual GGUF choices.",
+      "status": "PASS",
+      "evidence": "Browser CPU path. Transfer controls and checks inspected. Historical model runs only.",
+      "paths": [
+        "src/ai/direct.ts",
+        "src/ai/model.ts",
+        "tests/direct.spec.ts",
+        "PROGRESS.md"
+      ]
+    },
+    {
+      "id": "R74",
+      "phase": "4.4",
+      "requirement": "Native GPU acceleration and multi-file models remain outside this CPU release.",
+      "status": "MISSING",
+      "evidence": "Explicitly outside CPU scope. WebGPU is a separate backend.",
+      "paths": [
+        "src/ai/direct.ts",
+        "src/ai/model.ts",
+        "tests/direct.spec.ts",
+        "PROGRESS.md"
+      ]
+    },
+    {
+      "id": "R78",
+      "phase": "4.5",
+      "requirement": "Include a Linux x64 CPU runtime, app-specific storage and on-demand startup.",
+      "status": "NOT VERIFIED",
+      "evidence": "Historical desktop item. No Linux bundle in this web package.",
+      "paths": [
+        "src/ai/ollama.ts",
+        "src/ai/useAnalyst.ts",
+        "PROGRESS.md"
+      ]
+    },
+    {
+      "id": "R79",
+      "phase": "4.5",
+      "requirement": "Retain the external runtime and direct browser downloads.",
+      "status": "PASS",
+      "evidence": "Both choices remain in the web UI. Backend availability is separate.",
+      "paths": [
+        "src/ai/ollama.ts",
+        "src/ai/useAnalyst.ts",
+        "PROGRESS.md"
+      ]
+    },
+    {
+      "id": "R80",
+      "phase": "4.5",
+      "requirement": "Offer Qwen2.5 Coder 7B and 14B in the download catalog.",
+      "status": "PASS",
+      "evidence": "Catalog entries verified in src/ai/ollama.ts. This does not demonstrate inference.",
+      "paths": [
+        "src/ai/ollama.ts",
+        "src/ai/useAnalyst.ts",
+        "PROGRESS.md"
+      ]
+    },
+    {
+      "id": "R81",
+      "phase": "4.5",
+      "requirement": "Separate SQL and Python execution in both guided and custom analysis.",
+      "status": "PASS",
+      "evidence": "tests/agent.spec.ts and tests/custom.spec.ts plus separate SQL and Python browser probes.",
+      "paths": [
+        "src/ai/ollama.ts",
+        "src/ai/useAnalyst.ts",
+        "PROGRESS.md"
+      ]
+    },
+    {
+      "id": "R82",
+      "phase": "4.5",
+      "requirement": "Verify larger weights end to end on target laptops and test Windows packaging.",
+      "status": "NOT VERIFIED",
+      "evidence": "Windows packaging is outside current scope. Target laptop inference remains open.",
+      "paths": [
+        "src/ai/ollama.ts",
+        "src/ai/useAnalyst.ts",
+        "PROGRESS.md"
+      ]
+    },
+    {
+      "id": "R86",
+      "phase": "4.6",
+      "requirement": "Add Qwen 2.5 Coder 7B WebGPU with compatibility checks, cache controls and download integrity checks.",
+      "status": "PARTIAL",
+      "evidence": "Cache, compatibility and integrity paths present. No full model load.",
+      "paths": [
+        "src/ai/gpu.ts",
+        "src/ai/gpu.worker.ts",
+        "tests/gpu.spec.ts",
+        "WEBGPU.md"
+      ]
+    },
+    {
+      "id": "R87",
+      "phase": "4.6",
+      "requirement": "Verify separate SQL and Python execution with simulated WebGPU replies.",
+      "status": "PASS",
+      "evidence": "Adapter unavailable. Worker setup and simulated responses have narrower coverage than live inference.",
+      "paths": [
+        "src/ai/gpu.ts",
+        "src/ai/gpu.worker.ts",
+        "tests/gpu.spec.ts",
+        "WEBGPU.md"
+      ]
+    },
+    {
+      "id": "R88",
+      "phase": "4.6",
+      "requirement": "Verify a full cached model and live generation on a compatible GPU.",
+      "status": "NOT VERIFIED",
+      "evidence": "Chromium returned no WebGPU adapter.",
+      "paths": [
+        "src/ai/gpu.ts",
+        "src/ai/gpu.worker.ts",
+        "tests/gpu.spec.ts",
+        "WEBGPU.md"
+      ]
+    },
+    {
+      "id": "R94",
+      "phase": "5",
+      "requirement": "Understand natural language instructions beyond the existing limited question types.",
+      "status": "PARTIAL",
+      "evidence": "Dynamic path present. Guided qualifier loss and matching wrong answers reproduced (B01, B03).",
+      "paths": [
+        "src/agent/run.ts",
+        "src/agent/engine.worker.ts",
+        "src/ai/ollama.ts",
+        "tests/agent.spec.ts",
+        "tests/custom.spec.ts"
+      ]
+    },
+    {
+      "id": "R95",
+      "phase": "5",
+      "requirement": "Create an analysis plan.",
+      "status": "PARTIAL",
+      "evidence": "Model-authored plans run. Multi-step format selection depends on prompt keywords.",
+      "paths": [
+        "src/agent/run.ts",
+        "src/agent/engine.worker.ts",
+        "src/ai/ollama.ts",
+        "tests/agent.spec.ts",
+        "tests/custom.spec.ts"
+      ]
+    },
+    {
+      "id": "R96",
+      "phase": "5",
+      "requirement": "Generate SQL queries.",
+      "status": "PARTIAL",
+      "evidence": "Real SQLite consumed different supplied programs. Live generation only in reports/phase-5.4-qwen7b.txt.",
+      "paths": [
+        "src/agent/run.ts",
+        "src/agent/engine.worker.ts",
+        "src/ai/ollama.ts",
+        "tests/agent.spec.ts",
+        "tests/custom.spec.ts"
+      ]
+    },
+    {
+      "id": "R97",
+      "phase": "5",
+      "requirement": "Generate Python analysis scripts.",
+      "status": "PARTIAL",
+      "evidence": "Restricted MicroPython consumed different supplied programs. Live generation only in reports/phase-5.4-qwen7b.txt.",
+      "paths": [
+        "src/agent/run.ts",
+        "src/agent/engine.worker.ts",
+        "src/ai/ollama.ts",
+        "tests/agent.spec.ts",
+        "tests/custom.spec.ts"
+      ]
+    },
+    {
+      "id": "R98",
+      "phase": "5",
+      "requirement": "Execute generated code in a restricted sandbox.",
+      "status": "PARTIAL",
+      "evidence": "Read-only checks, token restrictions and worker timeouts present. General containment not established (B06).",
+      "paths": [
+        "src/agent/run.ts",
+        "src/agent/engine.worker.ts",
+        "src/ai/ollama.ts",
+        "tests/agent.spec.ts",
+        "tests/custom.spec.ts"
+      ]
+    },
+    {
+      "id": "R99",
+      "phase": "5",
+      "requirement": "Detect execution errors and attempt corrections.",
+      "status": "PASS",
+      "evidence": "Production browser tests exercise orchestration with real execution and simulated model output.",
+      "paths": [
+        "src/agent/run.ts",
+        "src/agent/engine.worker.ts",
+        "src/ai/ollama.ts",
+        "tests/agent.spec.ts",
+        "tests/custom.spec.ts"
+      ]
+    },
+    {
+      "id": "R100",
+      "phase": "5",
+      "requirement": "Verify calculated results.",
+      "status": "PARTIAL",
+      "evidence": "Supported source checks work. Agreement can preserve the same missing filter (B03).",
+      "paths": [
+        "src/agent/run.ts",
+        "src/agent/engine.worker.ts",
+        "src/ai/ollama.ts",
+        "tests/agent.spec.ts",
+        "tests/custom.spec.ts"
+      ]
+    },
+    {
+      "id": "R101",
+      "phase": "5",
+      "requirement": "Display live code generation.",
+      "status": "PARTIAL",
+      "evidence": "Direct backends expose drafts. Ollama uses stream false for custom code. See src/agent/LiveAnalysis.tsx.",
+      "paths": [
+        "src/agent/run.ts",
+        "src/agent/engine.worker.ts",
+        "src/ai/ollama.ts",
+        "tests/agent.spec.ts",
+        "tests/custom.spec.ts"
+      ]
+    },
+    {
+      "id": "R102",
+      "phase": "5",
+      "requirement": "Show progress and activity logs.",
+      "status": "PASS",
+      "evidence": "Production browser tests exercise orchestration with real execution and simulated model output.",
+      "paths": [
+        "src/agent/run.ts",
+        "src/agent/engine.worker.ts",
+        "src/ai/ollama.ts",
+        "tests/agent.spec.ts",
+        "tests/custom.spec.ts"
+      ]
+    },
+    {
+      "id": "R103",
+      "phase": "5",
+      "requirement": "Allow users to pause and stop tasks.",
+      "status": "PASS",
+      "evidence": "tests/agent.spec.ts exercises pause at checkpoints, resume and stop. Current operation may finish.",
+      "paths": [
+        "src/agent/run.ts",
+        "src/agent/engine.worker.ts",
+        "src/ai/ollama.ts",
+        "tests/agent.spec.ts",
+        "tests/custom.spec.ts"
+      ]
+    },
+    {
+      "id": "R107",
+      "phase": "5.1",
+      "requirement": "Detect candidate keys across sheets and display overlap, cardinality and unmatched counts.",
+      "status": "PARTIAL",
+      "evidence": "Candidate detection is bounded and may miss differently named or numeric keys.",
+      "paths": [
+        "src/agent/relationships.ts",
+        "src/agent/context.ts",
+        "src/agent/run.ts",
+        "tests/context.spec.ts"
+      ]
+    },
+    {
+      "id": "R108",
+      "phase": "5.1",
+      "requirement": "Support guided lookups with unique, fully matched keys.",
+      "status": "PASS",
+      "evidence": "Ordered steps, matched and ambiguous keys and session follow-ups exercised.",
+      "paths": [
+        "src/agent/relationships.ts",
+        "src/agent/context.ts",
+        "src/agent/run.ts",
+        "tests/context.spec.ts"
+      ]
+    },
+    {
+      "id": "R109",
+      "phase": "5.1",
+      "requirement": "Execute and check up to five ordered custom SQL or Python steps.",
+      "status": "PARTIAL",
+      "evidence": "Two-step cases tested. Five-step upper limit inspected only.",
+      "paths": [
+        "src/agent/relationships.ts",
+        "src/agent/context.ts",
+        "src/agent/run.ts",
+        "tests/context.spec.ts"
+      ]
+    },
+    {
+      "id": "R110",
+      "phase": "5.1",
+      "requirement": "Keep up to three analysis questions and the final verified table in session memory when enabled.",
+      "status": "PASS",
+      "evidence": "Session test plus slice(-3) in src/agent/context.ts. Context clears on relevant changes.",
+      "paths": [
+        "src/agent/relationships.ts",
+        "src/agent/context.ts",
+        "src/agent/run.ts",
+        "tests/context.spec.ts"
+      ]
+    },
+    {
+      "id": "R111",
+      "phase": "5.1",
+      "requirement": "Verify a live SQL join and follow-up through local Qwen 2.5 Coder 7B using Ollama.",
+      "status": "NOT VERIFIED",
+      "evidence": "Historical log reports/phase-5.1-qwen7b.txt only.",
+      "paths": [
+        "src/agent/relationships.ts",
+        "src/agent/context.ts",
+        "src/agent/run.ts",
+        "tests/context.spec.ts"
+      ]
+    },
+    {
+      "id": "R112",
+      "phase": "5.1",
+      "requirement": "Broader model and dataset testing, including live Python multi-file generation and WebGPU.",
+      "status": "PARTIAL",
+      "evidence": "Python multi-file evidence arrived in 5.4. Live GPU and broader cases open.",
+      "paths": [
+        "src/agent/relationships.ts",
+        "src/agent/context.ts",
+        "src/agent/run.ts",
+        "tests/context.spec.ts"
+      ]
+    },
+    {
+      "id": "R117",
+      "phase": "5.2",
+      "requirement": "Limit custom code repairs to two per step, keeping verified steps and the selected language.",
+      "status": "PASS",
+      "evidence": "Invalid JSON and disagreement tests. Feedback uses fixed messages.",
+      "paths": [
+        "src/agent/run.ts",
+        "src/agent/verification.ts",
+        "src/agent/custom.ts",
+        "tests/verification.spec.ts"
+      ]
+    },
+    {
+      "id": "R118",
+      "phase": "5.2",
+      "requirement": "Diagnose common errors without forwarding exception text or calculated values.",
+      "status": "PASS",
+      "evidence": "Invalid JSON and disagreement tests. Feedback uses fixed messages.",
+      "paths": [
+        "src/agent/run.ts",
+        "src/agent/verification.ts",
+        "src/agent/custom.ts",
+        "tests/verification.spec.ts"
+      ]
+    },
+    {
+      "id": "R119",
+      "phase": "5.2",
+      "requirement": "Compare output dimensions and numeric values, with an extra source check for supported single-sheet questions.",
+      "status": "PASS",
+      "evidence": "Invalid JSON and disagreement tests. Feedback uses fixed messages.",
+      "paths": [
+        "src/agent/run.ts",
+        "src/agent/verification.ts",
+        "src/agent/custom.ts",
+        "tests/verification.spec.ts"
+      ]
+    },
+    {
+      "id": "R121",
+      "phase": "5.2",
+      "requirement": "Test live Qwen 2.5 Coder 7B repairs separately in SQL and Python using the local CPU service. See [evidence](reports/phase-5.2-qwen7b.txt).",
+      "status": "NOT VERIFIED",
+      "evidence": "Historical repairs with injected first failures in reports/phase-5.2-qwen7b.txt. No fresh model run.",
+      "paths": [
+        "src/agent/run.ts",
+        "src/agent/verification.ts",
+        "src/agent/custom.ts",
+        "tests/verification.spec.ts"
+      ]
+    },
+    {
+      "id": "R125",
+      "phase": "5.3",
+      "requirement": "Check supported totals, averages, minima and maxima against cleaned rows across files.",
+      "status": "PARTIAL",
+      "evidence": "Totals and averages exercised. Min and max branches inspected. Coverage limited to recognized forms.",
+      "paths": [
+        "src/agent/verification.ts",
+        "src/cleaning/profile.ts",
+        "tests/context.spec.ts",
+        "tests/verification.spec.ts"
+      ]
+    },
+    {
+      "id": "R126",
+      "phase": "5.3",
+      "requirement": "Preserve leading zeros for identifiers such as CustomerID and CustomerId.",
+      "status": "PASS",
+      "evidence": "Leading-zero text IDs tested. Other identifier formats have a separate defect (B02).",
+      "paths": [
+        "src/agent/verification.ts",
+        "src/cleaning/profile.ts",
+        "tests/context.spec.ts",
+        "tests/verification.spec.ts"
+      ]
+    },
+    {
+      "id": "R127",
+      "phase": "5.3",
+      "requirement": "Reject missing or repeated groups and unsafe lookup keys for recognized requests.",
+      "status": "PASS",
+      "evidence": "Exact supported groups only. Synthetic IDs, duplicated groups and simulated corrections.",
+      "paths": [
+        "src/agent/verification.ts",
+        "src/cleaning/profile.ts",
+        "tests/context.spec.ts",
+        "tests/verification.spec.ts"
+      ]
+    },
+    {
+      "id": "R128",
+      "phase": "5.3",
+      "requirement": "Request corrections in the selected language without sending the reference table.",
+      "status": "PASS",
+      "evidence": "Exact supported groups only. Synthetic IDs, duplicated groups and simulated corrections.",
+      "paths": [
+        "src/agent/verification.ts",
+        "src/cleaning/profile.ts",
+        "tests/context.spec.ts",
+        "tests/verification.spec.ts"
+      ]
+    },
+    {
+      "id": "R132",
+      "phase": "5.4",
+      "requirement": "Test Qwen 2.5 Coder 7B on local CPU in SQL and Python separately.",
+      "status": "NOT VERIFIED",
+      "evidence": "Historical CPU run only.",
+      "paths": [
+        "src/agent/verification.ts",
+        "scripts/check-qwen54.mjs",
+        "reports/phase-5.4-qwen7b.txt",
+        "tests/verification.spec.ts"
+      ]
+    },
+    {
+      "id": "R133",
+      "phase": "5.4",
+      "requirement": "Verify a filtered join, net sum and independent follow-up against known answers.",
+      "status": "PARTIAL",
+      "evidence": "Reference values 25159 and 50318 reproduced. Live generation not rerun.",
+      "paths": [
+        "src/agent/verification.ts",
+        "scripts/check-qwen54.mjs",
+        "reports/phase-5.4-qwen7b.txt",
+        "tests/verification.spec.ts"
+      ]
+    },
+    {
+      "id": "R134",
+      "phase": "5.4",
+      "requirement": "Improve physical schema instructions and flag omitted tables for explicit two-file joins.",
+      "status": "PARTIAL",
+      "evidence": "Table presence checks exercised. They cannot prove correct key or filter selection.",
+      "paths": [
+        "src/agent/verification.ts",
+        "scripts/check-qwen54.mjs",
+        "reports/phase-5.4-qwen7b.txt",
+        "tests/verification.spec.ts"
+      ]
+    },
+    {
+      "id": "R135",
+      "phase": "5.4",
+      "requirement": "Independently check simple double, triple and halve requests against the previous scalar.",
+      "status": "PASS",
+      "evidence": "Historical Qwen CPU evidence. Current audit recomputed the fixture reference separately.",
+      "paths": [
+        "src/agent/verification.ts",
+        "scripts/check-qwen54.mjs",
+        "reports/phase-5.4-qwen7b.txt",
+        "tests/verification.spec.ts"
+      ]
+    },
+    {
+      "id": "R136",
+      "phase": "5.4",
+      "requirement": "Live browser WebGPU model generation still requires compatible hardware.",
+      "status": "NOT VERIFIED",
+      "evidence": "No compatible adapter.",
+      "paths": [
+        "src/agent/verification.ts",
+        "scripts/check-qwen54.mjs",
+        "reports/phase-5.4-qwen7b.txt",
+        "tests/verification.spec.ts"
+      ]
+    },
+    {
+      "id": "X1",
+      "phase": "1",
+      "requirement": "React web architecture and reproducible web artifact",
+      "status": "PASS",
+      "evidence": "Type checks and both builds succeeded. Standalone SHA-256 matched.",
+      "paths": [
+        "src/main.tsx",
+        "vite.config.ts",
+        "scripts/web.mjs"
+      ]
+    },
+    {
+      "id": "X2",
+      "phase": "2",
+      "requirement": "Compact responsive homepage, sticky navigation, tour and footer",
+      "status": "PASS",
+      "evidence": "Homepage regression and source inspection.",
+      "paths": [
+        "src/Home.tsx",
+        "src/components/DesktopTour.tsx",
+        "tests/home.spec.ts"
+      ]
+    },
+    {
+      "id": "X3",
+      "phase": "2",
+      "requirement": "Dashboard submit produces dashboard-specific output",
+      "status": "MISSING",
+      "evidence": "Selection triggers the chat branch. Advanced builder has no established due phase. B04.",
+      "paths": [
+        "src/Home.tsx",
+        "src/ai/useAnalyst.ts"
+      ]
+    },
+    {
+      "id": "X4",
+      "phase": "2",
+      "requirement": "Compare trends, Summarize data, Build a chart",
+      "status": "PASS",
+      "evidence": "Offline shortcuts verify monthly changes, totals, bar and line outputs.",
+      "paths": [
+        "src/components/QuickResults.tsx",
+        "tests/shortcuts.spec.ts"
+      ]
+    },
+    {
+      "id": "X5",
+      "phase": "2",
+      "requirement": "Find duplicates directly in Compare",
+      "status": "PASS",
+      "evidence": "Matching pairs and draft preservation exercised.",
+      "paths": [
+        "src/components/FilePreview.tsx",
+        "tests/cleaning.spec.ts"
+      ]
+    },
+    {
+      "id": "X6",
+      "phase": "2",
+      "requirement": "Inline results instead of request preview",
+      "status": "PASS",
+      "evidence": "Live result, chat and shortcut paths.",
+      "paths": [
+        "src/Home.tsx",
+        "tests/home.spec.ts",
+        "tests/analyst.spec.ts"
+      ]
+    },
+    {
+      "id": "X7",
+      "phase": "3",
+      "requirement": "Automatic cleaning rules and configurable edits",
+      "status": "PARTIAL",
+      "evidence": "Trim, date, amount, blanks, fill and deduplication present. See B02.",
+      "paths": [
+        "src/cleaning/clean.ts",
+        "tests/cleaning.spec.ts"
+      ]
+    },
+    {
+      "id": "X8",
+      "phase": "3",
+      "requirement": "Preserve distinct date-shaped identifiers in cleaned data",
+      "status": "FAIL",
+      "evidence": "B02 reproduces two CustomerID values collapsing into one.",
+      "paths": [
+        "src/cleaning/clean.ts",
+        "src/cleaning/profile.ts"
+      ]
+    },
+    {
+      "id": "X9",
+      "phase": "3",
+      "requirement": "Compare originals, filter changes, undo, switch sheets and export",
+      "status": "PASS",
+      "evidence": "Browser tests include independent sheet rules and export.",
+      "paths": [
+        "src/components/FilePreview.tsx",
+        "tests/cleaning.spec.ts"
+      ]
+    },
+    {
+      "id": "X10",
+      "phase": "3",
+      "requirement": "Edit, export and analyze paged CSVs",
+      "status": "MISSING",
+      "evidence": "Inspection only by design. Outside original inspection acceptance.",
+      "paths": [
+        "src/Home.tsx",
+        "src/imports/data.ts"
+      ]
+    },
+    {
+      "id": "X11",
+      "phase": "3",
+      "requirement": "Python, Polars and DuckDB in website-only engine",
+      "status": "MISSING",
+      "evidence": "Legacy optional backend outside website archive. Browser uses workers.",
+      "paths": [
+        "src/imports/bridge.ts",
+        "README.md"
+      ]
+    },
+    {
+      "id": "X12",
+      "phase": "4",
+      "requirement": "Live model cache reload and offline inference with networking disabled",
+      "status": "NOT VERIFIED",
+      "evidence": "No WebGPU adapter.",
+      "paths": [
+        "src/ai/gpu.worker.ts",
+        "scripts/check-webgpu.mjs"
+      ]
+    },
+    {
+      "id": "X13",
+      "phase": "4",
+      "requirement": "3B and 14B live hardware validation",
+      "status": "NOT VERIFIED",
+      "evidence": "Catalog presence only. Check model license and hardware separately.",
+      "paths": [
+        "src/ai/direct.ts",
+        "src/ai/ollama.ts"
+      ]
+    },
+    {
+      "id": "X14",
+      "phase": "4",
+      "requirement": "End-to-end browser model setup without terminal",
+      "status": "PARTIAL",
+      "evidence": "UI exists. Live download through inference not verified here.",
+      "paths": [
+        "WEBGPU.md",
+        "src/components/ModelSettings.tsx"
+      ]
+    },
+    {
+      "id": "X15",
+      "phase": "4",
+      "requirement": "Download integrity on subsequent CPU model reload",
+      "status": "PARTIAL",
+      "evidence": "Download digest check exists. Restore trusts file size. B05.",
+      "paths": [
+        "src/ai/direct.ts"
+      ]
+    },
+    {
+      "id": "X16",
+      "phase": "5",
+      "requirement": "Guided mode accounts for scope in Total East Sales",
+      "status": "FAIL",
+      "evidence": "B01 both engines returned 63 instead of 23.",
+      "paths": [
+        "src/agent/plan.ts",
+        "src/agent/engine.worker.ts"
+      ]
+    },
+    {
+      "id": "X17",
+      "phase": "5",
+      "requirement": "Agreement detects wrong filters in both programs",
+      "status": "FAIL",
+      "evidence": "B03 matching incorrect responses accepted. Universal semantic proof is outside defined scope.",
+      "paths": [
+        "src/agent/verification.ts",
+        "src/agent/run.ts"
+      ]
+    },
+    {
+      "id": "X18",
+      "phase": "5",
+      "requirement": "Dynamic custom programs distinct from guided templates",
+      "status": "PASS",
+      "evidence": "Changed mock programs changed output in real engines. Model quality has separate rows.",
+      "paths": [
+        "src/ai/ollama.ts",
+        "src/agent/engine.worker.ts",
+        "tests/custom.spec.ts"
+      ]
+    },
+    {
+      "id": "X19",
+      "phase": "5",
+      "requirement": "No unauthorized host access by generated code",
+      "status": "NOT VERIFIED",
+      "evidence": "Known forbidden forms rejected. Absolute isolation cannot be certified by finite tests.",
+      "paths": [
+        "src/agent/custom.ts",
+        "tests/custom.spec.ts"
+      ]
+    },
+    {
+      "id": "X20",
+      "phase": "5",
+      "requirement": "Invalid inputs and failure handling",
+      "status": "PASS",
+      "evidence": "Format, size, unsafe input and disagreement cases exercised.",
+      "paths": [
+        "src/imports/reader.worker.ts",
+        "tests/imports.spec.ts",
+        "tests/custom.spec.ts"
+      ]
+    },
+    {
+      "id": "X21",
+      "phase": "5",
+      "requirement": "User data stays local across tested browser paths",
+      "status": "PASS",
+      "evidence": "Bounded browser observations only. See B07.",
+      "paths": [
+        "src/ai/ollama.ts",
+        "src/imports/bridge.ts",
+        "tests/models.spec.ts"
+      ]
+    },
+    {
+      "id": "X22",
+      "phase": "5",
+      "requirement": "No downstream disclosure on arbitrary live providers",
+      "status": "NOT VERIFIED",
+      "evidence": "No live traffic capture on model hosts.",
+      "paths": [
+        "src/ai/ollama.ts",
+        "src/ai/gpu.worker.ts"
+      ]
+    },
+    {
+      "id": "X23",
+      "phase": "5",
+      "requirement": "General clarification for ambiguous questions",
+      "status": "MISSING",
+      "evidence": "Specific refusals exist. General interactive clarification is a follow-up proposal.",
+      "paths": [
+        "src/agent/plan.ts",
+        "src/agent/relationships.ts"
+      ]
+    },
+    {
+      "id": "X24",
+      "phase": "5.1",
+      "requirement": "Three or more files and longer complex business cases",
+      "status": "NOT VERIFIED",
+      "evidence": "Two-file fixtures dominate. Broader coverage proposed.",
+      "paths": [
+        "src/agent/relationships.ts",
+        "PHASE-5.1.md"
+      ]
+    },
+    {
+      "id": "X25",
+      "phase": "5.1",
+      "requirement": "Custom plans beyond five steps and general advanced statistics",
+      "status": "MISSING",
+      "evidence": "Current limits. No later approved milestone assigned.",
+      "paths": [
+        "src/agent/run.ts",
+        "src/agent/custom.ts"
+      ]
+    },
+    {
+      "id": "X26",
+      "phase": "5.1",
+      "requirement": "Full five-step run, three-turn eviction and model change stress test",
+      "status": "NOT VERIFIED",
+      "evidence": "Limits present. Complete boundary sequence not exercised.",
+      "paths": [
+        "src/agent/context.ts",
+        "src/ai/useAnalyst.ts"
+      ]
+    },
+    {
+      "id": "X27",
+      "phase": "5.2",
+      "requirement": "Two corrections per failed step and generic feedback",
+      "status": "PASS",
+      "evidence": "Combined format and result retries exercised.",
+      "paths": [
+        "src/agent/run.ts",
+        "tests/verification.spec.ts"
+      ]
+    },
+    {
+      "id": "X28",
+      "phase": "5.3",
+      "requirement": "General independent validation for arbitrary joins",
+      "status": "MISSING",
+      "evidence": "Reference coverage is intentionally limited to recognized requests.",
+      "paths": [
+        "src/agent/verification.ts"
+      ]
+    },
+    {
+      "id": "X29",
+      "phase": "5.4",
+      "requirement": "Production readiness, speed and low-memory laptop coverage",
+      "status": "NOT VERIFIED",
+      "evidence": "No performance target or hardware matrix supplied.",
+      "paths": [
+        "WEBGPU.md",
+        "PROGRESS.md"
+      ]
+    },
+    {
+      "id": "X30",
+      "phase": "QA",
+      "requirement": "Lint target",
+      "status": "MISSING",
+      "evidence": "No configured lint script or lint configuration in supplied project.",
+      "paths": [
+        "package.json"
+      ]
+    },
+    {
+      "id": "X31",
+      "phase": "QA",
+      "requirement": "Dependency resolution and TypeScript checking",
+      "status": "PASS",
+      "evidence": "npm ls and tsc during both builds. No external advisory check.",
+      "paths": [
+        "package-lock.json",
+        "tsconfig.json"
+      ]
+    },
+    {
+      "id": "X32",
+      "phase": "QA",
+      "requirement": "No regression in every possible workflow",
+      "status": "NOT VERIFIED",
+      "evidence": "Suite coverage is finite. Newly found defects have no established introduction date.",
+      "paths": [
+        "tests/agent.spec.ts",
+        "tests/context.spec.ts"
+      ]
+    },
+    {
+      "id": "X33",
+      "phase": "6",
+      "requirement": "Phase 6 implementation",
+      "status": "DEFERRED",
+      "evidence": "Explicitly paused by owner. Scope unconfirmed. No feature assigned to this phase.",
+      "paths": [
+        "ROADMAP.md"
+      ]
+    }
+  ]
+}

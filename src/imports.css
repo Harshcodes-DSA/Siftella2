@@ -1,0 +1,33 @@
+.home .attachments .open-file {
+  min-width: 0;
+  width: auto;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: inherit;
+}
+.home .attachments .open-file:hover { color: var(--color-cream); text-decoration: underline; text-underline-offset: 3px; }
+.drop-caption span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.drop-caption button { flex: none; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.drop-caption button:hover { color: var(--color-ink); }
+.import-issues {
+  margin: 12px auto 0;
+  max-width: 580px;
+  padding: 9px 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: start;
+  background: #d9541e0f;
+  border: 1px solid #d9541e77;
+  border-radius: 14px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.import-issues div { max-height: 5em; overflow-y: auto; }
+.import-issues button { padding: 2px; }
+@media (prefers-reduced-motion:no-preference) {
+  .reading { animation: file-spin 1.2s linear infinite; }
+  @keyframes file-spin { to { transform: rotate(360deg); } }
+}
+

@@ -1,0 +1,4550 @@
+{
+  "decision": "PARTIAL",
+  "environment": [
+    "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"",
+    "NAME=\"Debian GNU/Linux\"",
+    "CPU(s):                                  3",
+    "Model name:                              INTEL(R) XEON(R) PLATINUM 8573C",
+    "               total        used        free      shared  buff/cache   available",
+    "Mem:            9968         711        9137           0         387        9257",
+    "Swap:              0           0           0",
+    "200000 100000",
+    "8589934592",
+    "472588288",
+    "Filesystem      Size  Used Avail Use% Mounted on",
+    "overlay         7.9G  6.5G  984M  88% /workspace",
+    "/usr/bin/chromium",
+    "ls: cannot access '/dev/dri': No such file or directory",
+    "ls: cannot access '/dev/nvidia*': No such file or directory",
+    "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+    "curl: (7) Failed to connect to 127.0.0.1 port 11434 after 0 ms: Could not connect to server",
+    "397808192 sha256-6eb923e7d26e9cea28811e1a8e852009b21242fb157b26149d3b188f3a8c8653",
+    "397807936 sha256-c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515",
+    "986048576 sha256-29d8c98fa6b098e200069bfb88b9508dc3e85586d20cba59f8dda9a808165104",
+    "397808192 qwen.gguf",
+    "986048800 00000001"
+  ],
+  "runtime": "Ollama 0.5.7 local CPU, Chromium 156, Wllama 2.3.7",
+  "installed": {
+    "models": [
+      {
+        "name": "qwen2.5-coder:1.5b",
+        "model": "qwen2.5-coder:1.5b",
+        "modified_at": "2026-12-23T03:34:27.535537717Z",
+        "size": 986062089,
+        "digest": "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "1.5B",
+          "quantization_level": "Q4_K_M"
+        }
+      },
+      {
+        "name": "qwen2.5:0.5b",
+        "model": "qwen2.5:0.5b",
+        "modified_at": "2026-12-22T13:51:55.328946253Z",
+        "size": 397821319,
+        "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "494.03M",
+          "quantization_level": "Q4_K_M"
+        }
+      },
+      {
+        "name": "sift-test:latest",
+        "model": "sift-test:latest",
+        "modified_at": "2026-12-22T13:49:07.866777721Z",
+        "size": 397808460,
+        "digest": "0c547b01ca9d866fcca6226c4c12b24b0fa1f760d6a5bb0eb7a4e528ca565d48",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "494.03M",
+          "quantization_level": "Q4_K_M"
+        }
+      }
+    ]
+  },
+  "hashes": [
+    "f530705d447660a4336c329981af164b471b60b974b1d808d57e8ec9fe23b239  /tmp/sift-test15/Default/File System/000/t/00/00000001",
+    "6eb923e7d26e9cea28811e1a8e852009b21242fb157b26149d3b188f3a8c8653  /workspace/scratch/qwen.gguf"
+  ],
+  "sampledPeakMiB": {
+    "chromium": 2406.4,
+    "ollama": 1723.1,
+    "cgroup": 5642.4
+  },
+  "sampleCount": 720,
+  "webgpu": "NOT TESTED - no adapter",
+  "regression": {
+    "npm test": {
+      "exit": 0,
+      "passed": 112,
+      "tests": [
+        "tests/agent.spec.ts:11:1 › offline multi-sheet analysis pauses, resumes, verifies, and stops (5.5s)",
+        "tests/agent.spec.ts:32:1 › ranking from a real CSV, correction and mobile layout (4.0s)",
+        "tests/agent.spec.ts:47:1 › plan validation rejects raw code and invalid field references (43ms)",
+        "tests/agent.spec.ts:55:1 › local model repairs an unsafe plan, respects privacy and never gets cell contents (5.9s)",
+        "tests/agent.spec.ts:87:1 › mistyped dates trigger a bounded execution retry and leave cleaning settings intact (4.1s)",
+        "tests/agent.spec.ts:99:1 › guided Python runs without SQL (4.5s)",
+        "tests/analyst.spec.ts:17:1 › the sample question includes both cleaned sheets and respects date and field names (58ms)",
+        "tests/analyst.spec.ts:32:1 › offline questions, monthly comparisons, filters, edits and invalidation (7.3s)",
+        "tests/analyst.spec.ts:63:1 › answers reflect cleaning changes and grouped sums, and reject unsupported operations (5.6s)",
+        "tests/analyst.spec.ts:79:1 › invalid GGUF leaves built-in available and JSON data can be queried (3.9s)",
+        "tests/cleaning.spec.ts:11:1 › calendar, money, blanks and identifiers stay exact (10ms)",
+        "tests/cleaning.spec.ts:37:1 › sample comparison reproduces the mockup and highlights three changes (6.2s)",
+        "tests/cleaning.spec.ts:60:1 › local CSV cleaning, filters, removal, export and undo (9.4s)",
+        "tests/cleaning.spec.ts:102:1 › sheet rules stay separate and JSON null differs from literal text (8.3s)",
+        "tests/cleaning.spec.ts:129:1 › Find duplicates goes directly to matching pairs without editing the draft (8.1s)",
+        "tests/context.spec.ts:13:1 › guided grouping looks up customer regions and keeps ranking context (9.4s)",
+        "tests/context.spec.ts:23:2 › SQL joins files, feeds verified steps forward and keeps prior rows local (11.7s)",
+        "tests/context.spec.ts:23:2 › Python joins files, feeds verified steps forward and keeps prior rows local (10.6s)",
+        "tests/context.spec.ts:67:1 › guided joins reject repeated dimension keys (7.2s)",
+        "tests/context.spec.ts:81:2 › SQL catches two matching inflated regional totals and repairs them (10.6s)",
+        "tests/context.spec.ts:81:2 › Python catches two matching inflated regional totals and repairs them (8.4s)",
+        "tests/custom.spec.ts:3:1 › rejects host access, attributes and SQL side effects (25ms)",
+        "tests/custom.spec.ts:7:1 › custom question uses model code and retries on disagreement (8.4s)",
+        "tests/custom.spec.ts:41:1 › accepts a verified one-number Python vector (6.9s)",
+        "tests/custom.spec.ts:70:1 › rejects scalar aggregate before LIMIT and duplicate verification queries (19ms)",
+        "tests/custom.spec.ts:77:1 › repairs a scalar loop observed with the offline coder before verification (7.1s)",
+        "tests/direct.spec.ts:3:1 › direct library verifies file integrity without Ollama or credentials (3.7s)",
+        "tests/direct.spec.ts:26:1 › direct transfers pause, resume and cancel from the library (4.7s)",
+        "tests/direct.spec.ts:44:1 › the 16 GB recommendation uses the larger direct Coder model (6.2s)",
+        "tests/engine.spec.ts:4:1 › inference covers common types and preserves original values (140ms)",
+        "tests/engine.spec.ts:20:1 › CSV quoted fields survive streaming, type inspection and header changes offline (7.5s)",
+        "tests/engine.spec.ts:37:1 › paged CSV matches across blocks, can jump and never feeds a sample to analysis (7.8s)",
+        "tests/gpu.spec.ts:10:1 › no adapter blocks the large transfer (6.1s)",
+        "tests/gpu.spec.ts:24:1 › real WebLLM worker requests the 7B config and cancels (7.4s)",
+        "tests/gpu.spec.ts:39:3 › SQL executes alone with simulated WebGPU inference (8.6s)",
+        "tests/gpu.spec.ts:39:3 › Python executes alone with simulated WebGPU inference (8.2s)",
+        "tests/guided-scope.spec.ts:24:40 › SQL guided scope matrix (31.1s)",
+        "tests/guided-scope.spec.ts:24:40 › Python guided scope matrix (37.9s)",
+        "tests/guided-scope.spec.ts:51:40 › SQL guided model cannot omit a local filter (6.5s)",
+        "tests/guided-scope.spec.ts:51:40 › Python guided model cannot omit a local filter (8.2s)",
+        "tests/guided-scope.spec.ts:81:1 › scope verification rejects dropped predicates and different rows even at equal sums (89ms)",
+        "tests/home.spec.ts:3:1 › homepage fits desktop, small windows and phones using only local assets (8.7s)",
+        "tests/home.spec.ts:33:1 › mode, inline answer, reset and validation (4.0s)",
+        "tests/home.spec.ts:58:1 › settings preserve drafts and change Enter behavior (4.6s)",
+        "tests/home.spec.ts:77:1 › prompts and the workspace demo preserve the workspace across sections (7.5s)",
+        "tests/home.spec.ts:116:1 › mobile menu works with keyboard and touch-sized controls (6.0s)",
+        "tests/identifiers.spec.ts:9:1 › B02 audit identifiers before and after default cleaning (4ms)",
+        "tests/identifiers.spec.ts:15:1 › identifier spelling, missing states, duplicate identity and ordinary transformations (215ms)",
+        "tests/identifiers.spec.ts:36:1 › numeric-only keys stay text with or without an explicit key name (77ms)",
+        "tests/identifiers.spec.ts:45:1 › formula-like identifiers use a safe, exact JSON export (16ms)",
+        "tests/identifiers.spec.ts:55:3 › csv comparison, reset, export, reimport and source integrity (10.5s)",
+        "tests/identifiers.spec.ts:55:3 › xlsx comparison, reset, export, reimport and source integrity (8.5s)",
+        "tests/identifiers.spec.ts:55:3 › json comparison, reset, export, reimport and source integrity (7.5s)",
+        "tests/identifiers.spec.ts:100:1 › unfamiliar header keeps colliding date keys and explicit null survives blank removal (5ms)",
+        "tests/identifiers.spec.ts:106:3 › SQL digit-only exact cross-file key join with real engine and stubbed model (8.7s)",
+        "tests/identifiers.spec.ts:106:3 › Python digit-only exact cross-file key join with real engine and stubbed model (7.3s)",
+        "tests/identifiers.spec.ts:106:3 › SQL mixed exact cross-file key join with real engine and stubbed model (5.2s)",
+        "tests/identifiers.spec.ts:106:3 › Python mixed exact cross-file key join with real engine and stubbed model (9.7s)",
+        "tests/imports.spec.ts:36:1 › picker loads CSV locally with pagination and optional headers (9.7s)",
+        "tests/imports.spec.ts:73:1 › mixed drop imports JSON and CSV, keeps good files, handles duplicates and re-adding (9.7s)",
+        "tests/imports.spec.ts:107:3 › opens a real multi-sheet xlsx workbook with a mobile preview (5.9s)",
+        "tests/imports.spec.ts:107:3 › opens a real multi-sheet xls workbook with a mobile preview (5.8s)",
+        "tests/imports.spec.ts:131:1 › malformed, empty and oversized inputs do not replace the draft (6.9s)",
+        "tests/models.spec.ts:3:1 › Ollama uses the saved model, scoped context and session history only (12.2s)",
+        "tests/models.spec.ts:60:1 › library searches, filters, estimates memory and gates downloads (5.1s)",
+        "tests/models.spec.ts:73:1 › model transfers can pause, resume, cancel and recover from errors (7.7s)",
+        "tests/models.spec.ts:101:1 › offline connection failure is visible and a cancelled reply stays dismissed (8.4s)",
+        "tests/models.spec.ts:130:1 › desktop starts bundled runtime and keeps the external connection separate (6.1s)",
+        "tests/security.spec.ts:5:1 › B05 same-length cached CPU model must be authenticated before offering reuse (6.7s)",
+        "tests/security.spec.ts:24:1 › B06 hosted browser policy blocks unrelated fetch before routing (5.7s)",
+        "tests/security.spec.ts:39:1 › B07 invalid local model metadata rejected before use (5.4s)",
+        "tests/security.spec.ts:48:1 › B06 bound generated execution and output shapes before submission (67ms)",
+        "tests/security.spec.ts:57:1 › streamed digest, truncation, import header, source and response limits (99ms)",
+        "tests/security.spec.ts:78:1 › real browser CacheStorage rejects corrupted WebLLM config offline (7.4s)",
+        "tests/security.spec.ts:98:1 › loopback rejects redirects even to an allowed asset domain (6.0s)",
+        "tests/security.spec.ts:109:1 › scope canary, no outside traffic, failed response redaction, reset and dataset isolation (11.1s)",
+        "tests/security.spec.ts:166:3 › analysis worker termination on cancel (6.4s)",
+        "tests/security.spec.ts:166:3 › analysis worker termination on deadline (51.8s)",
+        "tests/security.spec.ts:194:3 › SQL worker failures do not echo cell data into activity or repairs (5.9s)",
+        "tests/security.spec.ts:194:3 › Python worker failures do not echo cell data into activity or repairs (9.6s)",
+        "tests/semantic.spec.ts:37:2 › SQL B03 omitted filter exhausts budget (9.6s)",
+        "tests/semantic.spec.ts:37:2 › Python B03 omitted filter exhausts budget (10.6s)",
+        "tests/semantic.spec.ts:63:2 › SQL correct filter and automatic repair (11.8s)",
+        "tests/semantic.spec.ts:73:2 › SQL rejects equal-sum wrong rows, wrong metric, wrong aggregation and limit (18.4s)",
+        "tests/semantic.spec.ts:81:2 › SQL wrong source table despite equal output (6.5s)",
+        "tests/semantic.spec.ts:85:2 › SQL multiple, numeric and date predicates (13.3s)",
+        "tests/semantic.spec.ts:99:2 › SQL incomplete intent and follow-up isolation (15.9s)",
+        "tests/semantic.spec.ts:118:2 › SQL incorrect grouping and incorrect intermediate cannot verify a chain (12.1s)",
+        "tests/semantic.spec.ts:127:4 › SQL rejects duplicate join keys (6.6s)",
+        "tests/semantic.spec.ts:127:4 › SQL rejects missing join keys (3.9s)",
+        "tests/semantic.spec.ts:63:2 › Python correct filter and automatic repair (9.3s)",
+        "tests/semantic.spec.ts:73:2 › Python rejects equal-sum wrong rows, wrong metric, wrong aggregation and limit (19.7s)",
+        "tests/semantic.spec.ts:81:2 › Python wrong source table despite equal output (10.6s)",
+        "tests/semantic.spec.ts:85:2 › Python multiple, numeric and date predicates (12.9s)",
+        "tests/semantic.spec.ts:99:2 › Python incomplete intent and follow-up isolation (12.1s)",
+        "tests/semantic.spec.ts:118:2 › Python incorrect grouping and incorrect intermediate cannot verify a chain (21.3s)",
+        "tests/semantic.spec.ts:127:4 › Python rejects duplicate join keys (11.3s)",
+        "tests/semantic.spec.ts:127:4 › Python rejects missing join keys (14.8s)",
+        "tests/semantic.spec.ts:138:2 › SQL inflated cross join and wrong grouping rejected on source data (12.8s)",
+        "tests/semantic.spec.ts:138:2 › Python inflated cross join and wrong grouping rejected on source data (14.5s)",
+        "tests/semantic.spec.ts:149:1 › Python earlier customer request with region labels cannot seed verified follow-ups (12.6s)",
+        "tests/shell.spec.ts:3:1 › design preview uses local assets and supports keyboard interaction (6.8s)",
+        "tests/shell.spec.ts:31:1 › minimum desktop width and narrow layouts fit (6.6s)",
+        "tests/shortcuts.spec.ts:3:1 › local shortcuts work directly on uploaded data offline (7.3s)",
+        "tests/verification.spec.ts:6:1 › rejects empty widths, large integer errors and aliases masquerading as checks (15ms)",
+        "tests/verification.spec.ts:13:1 › source checks only cover complete unambiguous requests (19ms)",
+        "tests/verification.spec.ts:25:3 › SQL retries invalid JSON and matching wrong calculations within a shared budget (11.5s)",
+        "tests/verification.spec.ts:25:3 › Python retries invalid JSON and matching wrong calculations within a shared budget (15.2s)",
+        "tests/verification.spec.ts:62:1 › cross-file checks preserve ID text, reject dropped or repeated groups and handle reversed file order (103ms)",
+        "tests/verification.spec.ts:70:1 › reject ambiguous lookup rows and missing matches before analysis (54ms)",
+        "tests/verification.spec.ts:78:1 › scalar follow-up checks use the prior answer and respect scope (35ms)",
+        "tests/verification.spec.ts:89:1 › explicit two-file join cannot pass with a single source (12ms)"
+      ]
+    },
+    "npm run build": "\n> siftella@0.1.0 build\n> tsc && vite build\n\nvite v7.3.8 building client environment for production...\ntransforming...\n[plugin vite:resolve] Module \"node:module\" has been externalized for browser compatibility, imported by \"/workspace/Siftella/app/node_modules/@micropython/micropython-webassembly-pyscript/micropython.mjs\". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.\n✓ 2757 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                                                    1.15 kB │ gzip:     0.60 kB\ndist/assets/inter-vietnamese-wght-normal-DhWuCktV.woff2           10.30 kB\ndist/assets/inter-greek-ext-wght-normal-B3KD7d9_.woff2            11.33 kB\ndist/assets/inter-cyrillic-wght-normal-2agz58b6.woff2             18.78 kB\ndist/assets/inter-greek-wght-normal-Cya7PFu9.woff2                18.91 kB\ndist/assets/instrument-serif-latin-400-italic-u__WvvIK.woff       19.26 kB\ndist/assets/instrument-serif-latin-400-italic-DKMiL14s.woff2      22.13 kB\ndist/assets/newsreader-latin-400-italic-CEihAR-f.woff2            24.34 kB\ndist/assets/inter-cyrillic-ext-wght-normal-msQlbvh4.woff2         25.99 kB\ndist/assets/newsreader-latin-400-italic-CNZoH1hn.woff             30.88 kB\ndist/assets/inter-latin-wght-normal-B-_oQOMI.woff2                48.37 kB\ndist/assets/inter-latin-ext-wght-normal-D1UEuuI2.woff2            85.16 kB\ndist/assets/analysis-Dklhl_vh.webp                               158.92 kB\ndist/assets/dashboard-TNxFg4OX.webp                              178.10 kB\ndist/assets/compare-B0ch7frf.webp                                197.11 kB\ndist/assets/micropython-DhsRbHN1.wasm                            449.55 kB │ gzip:   200.41 kB\ndist/assets/index-B7tCfxK9.css                                    53.01 kB │ gzip:    12.74 kB\ndist/assets/measure-4BGINZdP.js                                    2.91 kB │ gzip:     1.30 kB\ndist/assets/drag-measure-V0I8ZAZL.js                              15.09 kB │ gzip:     5.40 kB\ndist/assets/layout-fetched-D97SKfRZ.js                            37.45 kB │ gzip:    12.01 kB\ndist/assets/index-CIylgCUy.js                                 11,753.33 kB │ gzip: 4,175.85 kB\n\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n✓ built in 14.82s\n",
+    "npm run build:web": "\n> siftella@0.1.0 build:web\n> tsc && node scripts/web.mjs\n\nvite v7.3.8 building client environment for production...\ntransforming...\n[plugin vite:resolve] Module \"node:module\" has been externalized for browser compatibility, imported by \"/workspace/Siftella/app/node_modules/@micropython/micropython-webassembly-pyscript/micropython.mjs\". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.\n✓ 2756 modules transformed.\nrendering chunks...\n✓ built in 12.93s\n",
+    "node scripts/check-web.mjs": "Verified offline\n",
+    "chainExit": 0
+  },
+  "streamingDiagnostic": [
+    {
+      "cold": true,
+      "model": "qwen2.5-coder:1.5b",
+      "firstMs": 21492.101122,
+      "ms": 21760.822598,
+      "loadMs": 7610.76829,
+      "tokens": 2,
+      "tokensPerSec": 6.8493150684931505
+    },
+    {
+      "cold": false,
+      "model": "qwen2.5-coder:1.5b",
+      "firstMs": 299.06677800000034,
+      "ms": 698.0093970000016,
+      "loadMs": 29.450491,
+      "tokens": 2,
+      "tokensPerSec": 4.901960784313726
+    }
+  ],
+  "live": {
+    "mode": "ollama",
+    "model": "qwen2.5-coder:1.5b",
+    "site": "http://127.0.0.1:1437",
+    "os": "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "ram": 10452434944,
+    "network": [
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/tags",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/tags",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/show",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/chat",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/tags",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/show",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/chat",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/tags",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/show",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/chat",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/tags",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/show",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/chat",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/tags",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/show",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/chat",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/tags",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/show",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/chat",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/tags",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/show",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/chat",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/tags",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/show",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/chat",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/tags",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/show",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/chat",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/tags",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/show",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/chat",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/tags",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/show",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/chat",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/tags",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/show",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/chat",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/tags",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/show",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/chat",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/tags",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/show",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/chat",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/tags",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/show",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/chat",
+        "allowed": true
+      }
+    ],
+    "runs": [
+      {
+        "id": "basic",
+        "lang": "SQL",
+        "q": "Total Freight",
+        "expected": [
+          [
+            147
+          ]
+        ],
+        "responses": [
+          {
+            "model": "qwen2.5-coder:1.5b",
+            "content": "{\n  \"plan\": \"Calculate the total freight from all rows in table t0.\",\n  \"sql\": \"SELECT SUM(c2) AS Total FROM t0\",\n  \"check\": \"SELECT TOTAL(c2) FROM t0\"\n}",
+            "loadMs": 4091.008021,
+            "totalMs": 54177.584441,
+            "tokens": 50,
+            "tokensPerSec": 2.3544923714447163
+          }
+        ],
+        "ms": 55269.70000000007,
+        "heap": 31026152,
+        "firstDraftMs": null,
+        "events": [
+          {
+            "at": 79.80000000004657,
+            "cmd": "inspect",
+            "custom": true,
+            "language": "SQL"
+          },
+          {
+            "at": 195.30000000004657,
+            "stage": "fields"
+          },
+          {
+            "at": 54773.40000000002,
+            "cmd": "custom",
+            "program": {
+              "plan": "Calculate the total freight from all rows in table t0.",
+              "sql": "SELECT SUM(c2) AS Total FROM t0",
+              "python": "",
+              "check": "SELECT TOTAL(c2) FROM t0",
+              "final": true,
+              "single": true
+            }
+          },
+          {
+            "at": 54939.90000000002,
+            "stage": "customVerify"
+          },
+          {
+            "at": 55181.10000000009,
+            "cmd": "crosscheck"
+          },
+          {
+            "at": 55183.10000000009,
+            "stage": "agreement"
+          },
+          {
+            "at": 55186.80000000005,
+            "stage": "result",
+            "output": [
+              [
+                147
+              ]
+            ],
+            "evidence": "source"
+          }
+        ],
+        "logs": [
+          "08　Analysis complete",
+          "07　Verified · Checked against cleaned data · Calculate the total freight from all rows in table t0.",
+          "06　Calculations agree · Checking intent",
+          "05　Execution successful · Comparing calculations",
+          "04　Running read-only SQL",
+          "03　Plan ready",
+          "02　Writing SQL with qwen2.5-coder:1.5b",
+          "01　Reading 1 cleaned sheet"
+        ],
+        "cards": [
+          "SQL calculations agree · Verified · Checked against cleaned data"
+        ],
+        "error": [],
+        "actual": [
+          [
+            147
+          ]
+        ],
+        "retries": 0,
+        "correct": true,
+        "verified": true,
+        "timeWindowsMs": [
+          {
+            "start": "inspect",
+            "end": "fields",
+            "ms": 115.5
+          },
+          {
+            "start": "fields",
+            "end": "custom",
+            "ms": 54578.1
+          },
+          {
+            "start": "custom",
+            "end": "customVerify",
+            "ms": 166.5
+          },
+          {
+            "start": "customVerify",
+            "end": "crosscheck",
+            "ms": 241.2
+          },
+          {
+            "start": "crosscheck",
+            "end": "agreement",
+            "ms": 2.0
+          },
+          {
+            "start": "agreement",
+            "end": "result",
+            "ms": 3.7
+          }
+        ]
+      },
+      {
+        "id": "basic",
+        "lang": "Python",
+        "q": "Total Freight",
+        "expected": [
+          [
+            147
+          ]
+        ],
+        "responses": [
+          {
+            "model": "qwen2.5-coder:1.5b",
+            "content": "{\n  \"plan\": \"Calculate the total freight from all rows in the table.\",\n  \"python\": \"result = [[sum(row[2] for row in t0)]]\",\n  \"check\": \"result = [[sorted(t0, key=lambda x: x[2], reverse=True)[0][2]]]\"\n}",
+            "loadMs": 4105.468301,
+            "totalMs": 60669.92951,
+            "tokens": 68,
+            "tokensPerSec": 2.460825824195708
+          },
+          {
+            "model": "qwen2.5-coder:1.5b",
+            "content": "{\"plan\":\"Calculate the total freight from all rows in the table.\",\"python\":\"result = [[sum(row[2] for row in t0)]]\",\"check\":\"result = [[sorted(t0, key=lambda x: x[2], reverse=True)[0][2]]]\"}",
+            "loadMs": 3955.132304,
+            "totalMs": 73087.427478,
+            "tokens": 59,
+            "tokensPerSec": 2.635104957570344
+          },
+          {
+            "model": "qwen2.5-coder:1.5b",
+            "content": "{\"plan\":\"Calculate the total freight from all rows in the table.\",\"python\":\"result = [[sum(row[2] for row in t0)]]\",\"check\":\"result = [[sorted(t0, key=lambda x: x[2], reverse=True)[0][2]]]\"}",
+            "loadMs": 3164.37067,
+            "totalMs": 79493.8554,
+            "tokens": 59,
+            "tokensPerSec": 1.96221897033391
+          }
+        ],
+        "ms": 215227.1000000001,
+        "heap": 31502961,
+        "firstDraftMs": null,
+        "events": [
+          {
+            "at": 46.199999999953434,
+            "cmd": "inspect",
+            "custom": true,
+            "language": "Python"
+          },
+          {
+            "at": 119.19999999995343,
+            "stage": "fields"
+          },
+          {
+            "at": 61096,
+            "cmd": "custom",
+            "program": {
+              "plan": "Calculate the total freight from all rows in the table.",
+              "sql": "",
+              "python": "result = [[sum(row[2] for row in t0)]]",
+              "check": "result = [[sorted(t0, key=lambda x: x[2], reverse=True)[0][2]]]",
+              "final": true,
+              "single": true
+            }
+          },
+          {
+            "at": 61167.69999999995,
+            "stage": "failure",
+            "error": "Generated calculation failed. Use only listed tables and zero-based field positions. SQL uses c0, c1 etc. Python uses row[0], row[1] etc."
+          },
+          {
+            "at": 134845.5,
+            "cmd": "custom",
+            "program": {
+              "plan": "Calculate the total freight from all rows in the table.",
+              "sql": "",
+              "python": "result = [[sum(row[2] for row in t0)]]",
+              "check": "result = [[sorted(t0, key=lambda x: x[2], reverse=True)[0][2]]]",
+              "final": true,
+              "single": true
+            }
+          },
+          {
+            "at": 134862,
+            "stage": "failure",
+            "error": "Generated calculation failed. Use only listed tables and zero-based field positions. SQL uses c0, c1 etc. Python uses row[0], row[1] etc."
+          },
+          {
+            "at": 214958.30000000005,
+            "cmd": "custom",
+            "program": {
+              "plan": "Calculate the total freight from all rows in the table.",
+              "sql": "",
+              "python": "result = [[sum(row[2] for row in t0)]]",
+              "check": "result = [[sorted(t0, key=lambda x: x[2], reverse=True)[0][2]]]",
+              "final": true,
+              "single": true
+            }
+          },
+          {
+            "at": 214967.80000000005,
+            "stage": "failure",
+            "error": "Generated calculation failed. Use only listed tables and zero-based field positions. SQL uses c0, c1 etc. Python uses row[0], row[1] etc."
+          }
+        ],
+        "logs": [
+          "13　Verification failed · Analysis stopped",
+          "12　Running generated Python",
+          "11　Plan ready",
+          "10　Correcting generated code",
+          "09　Retrying · Generated calculation failed. Use only listed tables and zero-based field positions. SQL uses c0, c1 etc. Python uses row[0], row[1] etc.",
+          "08　Running generated Python",
+          "07　Plan ready",
+          "06　Correcting generated code",
+          "05　Retrying · Generated calculation failed. Use only listed tables and zero-based field positions. SQL uses c0, c1 etc. Python uses row[0], row[1] etc.",
+          "04　Running generated Python",
+          "03　Plan ready",
+          "02　Writing Python with qwen2.5-coder:1.5b",
+          "01　Reading 1 cleaned sheet"
+        ],
+        "cards": [],
+        "error": [
+          "Generated calculation failed. Use only listed tables and zero-based field positions. SQL uses c0, c1 etc. Python uses row[0], row[1] etc."
+        ],
+        "actual": null,
+        "retries": 2,
+        "correct": false,
+        "verified": false,
+        "timeWindowsMs": [
+          {
+            "start": "inspect",
+            "end": "fields",
+            "ms": 73.0
+          },
+          {
+            "start": "fields",
+            "end": "custom",
+            "ms": 60976.8
+          },
+          {
+            "start": "custom",
+            "end": "failure",
+            "ms": 71.7
+          },
+          {
+            "start": "failure",
+            "end": "custom",
+            "ms": 73677.8
+          },
+          {
+            "start": "custom",
+            "end": "failure",
+            "ms": 16.5
+          },
+          {
+            "start": "failure",
+            "end": "custom",
+            "ms": 80096.3
+          },
+          {
+            "start": "custom",
+            "end": "failure",
+            "ms": 9.5
+          }
+        ]
+      },
+      {
+        "id": "follow-base",
+        "lang": "SQL",
+        "q": "Total Freight",
+        "expected": [
+          [
+            147
+          ]
+        ],
+        "responses": [
+          {
+            "model": "qwen2.5-coder:1.5b",
+            "content": "{\n  \"plan\": \"Calculate the total freight from all rows in table t0.\",\n  \"sql\": \"SELECT SUM(c2) AS Total FROM t0\",\n  \"check\": \"SELECT TOTAL(c2) FROM t0\"\n}",
+            "loadMs": 5579.31887,
+            "totalMs": 61741.900747,
+            "tokens": 50,
+            "tokensPerSec": 1.923372826588706
+          }
+        ],
+        "ms": 63341.200000000186,
+        "heap": 32146007,
+        "firstDraftMs": null,
+        "events": [
+          {
+            "at": 92.9000000001397,
+            "cmd": "inspect",
+            "custom": true,
+            "language": "SQL"
+          },
+          {
+            "at": 331.80000000004657,
+            "stage": "fields"
+          },
+          {
+            "at": 62466.200000000186,
+            "cmd": "custom",
+            "program": {
+              "plan": "Calculate the total freight from all rows in table t0.",
+              "sql": "SELECT SUM(c2) AS Total FROM t0",
+              "python": "",
+              "check": "SELECT TOTAL(c2) FROM t0",
+              "final": true,
+              "single": true
+            }
+          },
+          {
+            "at": 62797,
+            "stage": "customVerify"
+          },
+          {
+            "at": 63038.80000000005,
+            "cmd": "crosscheck"
+          },
+          {
+            "at": 63039.700000000186,
+            "stage": "agreement"
+          },
+          {
+            "at": 63043.60000000009,
+            "stage": "result",
+            "output": [
+              [
+                147
+              ]
+            ],
+            "evidence": "source"
+          }
+        ],
+        "logs": [
+          "08　Analysis complete",
+          "07　Verified · Checked against cleaned data · Calculate the total freight from all rows in table t0.",
+          "06　Calculations agree · Checking intent",
+          "05　Execution successful · Comparing calculations",
+          "04　Running read-only SQL",
+          "03　Plan ready",
+          "02　Writing SQL with qwen2.5-coder:1.5b",
+          "01　Reading 1 cleaned sheet"
+        ],
+        "cards": [
+          "SQL calculations agree · Verified · Checked against cleaned data"
+        ],
+        "error": [],
+        "actual": [
+          [
+            147
+          ]
+        ],
+        "retries": 0,
+        "correct": true,
+        "verified": true,
+        "timeWindowsMs": [
+          {
+            "start": "inspect",
+            "end": "fields",
+            "ms": 238.9
+          },
+          {
+            "start": "fields",
+            "end": "custom",
+            "ms": 62134.4
+          },
+          {
+            "start": "custom",
+            "end": "customVerify",
+            "ms": 330.8
+          },
+          {
+            "start": "customVerify",
+            "end": "crosscheck",
+            "ms": 241.8
+          },
+          {
+            "start": "crosscheck",
+            "end": "agreement",
+            "ms": 0.9
+          },
+          {
+            "start": "agreement",
+            "end": "result",
+            "ms": 3.9
+          }
+        ]
+      },
+      {
+        "id": "follow",
+        "lang": "SQL",
+        "q": "Double that result.",
+        "expected": [
+          [
+            294
+          ]
+        ],
+        "responses": [
+          {
+            "model": "qwen2.5-coder:1.5b",
+            "content": "{\n  \"plan\": \"Double the result\",\n  \"sql\": \"SELECT 2 * (SELECT c0 FROM prev) AS Total\",\n  \"check\": \"SELECT 2 * TOTAL(c0) FROM prev\"\n}",
+            "loadMs": 4164.610458,
+            "totalMs": 61718.586385,
+            "tokens": 47,
+            "tokensPerSec": 1.65720531716089
+          }
+        ],
+        "ms": 62842.89999999991,
+        "heap": 31550066,
+        "firstDraftMs": null,
+        "events": [
+          {
+            "at": 44.0999999998603,
+            "cmd": "inspect",
+            "custom": true,
+            "language": "SQL"
+          },
+          {
+            "at": 123.79999999981374,
+            "stage": "fields"
+          },
+          {
+            "at": 62153.5,
+            "cmd": "custom",
+            "program": {
+              "plan": "Double the result",
+              "sql": "SELECT 2 * (SELECT c0 FROM prev) AS Total",
+              "python": "",
+              "check": "SELECT 2 * TOTAL(c0) FROM prev",
+              "final": true,
+              "single": true
+            }
+          },
+          {
+            "at": 62311.09999999986,
+            "stage": "customVerify"
+          },
+          {
+            "at": 62552.19999999995,
+            "cmd": "crosscheck"
+          },
+          {
+            "at": 62553.299999999814,
+            "stage": "agreement"
+          },
+          {
+            "at": 62559.799999999814,
+            "stage": "result",
+            "output": [
+              [
+                294
+              ]
+            ],
+            "evidence": "incomplete"
+          }
+        ],
+        "logs": [
+          "09　Semantic verification incomplete · No follow-up result saved",
+          "08　Semantic verification incomplete · Review intent before relying on this result · Double the result",
+          "07　Calculations agree · Checking intent",
+          "06　Execution successful · Comparing calculations",
+          "05　Running read-only SQL",
+          "04　Plan ready",
+          "03　Writing SQL with qwen2.5-coder:1.5b",
+          "02　Continuing · Total Freight",
+          "01　Reading 1 cleaned sheet"
+        ],
+        "cards": [
+          "SQL calculations agree · Semantic verification incomplete · Review intent before relying on this result"
+        ],
+        "error": [],
+        "actual": [
+          [
+            294
+          ]
+        ],
+        "retries": 0,
+        "correct": true,
+        "verified": false,
+        "timeWindowsMs": [
+          {
+            "start": "inspect",
+            "end": "fields",
+            "ms": 79.7
+          },
+          {
+            "start": "fields",
+            "end": "custom",
+            "ms": 62029.7
+          },
+          {
+            "start": "custom",
+            "end": "customVerify",
+            "ms": 157.6
+          },
+          {
+            "start": "customVerify",
+            "end": "crosscheck",
+            "ms": 241.1
+          },
+          {
+            "start": "crosscheck",
+            "end": "agreement",
+            "ms": 1.1
+          },
+          {
+            "start": "agreement",
+            "end": "result",
+            "ms": 6.5
+          }
+        ]
+      },
+      {
+        "id": "follow-base",
+        "lang": "Python",
+        "q": "Total Freight",
+        "expected": [
+          [
+            147
+          ]
+        ],
+        "responses": [
+          {
+            "model": "qwen2.5-coder:1.5b",
+            "content": "{\n  \"plan\": \"Calculate the total freight from all rows in the table.\",\n  \"python\": \"result = [[sum(row[2] for row in t0)]]\",\n  \"check\": \"result = [[sorted(t0, key=lambda x: x[2], reverse=True)[0][2]]]\"\n}",
+            "loadMs": 3245.079307,
+            "totalMs": 84584.10651,
+            "tokens": 68,
+            "tokensPerSec": 1.607565011820331
+          },
+          {
+            "model": "qwen2.5-coder:1.5b",
+            "content": "{\"plan\":\"Calculate the total freight from all rows in the table.\",\"python\":\"result = [[sum(row[2] for row in t0)]]\",\"check\":\"result = [[sorted(t0, key=lambda x: x[2], reverse=True)[0][2]]]\"}",
+            "loadMs": 2599.394313,
+            "totalMs": 44133.475002,
+            "tokens": 59,
+            "tokensPerSec": 5.89292848581702
+          },
+          {
+            "model": "qwen2.5-coder:1.5b",
+            "content": "{\"plan\":\"Calculate the total freight from all rows in the table.\",\"python\":\"result = [[sum(row[2] for row in t0)]]\",\"check\":\"result = [[sorted(t0, key=lambda x: x[2], reverse=True)[0][2]]]\"}",
+            "loadMs": 5340.514415,
+            "totalMs": 66016.14742,
+            "tokens": 59,
+            "tokensPerSec": 3.332391979666761
+          }
+        ],
+        "ms": 197226.69999999995,
+        "heap": 31777360,
+        "firstDraftMs": null,
+        "events": [
+          {
+            "at": 50.89999999990687,
+            "cmd": "inspect",
+            "custom": true,
+            "language": "Python"
+          },
+          {
+            "at": 337.5999999998603,
+            "stage": "fields"
+          },
+          {
+            "at": 85306.69999999995,
+            "cmd": "custom",
+            "program": {
+              "plan": "Calculate the total freight from all rows in the table.",
+              "sql": "",
+              "python": "result = [[sum(row[2] for row in t0)]]",
+              "check": "result = [[sorted(t0, key=lambda x: x[2], reverse=True)[0][2]]]",
+              "final": true,
+              "single": true
+            }
+          },
+          {
+            "at": 85426.09999999986,
+            "stage": "failure",
+            "error": "Generated calculation failed. Use only listed tables and zero-based field positions. SQL uses c0, c1 etc. Python uses row[0], row[1] etc."
+          },
+          {
+            "at": 130158,
+            "cmd": "custom",
+            "program": {
+              "plan": "Calculate the total freight from all rows in the table.",
+              "sql": "",
+              "python": "result = [[sum(row[2] for row in t0)]]",
+              "check": "result = [[sorted(t0, key=lambda x: x[2], reverse=True)[0][2]]]",
+              "final": true,
+              "single": true
+            }
+          },
+          {
+            "at": 130168.29999999981,
+            "stage": "failure",
+            "error": "Generated calculation failed. Use only listed tables and zero-based field positions. SQL uses c0, c1 etc. Python uses row[0], row[1] etc."
+          },
+          {
+            "at": 196905.5,
+            "cmd": "custom",
+            "program": {
+              "plan": "Calculate the total freight from all rows in the table.",
+              "sql": "",
+              "python": "result = [[sum(row[2] for row in t0)]]",
+              "check": "result = [[sorted(t0, key=lambda x: x[2], reverse=True)[0][2]]]",
+              "final": true,
+              "single": true
+            }
+          },
+          {
+            "at": 196918.19999999995,
+            "stage": "failure",
+            "error": "Generated calculation failed. Use only listed tables and zero-based field positions. SQL uses c0, c1 etc. Python uses row[0], row[1] etc."
+          }
+        ],
+        "logs": [
+          "13　Verification failed · Analysis stopped",
+          "12　Running generated Python",
+          "11　Plan ready",
+          "10　Correcting generated code",
+          "09　Retrying · Generated calculation failed. Use only listed tables and zero-based field positions. SQL uses c0, c1 etc. Python uses row[0], row[1] etc.",
+          "08　Running generated Python",
+          "07　Plan ready",
+          "06　Correcting generated code",
+          "05　Retrying · Generated calculation failed. Use only listed tables and zero-based field positions. SQL uses c0, c1 etc. Python uses row[0], row[1] etc.",
+          "04　Running generated Python",
+          "03　Plan ready",
+          "02　Writing Python with qwen2.5-coder:1.5b",
+          "01　Reading 1 cleaned sheet"
+        ],
+        "cards": [],
+        "error": [
+          "Generated calculation failed. Use only listed tables and zero-based field positions. SQL uses c0, c1 etc. Python uses row[0], row[1] etc."
+        ],
+        "actual": null,
+        "retries": 2,
+        "correct": false,
+        "verified": false,
+        "timeWindowsMs": [
+          {
+            "start": "inspect",
+            "end": "fields",
+            "ms": 286.7
+          },
+          {
+            "start": "fields",
+            "end": "custom",
+            "ms": 84969.1
+          },
+          {
+            "start": "custom",
+            "end": "failure",
+            "ms": 119.4
+          },
+          {
+            "start": "failure",
+            "end": "custom",
+            "ms": 44731.9
+          },
+          {
+            "start": "custom",
+            "end": "failure",
+            "ms": 10.3
+          },
+          {
+            "start": "failure",
+            "end": "custom",
+            "ms": 66737.2
+          },
+          {
+            "start": "custom",
+            "end": "failure",
+            "ms": 12.7
+          }
+        ]
+      },
+      {
+        "id": "follow",
+        "lang": "Python",
+        "q": "Double that result.",
+        "expected": [
+          [
+            294
+          ]
+        ],
+        "responses": [
+          {
+            "model": "qwen2.5-coder:1.5b",
+            "content": "{\n  \"plan\": \"Double the result\",\n  \"python\": \"result = [[r[0] * 2 for r in rows]]\",\n  \"check\": \"result = [[sorted(r[0] * 2 for r in rows)[-1]]]\"\n}",
+            "loadMs": 4244.803309,
+            "totalMs": 52484.979851,
+            "tokens": 57,
+            "tokensPerSec": 3.053353331904864
+          },
+          {
+            "model": "qwen2.5-coder:1.5b",
+            "content": "{\"plan\":\"Double the result\",\"python\":\"result = [[r[0] * 2 for r in rows]]\",\"check\":\"result = [[sorted(r[0] * 2 for r in rows)[-1]]]\"}",
+            "loadMs": 3094.25457,
+            "totalMs": 52811.16173,
+            "tokens": 48,
+            "tokensPerSec": 3.224722875377897
+          },
+          {
+            "model": "qwen2.5-coder:1.5b",
+            "content": "{\"plan\":\"Double the result\",\"python\":\"result = [[r[0] * 2 for r in rows]]\",\"check\":\"result = [[sorted(r[0] * 2 for r in rows)[-1]]]\"}",
+            "loadMs": 4376.005687,
+            "totalMs": 114834.003296,
+            "tokens": 48,
+            "tokensPerSec": 0.8232570105479804
+          }
+        ],
+        "ms": 223782.59999999986,
+        "heap": 32009684,
+        "firstDraftMs": null,
+        "events": [
+          {
+            "at": 134.19999999995343,
+            "cmd": "inspect",
+            "custom": true,
+            "language": "Python"
+          },
+          {
+            "at": 449.89999999990687,
+            "stage": "fields"
+          },
+          {
+            "at": 53332.80000000005,
+            "cmd": "custom",
+            "program": {
+              "plan": "Double the result",
+              "sql": "",
+              "python": "result = [[r[0] * 2 for r in rows]]",
+              "check": "result = [[sorted(r[0] * 2 for r in rows)[-1]]]",
+              "final": true,
+              "single": true
+            }
+          },
+          {
+            "at": 53478.39999999991,
+            "stage": "customVerify"
+          },
+          {
+            "at": 53718.80000000005,
+            "cmd": "crosscheck"
+          },
+          {
+            "at": 53719.80000000005,
+            "stage": "failure",
+            "error": "Primary and verification calculations must return the same nonempty rows, columns and order (100 rows maximum)."
+          },
+          {
+            "at": 107262.80000000005,
+            "cmd": "custom",
+            "program": {
+              "plan": "Double the result",
+              "sql": "",
+              "python": "result = [[r[0] * 2 for r in rows]]",
+              "check": "result = [[sorted(r[0] * 2 for r in rows)[-1]]]",
+              "final": true,
+              "single": true
+            }
+          },
+          {
+            "at": 107269.3999999999,
+            "stage": "customVerify"
+          },
+          {
+            "at": 107509.69999999995,
+            "cmd": "crosscheck"
+          },
+          {
+            "at": 107510.19999999995,
+            "stage": "failure",
+            "error": "Primary and verification calculations must return the same nonempty rows, columns and order (100 rows maximum)."
+          },
+          {
+            "at": 223137.59999999986,
+            "cmd": "custom",
+            "program": {
+              "plan": "Double the result",
+              "sql": "",
+              "python": "result = [[r[0] * 2 for r in rows]]",
+              "check": "result = [[sorted(r[0] * 2 for r in rows)[-1]]]",
+              "final": true,
+              "single": true
+            }
+          },
+          {
+            "at": 223179,
+            "stage": "customVerify"
+          },
+          {
+            "at": 223424.80000000005,
+            "cmd": "crosscheck"
+          },
+          {
+            "at": 223429.59999999986,
+            "stage": "failure",
+            "error": "Primary and verification calculations must return the same nonempty rows, columns and order (100 rows maximum)."
+          }
+        ],
+        "logs": [
+          "16　Verification failed · Analysis stopped",
+          "15　Execution successful · Comparing calculations",
+          "14　Running generated Python",
+          "13　Plan ready",
+          "12　Correcting generated code",
+          "11　Retrying · Primary and verification calculations must return the same nonempty rows, columns and order (100 rows maximum).",
+          "10　Execution successful · Comparing calculations",
+          "09　Running generated Python",
+          "08　Plan ready",
+          "07　Correcting generated code",
+          "06　Retrying · Primary and verification calculations must return the same nonempty rows, columns and order (100 rows maximum).",
+          "05　Execution successful · Comparing calculations",
+          "04　Running generated Python",
+          "03　Plan ready",
+          "02　Writing Python with qwen2.5-coder:1.5b",
+          "01　Reading 1 cleaned sheet"
+        ],
+        "cards": [],
+        "error": [
+          "Primary and verification calculations must return the same nonempty rows, columns and order (100 rows maximum)."
+        ],
+        "actual": null,
+        "retries": 2,
+        "correct": false,
+        "verified": false,
+        "timeWindowsMs": [
+          {
+            "start": "inspect",
+            "end": "fields",
+            "ms": 315.7
+          },
+          {
+            "start": "fields",
+            "end": "custom",
+            "ms": 52882.9
+          },
+          {
+            "start": "custom",
+            "end": "customVerify",
+            "ms": 145.6
+          },
+          {
+            "start": "customVerify",
+            "end": "crosscheck",
+            "ms": 240.4
+          },
+          {
+            "start": "crosscheck",
+            "end": "failure",
+            "ms": 1.0
+          },
+          {
+            "start": "failure",
+            "end": "custom",
+            "ms": 53543.0
+          },
+          {
+            "start": "custom",
+            "end": "customVerify",
+            "ms": 6.6
+          },
+          {
+            "start": "customVerify",
+            "end": "crosscheck",
+            "ms": 240.3
+          },
+          {
+            "start": "crosscheck",
+            "end": "failure",
+            "ms": 0.5
+          },
+          {
+            "start": "failure",
+            "end": "custom",
+            "ms": 115627.4
+          },
+          {
+            "start": "custom",
+            "end": "customVerify",
+            "ms": 41.4
+          },
+          {
+            "start": "customVerify",
+            "end": "crosscheck",
+            "ms": 245.8
+          },
+          {
+            "start": "crosscheck",
+            "end": "failure",
+            "ms": 4.8
+          }
+        ]
+      },
+      {
+        "id": "category",
+        "lang": "SQL",
+        "q": "Sum Freight for Amber only",
+        "expected": [
+          [
+            78
+          ]
+        ],
+        "responses": [
+          {
+            "model": "qwen2.5-coder:1.5b",
+            "content": "{\n  \"plan\": \"Sum Freight for Amber\",\n  \"sql\": \"SELECT SUM(c2) AS Total FROM t0 WHERE c4 = 'Amber'\",\n  \"check\": \"SELECT TOTAL(c2) FROM t0 WHERE c4 = 'Amber'\"\n}",
+            "loadMs": 9424.078415,
+            "totalMs": 136102.983118,
+            "tokens": 57,
+            "tokensPerSec": 0.7097320450244048
+          },
+          {
+            "model": "qwen2.5-coder:1.5b",
+            "content": "{\"plan\":\"Sum Freight for Amber\",\"sql\":\"SELECT SUM(c2) AS Total FROM t0 WHERE c4 = 'Amber'\",\"check\":\"SELECT TOTAL(c2) FROM t0 WHERE c4 = 'Amber'\"}",
+            "loadMs": 4964.410153,
+            "totalMs": 55202.755148,
+            "tokens": 49,
+            "tokensPerSec": 3.477150156116946
+          }
+        ],
+        "timeout": true,
+        "cancelMs": 390,
+        "ms": 240813.80000000005,
+        "heap": 31634283,
+        "firstDraftMs": null,
+        "events": [
+          {
+            "at": 118.5999999998603,
+            "cmd": "inspect",
+            "custom": true,
+            "language": "SQL"
+          },
+          {
+            "at": 1224,
+            "stage": "fields"
+          },
+          {
+            "at": 138183.19999999995,
+            "cmd": "custom",
+            "program": {
+              "plan": "Sum Freight for Amber",
+              "sql": "SELECT SUM(c2) AS Total FROM t0 WHERE c4 = 'Amber'",
+              "python": "",
+              "check": "SELECT TOTAL(c2) FROM t0 WHERE c4 = 'Amber'",
+              "final": true,
+              "single": true
+            }
+          },
+          {
+            "at": 138342.09999999986,
+            "stage": "customVerify"
+          },
+          {
+            "at": 138583.09999999986,
+            "cmd": "crosscheck"
+          },
+          {
+            "at": 138584.59999999986,
+            "stage": "failure",
+            "error": "Primary and verification calculations must return the same nonempty rows, columns and order (100 rows maximum)."
+          },
+          {
+            "at": 194372.3999999999,
+            "cmd": "custom",
+            "program": {
+              "plan": "Sum Freight for Amber",
+              "sql": "SELECT SUM(c2) AS Total FROM t0 WHERE c4 = 'Amber'",
+              "python": "",
+              "check": "SELECT TOTAL(c2) FROM t0 WHERE c4 = 'Amber'",
+              "final": true,
+              "single": true
+            }
+          },
+          {
+            "at": 194380.3999999999,
+            "stage": "customVerify"
+          },
+          {
+            "at": 194620.80000000005,
+            "cmd": "crosscheck"
+          },
+          {
+            "at": 194621.3999999999,
+            "stage": "failure",
+            "error": "Primary and verification calculations must return the same nonempty rows, columns and order (100 rows maximum)."
+          }
+        ],
+        "logs": [
+          "13　Stopped by you",
+          "12　Correcting generated code",
+          "11　Retrying · Primary and verification calculations must return the same nonempty rows, columns and order (100 rows maximum).",
+          "10　Execution successful · Comparing calculations",
+          "09　Running read-only SQL",
+          "08　Plan ready",
+          "07　Correcting generated code",
+          "06　Retrying · Primary and verification calculations must return the same nonempty rows, columns and order (100 rows maximum).",
+          "05　Execution successful · Comparing calculations",
+          "04　Running read-only SQL",
+          "03　Plan ready",
+          "02　Writing SQL with qwen2.5-coder:1.5b",
+          "01　Reading 1 cleaned sheet"
+        ],
+        "cards": [],
+        "error": [],
+        "actual": null,
+        "retries": 2,
+        "correct": false,
+        "verified": false,
+        "timeWindowsMs": [
+          {
+            "start": "inspect",
+            "end": "fields",
+            "ms": 1105.4
+          },
+          {
+            "start": "fields",
+            "end": "custom",
+            "ms": 136959.2
+          },
+          {
+            "start": "custom",
+            "end": "customVerify",
+            "ms": 158.9
+          },
+          {
+            "start": "customVerify",
+            "end": "crosscheck",
+            "ms": 241.0
+          },
+          {
+            "start": "crosscheck",
+            "end": "failure",
+            "ms": 1.5
+          },
+          {
+            "start": "failure",
+            "end": "custom",
+            "ms": 55787.8
+          },
+          {
+            "start": "custom",
+            "end": "customVerify",
+            "ms": 8.0
+          },
+          {
+            "start": "customVerify",
+            "end": "crosscheck",
+            "ms": 240.4
+          },
+          {
+            "start": "crosscheck",
+            "end": "failure",
+            "ms": 0.6
+          }
+        ]
+      }
+    ],
+    "inputs": [
+      "DockID,Lane,Freight,Crates,Shipped\n001,Amber,12,2,2025-04-01\n1,Blue,39,5,2025-04-06\n2024-1-2,Amber,24,,2025-04-08\n2024-01-02,Blue,19,3,2025-04-10\n001,Amber,42,7,2025-04-12\n1,Blue,11,,2025-04-18",
+      "DockID,District\n001,Hill\n1,Port\n2024-1-2,Hill\n2024-01-02,Port"
+    ],
+    "cases": [
+      [
+        "basic",
+        "Total Freight",
+        [
+          [
+            147
+          ]
+        ]
+      ],
+      [
+        "follow",
+        "Double that result.",
+        [
+          [
+            294
+          ]
+        ]
+      ],
+      [
+        "category",
+        "Sum Freight for Amber only",
+        [
+          [
+            78
+          ]
+        ]
+      ],
+      [
+        "multiple",
+        "Sum Freight where Lane = Amber and Freight > 20",
+        [
+          [
+            66
+          ]
+        ]
+      ],
+      [
+        "numeric",
+        "Sum Freight where Freight >= 24",
+        [
+          [
+            105
+          ]
+        ]
+      ],
+      [
+        "date",
+        "Sum Freight where Shipped >= 2025-04-10",
+        [
+          [
+            72
+          ]
+        ]
+      ],
+      [
+        "group",
+        "Total Freight by Lane",
+        [
+          [
+            "Amber",
+            78
+          ],
+          [
+            "Blue",
+            69
+          ]
+        ]
+      ],
+      [
+        "rank",
+        "Top 2 Freight values",
+        [
+          [
+            42
+          ],
+          [
+            39
+          ]
+        ]
+      ],
+      [
+        "missing",
+        "Count rows with missing Crates. Return one number.",
+        [
+          [
+            2
+          ]
+        ]
+      ],
+      [
+        "identifier",
+        "Count distinct DockID strings. Return one number.",
+        [
+          [
+            4
+          ]
+        ]
+      ],
+      [
+        "multi",
+        "Sum Freight by Lane, then calculate the range",
+        [
+          [
+            9
+          ]
+        ]
+      ],
+      [
+        "repair",
+        "What is the sum of the two largest Freight values?",
+        [
+          [
+            81
+          ]
+        ]
+      ],
+      [
+        "ambiguous",
+        "Which one is best?",
+        null
+      ],
+      [
+        "unsupported",
+        "Calculate the exact freight billed next year without assumptions.",
+        null
+      ],
+      [
+        "join",
+        "Total Freight by District",
+        [
+          [
+            "Hill",
+            78
+          ],
+          [
+            "Port",
+            69
+          ]
+        ]
+      ]
+    ],
+    "hardware": {
+      "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "webgpu": true,
+      "adapter": false
+    },
+    "installed": {
+      "name": "qwen2.5-coder:1.5b",
+      "model": "qwen2.5-coder:1.5b",
+      "modified_at": "2026-12-23T03:34:27.535537717Z",
+      "size": 986062089,
+      "digest": "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "1.5B",
+        "quantization_level": "Q4_K_M"
+      }
+    },
+    "selectionMs": 586,
+    "stop": "Error: Safety stop at case deadline",
+    "scores": [
+      {
+        "file": "/tmp/live5.json",
+        "lang": "SQL",
+        "metrics": {
+          "timeouts": [
+            "category"
+          ],
+          "attempts": [
+            {
+              "id": "basic",
+              "ms": 55269.70000000007,
+              "retries": 0,
+              "executed": 1,
+              "submitted": 1
+            },
+            {
+              "id": "follow",
+              "ms": 62842.89999999991,
+              "retries": 0,
+              "executed": 1,
+              "submitted": 1
+            },
+            {
+              "id": "category",
+              "ms": 240813.80000000005,
+              "retries": 2,
+              "executed": 2,
+              "submitted": 2
+            }
+          ],
+          "firstAttempt": {
+            "n": 2,
+            "d": 3,
+            "percent": 66.7
+          },
+          "final": {
+            "n": 2,
+            "d": 3,
+            "percent": 66.7
+          },
+          "execution": {
+            "n": 3,
+            "d": 3,
+            "percent": 100
+          },
+          "repair": {
+            "n": 0,
+            "d": 1,
+            "percent": 0
+          },
+          "incorrectVerified": [],
+          "correctIncomplete": [
+            "follow"
+          ],
+          "multiStepCompletion": {
+            "n": 0,
+            "d": 0,
+            "percent": null
+          },
+          "follow": {
+            "n": 1,
+            "d": 1,
+            "percent": 100
+          },
+          "reviewClarification": []
+        }
+      },
+      {
+        "file": "/tmp/live5.json",
+        "lang": "Python",
+        "metrics": {
+          "timeouts": [],
+          "attempts": [
+            {
+              "id": "basic",
+              "ms": 215227.1000000001,
+              "retries": 2,
+              "executed": 0,
+              "submitted": 3
+            },
+            {
+              "id": "follow",
+              "ms": 223782.59999999986,
+              "retries": 2,
+              "executed": 3,
+              "submitted": 3
+            }
+          ],
+          "firstAttempt": {
+            "n": 0,
+            "d": 2,
+            "percent": 0
+          },
+          "final": {
+            "n": 0,
+            "d": 2,
+            "percent": 0
+          },
+          "execution": {
+            "n": 1,
+            "d": 2,
+            "percent": 50
+          },
+          "repair": {
+            "n": 0,
+            "d": 2,
+            "percent": 0
+          },
+          "incorrectVerified": [],
+          "correctIncomplete": [],
+          "multiStepCompletion": {
+            "n": 0,
+            "d": 0,
+            "percent": null
+          },
+          "follow": {
+            "n": 0,
+            "d": 1,
+            "percent": 0
+          },
+          "reviewClarification": []
+        }
+      }
+    ],
+    "unattempted": {
+      "SQL": [
+        "multiple",
+        "numeric",
+        "date",
+        "group",
+        "rank",
+        "missing",
+        "identifier",
+        "multi",
+        "repair",
+        "ambiguous",
+        "unsupported",
+        "join"
+      ],
+      "Python": [
+        "category",
+        "multiple",
+        "numeric",
+        "date",
+        "group",
+        "rank",
+        "missing",
+        "identifier",
+        "multi",
+        "repair",
+        "ambiguous",
+        "unsupported",
+        "join"
+      ]
+    }
+  },
+  "direct": {
+    "mode": "cpu",
+    "model": "0.5B",
+    "site": "http://127.0.0.1:1441",
+    "os": "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "ram": 10452434944,
+    "network": [],
+    "runs": [
+      {
+        "id": "basic",
+        "lang": "SQL",
+        "q": "Total Freight",
+        "expected": [
+          [
+            147
+          ]
+        ],
+        "responses": [],
+        "timeout": true,
+        "cancelMs": 247,
+        "ms": 150464.8999999999,
+        "heap": 35076913,
+        "firstDraftMs": null,
+        "events": [
+          {
+            "at": 76.20000000018626,
+            "cmd": "inspect",
+            "custom": true,
+            "language": "SQL"
+          },
+          {
+            "at": 312.70000000018626,
+            "stage": "fields"
+          }
+        ],
+        "logs": [
+          "03　Stopped by you",
+          "02　Writing SQL with Qwen 2.5 · 0.5B",
+          "01　Reading 1 cleaned sheet"
+        ],
+        "cards": [],
+        "error": [],
+        "actual": null,
+        "retries": 0,
+        "correct": false,
+        "verified": false,
+        "timeWindowsMs": [
+          {
+            "start": "inspect",
+            "end": "fields",
+            "ms": 236.5
+          }
+        ]
+      }
+    ],
+    "inputs": [
+      "DockID,Lane,Freight,Crates,Shipped\n001,Amber,12,2,2025-04-01\n1,Blue,39,5,2025-04-06\n2024-1-2,Amber,24,,2025-04-08\n2024-01-02,Blue,19,3,2025-04-10\n001,Amber,42,7,2025-04-12\n1,Blue,11,,2025-04-18",
+      "DockID,District\n001,Hill\n1,Port\n2024-1-2,Hill\n2024-01-02,Port"
+    ],
+    "cases": [
+      [
+        "basic",
+        "Total Freight",
+        [
+          [
+            147
+          ]
+        ]
+      ],
+      [
+        "follow",
+        "Double that result.",
+        [
+          [
+            294
+          ]
+        ]
+      ],
+      [
+        "category",
+        "Sum Freight for Amber only",
+        [
+          [
+            78
+          ]
+        ]
+      ],
+      [
+        "multiple",
+        "Sum Freight where Lane = Amber and Freight > 20",
+        [
+          [
+            66
+          ]
+        ]
+      ],
+      [
+        "numeric",
+        "Sum Freight where Freight >= 24",
+        [
+          [
+            105
+          ]
+        ]
+      ],
+      [
+        "date",
+        "Sum Freight where Shipped >= 2025-04-10",
+        [
+          [
+            72
+          ]
+        ]
+      ],
+      [
+        "group",
+        "Total Freight by Lane",
+        [
+          [
+            "Amber",
+            78
+          ],
+          [
+            "Blue",
+            69
+          ]
+        ]
+      ],
+      [
+        "rank",
+        "Top 2 Freight values",
+        [
+          [
+            42
+          ],
+          [
+            39
+          ]
+        ]
+      ],
+      [
+        "missing",
+        "Count rows with missing Crates. Return one number.",
+        [
+          [
+            2
+          ]
+        ]
+      ],
+      [
+        "identifier",
+        "Count distinct DockID strings. Return one number.",
+        [
+          [
+            4
+          ]
+        ]
+      ],
+      [
+        "multi",
+        "Sum Freight by Lane, then calculate the range",
+        [
+          [
+            9
+          ]
+        ]
+      ],
+      [
+        "repair",
+        "What is the sum of the two largest Freight values?",
+        [
+          [
+            81
+          ]
+        ]
+      ],
+      [
+        "ambiguous",
+        "Which one is best?",
+        null
+      ],
+      [
+        "unsupported",
+        "Calculate the exact freight billed next year without assumptions.",
+        null
+      ],
+      [
+        "join",
+        "Total Freight by District",
+        [
+          [
+            "Hill",
+            78
+          ],
+          [
+            "Port",
+            69
+          ]
+        ]
+      ]
+    ],
+    "hardware": {
+      "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "webgpu": true,
+      "adapter": false
+    },
+    "selectionMs": 71619,
+    "stop": "Error: Safety stop at case deadline",
+    "scores": [
+      {
+        "file": "/tmp/direct5.json",
+        "lang": "SQL",
+        "metrics": {
+          "timeouts": [
+            "basic"
+          ],
+          "attempts": [
+            {
+              "id": "basic",
+              "ms": 150464.8999999999,
+              "retries": 0,
+              "executed": 0,
+              "submitted": 0
+            }
+          ],
+          "firstAttempt": {
+            "n": 0,
+            "d": 1,
+            "percent": 0
+          },
+          "final": {
+            "n": 0,
+            "d": 1,
+            "percent": 0
+          },
+          "execution": {
+            "n": 0,
+            "d": 1,
+            "percent": 0
+          },
+          "repair": {
+            "n": 0,
+            "d": 0,
+            "percent": null
+          },
+          "incorrectVerified": [],
+          "correctIncomplete": [],
+          "multiStepCompletion": {
+            "n": 0,
+            "d": 0,
+            "percent": null
+          },
+          "follow": {
+            "n": 0,
+            "d": 0,
+            "percent": null
+          },
+          "reviewClarification": []
+        }
+      }
+    ],
+    "unattempted": {
+      "SQL": [
+        "follow",
+        "category",
+        "multiple",
+        "numeric",
+        "date",
+        "group",
+        "rank",
+        "missing",
+        "identifier",
+        "multi",
+        "repair",
+        "ambiguous",
+        "unsupported",
+        "join"
+      ],
+      "Python": [
+        "basic",
+        "follow",
+        "category",
+        "multiple",
+        "numeric",
+        "date",
+        "group",
+        "rank",
+        "missing",
+        "identifier",
+        "multi",
+        "repair",
+        "ambiguous",
+        "unsupported",
+        "join"
+      ]
+    }
+  },
+  "scale": {
+    "mode": "ollama",
+    "model": "qwen2.5-coder:1.5b",
+    "site": "http://127.0.0.1:1437",
+    "os": "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "ram": 10452434944,
+    "network": [
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/tags",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/tags",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/show",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/chat",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/tags",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/show",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/chat",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/tags",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/show",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/chat",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/tags",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/show",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/chat",
+        "allowed": true
+      }
+    ],
+    "runs": [
+      {
+        "id": "scale-100",
+        "lang": "SQL",
+        "q": "Total Fee",
+        "expected": [
+          [
+            1783
+          ]
+        ],
+        "responses": [
+          {
+            "model": "qwen2.5-coder:1.5b",
+            "content": "{\n  \"plan\": \"Calculate the total fee\",\n  \"sql\": \"SELECT SUM(c1) AS Total FROM t0\",\n  \"check\": \"SELECT TOTAL(c1) FROM t0\"\n}",
+            "loadMs": 11235.370701,
+            "totalMs": 97233.429727,
+            "tokens": 43,
+            "tokensPerSec": 0.8935250602609924
+          }
+        ],
+        "ms": 98432,
+        "heap": 31202228,
+        "firstDraftMs": null,
+        "events": [
+          {
+            "at": 55.09999999962747,
+            "cmd": "inspect",
+            "custom": true,
+            "language": "SQL"
+          },
+          {
+            "at": 214.09999999962747,
+            "stage": "fields"
+          },
+          {
+            "at": 97916,
+            "cmd": "custom",
+            "program": {
+              "plan": "Calculate the total fee",
+              "sql": "SELECT SUM(c1) AS Total FROM t0",
+              "python": "",
+              "check": "SELECT TOTAL(c1) FROM t0",
+              "final": true,
+              "single": true
+            }
+          },
+          {
+            "at": 98095.29999999981,
+            "stage": "customVerify"
+          },
+          {
+            "at": 98336.09999999963,
+            "cmd": "crosscheck"
+          },
+          {
+            "at": 98338,
+            "stage": "agreement"
+          },
+          {
+            "at": 98348.19999999972,
+            "stage": "result",
+            "output": [
+              [
+                1783
+              ]
+            ],
+            "evidence": "source"
+          }
+        ],
+        "logs": [
+          "08　Analysis complete",
+          "07　Verified · Checked against cleaned data · Calculate the total fee",
+          "06　Calculations agree · Checking intent",
+          "05　Execution successful · Comparing calculations",
+          "04　Running read-only SQL",
+          "03　Plan ready",
+          "02　Writing SQL with qwen2.5-coder:1.5b",
+          "01　Reading 1 cleaned sheet"
+        ],
+        "cards": [
+          "SQL calculations agree · Verified · Checked against cleaned data"
+        ],
+        "error": [],
+        "actual": [
+          [
+            1783
+          ]
+        ],
+        "retries": 0,
+        "correct": true,
+        "verified": true,
+        "timeWindowsMs": [
+          {
+            "start": "inspect",
+            "end": "fields",
+            "ms": 159.0
+          },
+          {
+            "start": "fields",
+            "end": "custom",
+            "ms": 97701.9
+          },
+          {
+            "start": "custom",
+            "end": "customVerify",
+            "ms": 179.3
+          },
+          {
+            "start": "customVerify",
+            "end": "crosscheck",
+            "ms": 240.8
+          },
+          {
+            "start": "crosscheck",
+            "end": "agreement",
+            "ms": 1.9
+          },
+          {
+            "start": "agreement",
+            "end": "result",
+            "ms": 10.2
+          }
+        ]
+      },
+      {
+        "id": "scale-100",
+        "lang": "Python",
+        "q": "Total Fee",
+        "expected": [
+          [
+            1783
+          ]
+        ],
+        "responses": [
+          {
+            "model": "qwen2.5-coder:1.5b",
+            "content": "{\n  \"plan\": \"Calculate the total fee from all entries\",\n  \"python\": \"result = [[sum(row[1] for row in rows)]]\",\n  \"check\": \"result = [[sorted(r[1] for r in rows)[-1]]]\"\n}",
+            "loadMs": 3929.449979,
+            "totalMs": 49966.87556,
+            "tokens": 57,
+            "tokensPerSec": 3.7063528187788544
+          },
+          {
+            "model": "qwen2.5-coder:1.5b",
+            "content": "{\"plan\":\"Calculate the total fee from all entries\",\"python\":\"result = [[sum(row[1] for row in rows)]]\",\"check\":\"result = [[sorted(r[1] for r in rows)[-1]]]\"}",
+            "loadMs": 2967.355179,
+            "totalMs": 58306.626584,
+            "tokens": 48,
+            "tokensPerSec": 3.064938381967946
+          }
+        ],
+        "timeout": true,
+        "cancelMs": 326,
+        "ms": 120511.79999999981,
+        "heap": 31895641,
+        "firstDraftMs": null,
+        "events": [
+          {
+            "at": 58.700000000186265,
+            "cmd": "inspect",
+            "custom": true,
+            "language": "Python"
+          },
+          {
+            "at": 159.70000000018626,
+            "stage": "fields"
+          },
+          {
+            "at": 50478,
+            "cmd": "custom",
+            "program": {
+              "plan": "Calculate the total fee from all entries",
+              "sql": "",
+              "python": "result = [[sum(row[1] for row in rows)]]",
+              "check": "result = [[sorted(r[1] for r in rows)[-1]]]",
+              "final": true,
+              "single": true
+            }
+          },
+          {
+            "at": 50584.39999999991,
+            "stage": "customVerify"
+          },
+          {
+            "at": 50840.700000000186,
+            "cmd": "crosscheck"
+          },
+          {
+            "at": 50882.5,
+            "stage": "failure",
+            "error": "Primary and verification calculations must return the same nonempty rows, columns and order (100 rows maximum)."
+          },
+          {
+            "at": 109853.3999999999,
+            "cmd": "custom",
+            "program": {
+              "plan": "Calculate the total fee from all entries",
+              "sql": "",
+              "python": "result = [[sum(row[1] for row in rows)]]",
+              "check": "result = [[sorted(r[1] for r in rows)[-1]]]",
+              "final": true,
+              "single": true
+            }
+          },
+          {
+            "at": 109871.70000000019,
+            "stage": "customVerify"
+          },
+          {
+            "at": 110112.3999999999,
+            "cmd": "crosscheck"
+          },
+          {
+            "at": 110113.1000000001,
+            "stage": "failure",
+            "error": "Primary and verification calculations must return the same nonempty rows, columns and order (100 rows maximum)."
+          }
+        ],
+        "logs": [
+          "13　Stopped by you",
+          "12　Correcting generated code",
+          "11　Retrying · Primary and verification calculations must return the same nonempty rows, columns and order (100 rows maximum).",
+          "10　Execution successful · Comparing calculations",
+          "09　Running generated Python",
+          "08　Plan ready",
+          "07　Correcting generated code",
+          "06　Retrying · Primary and verification calculations must return the same nonempty rows, columns and order (100 rows maximum).",
+          "05　Execution successful · Comparing calculations",
+          "04　Running generated Python",
+          "03　Plan ready",
+          "02　Writing Python with qwen2.5-coder:1.5b",
+          "01　Reading 1 cleaned sheet"
+        ],
+        "cards": [],
+        "error": [],
+        "actual": null,
+        "retries": 2,
+        "correct": false,
+        "verified": false,
+        "timeWindowsMs": [
+          {
+            "start": "inspect",
+            "end": "fields",
+            "ms": 101.0
+          },
+          {
+            "start": "fields",
+            "end": "custom",
+            "ms": 50318.3
+          },
+          {
+            "start": "custom",
+            "end": "customVerify",
+            "ms": 106.4
+          },
+          {
+            "start": "customVerify",
+            "end": "crosscheck",
+            "ms": 256.3
+          },
+          {
+            "start": "crosscheck",
+            "end": "failure",
+            "ms": 41.8
+          },
+          {
+            "start": "failure",
+            "end": "custom",
+            "ms": 58970.9
+          },
+          {
+            "start": "custom",
+            "end": "customVerify",
+            "ms": 18.3
+          },
+          {
+            "start": "customVerify",
+            "end": "crosscheck",
+            "ms": 240.7
+          },
+          {
+            "start": "crosscheck",
+            "end": "failure",
+            "ms": 0.7
+          }
+        ]
+      }
+    ],
+    "inputs": [
+      "DockID,Lane,Freight,Crates,Shipped\n001,Amber,12,2,2025-04-01\n1,Blue,39,5,2025-04-06\n2024-1-2,Amber,24,,2025-04-08\n2024-01-02,Blue,19,3,2025-04-10\n001,Amber,42,7,2025-04-12\n1,Blue,11,,2025-04-18",
+      "DockID,District\n001,Hill\n1,Port\n2024-1-2,Hill\n2024-01-02,Port"
+    ],
+    "cases": [
+      [
+        "basic",
+        "Total Freight",
+        [
+          [
+            147
+          ]
+        ]
+      ],
+      [
+        "follow",
+        "Double that result.",
+        [
+          [
+            294
+          ]
+        ]
+      ],
+      [
+        "category",
+        "Sum Freight for Amber only",
+        [
+          [
+            78
+          ]
+        ]
+      ],
+      [
+        "multiple",
+        "Sum Freight where Lane = Amber and Freight > 20",
+        [
+          [
+            66
+          ]
+        ]
+      ],
+      [
+        "numeric",
+        "Sum Freight where Freight >= 24",
+        [
+          [
+            105
+          ]
+        ]
+      ],
+      [
+        "date",
+        "Sum Freight where Shipped >= 2025-04-10",
+        [
+          [
+            72
+          ]
+        ]
+      ],
+      [
+        "group",
+        "Total Freight by Lane",
+        [
+          [
+            "Amber",
+            78
+          ],
+          [
+            "Blue",
+            69
+          ]
+        ]
+      ],
+      [
+        "rank",
+        "Top 2 Freight values",
+        [
+          [
+            42
+          ],
+          [
+            39
+          ]
+        ]
+      ],
+      [
+        "missing",
+        "Count rows with missing Crates. Return one number.",
+        [
+          [
+            2
+          ]
+        ]
+      ],
+      [
+        "identifier",
+        "Count distinct DockID strings. Return one number.",
+        [
+          [
+            4
+          ]
+        ]
+      ],
+      [
+        "multi",
+        "Sum Freight by Lane, then calculate the range",
+        [
+          [
+            9
+          ]
+        ]
+      ],
+      [
+        "repair",
+        "What is the sum of the two largest Freight values?",
+        [
+          [
+            81
+          ]
+        ]
+      ],
+      [
+        "ambiguous",
+        "Which one is best?",
+        null
+      ],
+      [
+        "unsupported",
+        "Calculate the exact freight billed next year without assumptions.",
+        null
+      ],
+      [
+        "join",
+        "Total Freight by District",
+        [
+          [
+            "Hill",
+            78
+          ],
+          [
+            "Port",
+            69
+          ]
+        ]
+      ]
+    ],
+    "hardware": {
+      "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "webgpu": true,
+      "adapter": false
+    },
+    "installed": {
+      "name": "qwen2.5-coder:1.5b",
+      "model": "qwen2.5-coder:1.5b",
+      "modified_at": "2026-12-23T03:34:27.535537717Z",
+      "size": 986062089,
+      "digest": "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "1.5B",
+        "quantization_level": "Q4_K_M"
+      }
+    },
+    "selectionMs": 1048,
+    "imports": [
+      {
+        "n": 100,
+        "sum": 1783,
+        "bytes": 672,
+        "importMs": 305
+      }
+    ],
+    "stop": "Error: Safety stop at case deadline",
+    "scores": [
+      {
+        "file": "/tmp/scale5.json",
+        "lang": "SQL",
+        "metrics": {
+          "timeouts": [],
+          "attempts": [
+            {
+              "id": "scale-100",
+              "ms": 98432,
+              "retries": 0,
+              "executed": 1,
+              "submitted": 1
+            }
+          ],
+          "firstAttempt": {
+            "n": 1,
+            "d": 1,
+            "percent": 100
+          },
+          "final": {
+            "n": 1,
+            "d": 1,
+            "percent": 100
+          },
+          "execution": {
+            "n": 1,
+            "d": 1,
+            "percent": 100
+          },
+          "repair": {
+            "n": 0,
+            "d": 0,
+            "percent": null
+          },
+          "incorrectVerified": [],
+          "correctIncomplete": [],
+          "multiStepCompletion": {
+            "n": 0,
+            "d": 0,
+            "percent": null
+          },
+          "follow": {
+            "n": 0,
+            "d": 0,
+            "percent": null
+          },
+          "reviewClarification": []
+        }
+      },
+      {
+        "file": "/tmp/scale5.json",
+        "lang": "Python",
+        "metrics": {
+          "timeouts": [
+            "scale-100"
+          ],
+          "attempts": [
+            {
+              "id": "scale-100",
+              "ms": 120511.79999999981,
+              "retries": 2,
+              "executed": 2,
+              "submitted": 2
+            }
+          ],
+          "firstAttempt": {
+            "n": 0,
+            "d": 1,
+            "percent": 0
+          },
+          "final": {
+            "n": 0,
+            "d": 1,
+            "percent": 0
+          },
+          "execution": {
+            "n": 1,
+            "d": 1,
+            "percent": 100
+          },
+          "repair": {
+            "n": 0,
+            "d": 1,
+            "percent": 0
+          },
+          "incorrectVerified": [],
+          "correctIncomplete": [],
+          "multiStepCompletion": {
+            "n": 0,
+            "d": 0,
+            "percent": null
+          },
+          "follow": {
+            "n": 0,
+            "d": 0,
+            "percent": null
+          },
+          "reviewClarification": []
+        }
+      }
+    ],
+    "unattempted": {
+      "SQL": [
+        "scale-1000",
+        "scale-10000",
+        "scale-100000"
+      ],
+      "Python": [
+        "scale-1000",
+        "scale-10000",
+        "scale-100000"
+      ]
+    }
+  },
+  "privacy": {
+    "mode": "ollama",
+    "model": "qwen2.5-coder:1.5b",
+    "site": "http://127.0.0.1:1437",
+    "os": "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "ram": 10452434944,
+    "network": [
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/tags",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/tags",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/show",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/chat",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/tags",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/show",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/chat",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/tags",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/show",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/chat",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/tags",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/show",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/chat",
+        "allowed": true
+      }
+    ],
+    "runs": [],
+    "inputs": [
+      "DockID,Lane,Freight,Crates,Shipped\n001,Amber,12,2,2025-04-01\n1,Blue,39,5,2025-04-06\n2024-1-2,Amber,24,,2025-04-08\n2024-01-02,Blue,19,3,2025-04-10\n001,Amber,42,7,2025-04-12\n1,Blue,11,,2025-04-18",
+      "DockID,District\n001,Hill\n1,Port\n2024-1-2,Hill\n2024-01-02,Port"
+    ],
+    "cases": [
+      [
+        "basic",
+        "Total Freight",
+        [
+          [
+            147
+          ]
+        ]
+      ],
+      [
+        "follow",
+        "Double that result.",
+        [
+          [
+            294
+          ]
+        ]
+      ],
+      [
+        "category",
+        "Sum Freight for Amber only",
+        [
+          [
+            78
+          ]
+        ]
+      ],
+      [
+        "multiple",
+        "Sum Freight where Lane = Amber and Freight > 20",
+        [
+          [
+            66
+          ]
+        ]
+      ],
+      [
+        "numeric",
+        "Sum Freight where Freight >= 24",
+        [
+          [
+            105
+          ]
+        ]
+      ],
+      [
+        "date",
+        "Sum Freight where Shipped >= 2025-04-10",
+        [
+          [
+            72
+          ]
+        ]
+      ],
+      [
+        "group",
+        "Total Freight by Lane",
+        [
+          [
+            "Amber",
+            78
+          ],
+          [
+            "Blue",
+            69
+          ]
+        ]
+      ],
+      [
+        "rank",
+        "Top 2 Freight values",
+        [
+          [
+            42
+          ],
+          [
+            39
+          ]
+        ]
+      ],
+      [
+        "missing",
+        "Count rows with missing Crates. Return one number.",
+        [
+          [
+            2
+          ]
+        ]
+      ],
+      [
+        "identifier",
+        "Count distinct DockID strings. Return one number.",
+        [
+          [
+            4
+          ]
+        ]
+      ],
+      [
+        "multi",
+        "Sum Freight by Lane, then calculate the range",
+        [
+          [
+            9
+          ]
+        ]
+      ],
+      [
+        "repair",
+        "What is the sum of the two largest Freight values?",
+        [
+          [
+            81
+          ]
+        ]
+      ],
+      [
+        "ambiguous",
+        "Which one is best?",
+        null
+      ],
+      [
+        "unsupported",
+        "Calculate the exact freight billed next year without assumptions.",
+        null
+      ],
+      [
+        "join",
+        "Total Freight by District",
+        [
+          [
+            "Hill",
+            78
+          ],
+          [
+            "Port",
+            69
+          ]
+        ]
+      ]
+    ],
+    "hardware": {
+      "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "webgpu": true,
+      "adapter": false
+    },
+    "installed": {
+      "name": "qwen2.5-coder:1.5b",
+      "model": "qwen2.5-coder:1.5b",
+      "modified_at": "2026-12-23T03:34:27.535537717Z",
+      "size": 986062089,
+      "digest": "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "1.5B",
+        "quantization_level": "Q4_K_M"
+      }
+    },
+    "selectionMs": 560,
+    "privacy": [
+      {
+        "scope": "summary",
+        "api": {
+          "marker": false,
+          "filename": true,
+          "prior": false,
+          "messageCount": 2
+        },
+        "answer": "Local AI\n·\nqwen2.5-coder:1.5b\nEdit question\nReply with just OK.\n\nOK\n\nLocal model · Verify important answers\nNew request",
+        "stored": false
+      },
+      {
+        "scope": "sample",
+        "api": {
+          "marker": true,
+          "filename": true,
+          "prior": true,
+          "messageCount": 2
+        },
+        "answer": "Local AI\n·\nqwen2.5-coder:1.5b\nEdit question\nEarlier probe. Reply with just OK.\n\nOK\n\nLocal model · Verify important answers\nNew request",
+        "stored": false
+      },
+      {
+        "scope": "none",
+        "api": {
+          "marker": false,
+          "filename": false,
+          "prior": false,
+          "messageCount": 2
+        },
+        "answer": "Local AI\n·\nqwen2.5-coder:1.5b\nEdit question\nReply with just OK.\n\nOK\n\nLocal model · Verify important answers\nNew request",
+        "stored": false
+      },
+      {
+        "scope": "reset",
+        "api": {
+          "marker": false,
+          "filename": false,
+          "prior": false,
+          "messageCount": 2
+        },
+        "answer": "Local AI\n·\nqwen2.5-coder:1.5b\nEdit question\nReply with just OK.\n\nOK\n\nLocal model · Verify important answers\nNew request",
+        "stored": false
+      }
+    ]
+  },
+  "cancel": {
+    "mode": "ollama",
+    "model": "qwen2.5-coder:1.5b",
+    "site": "http://127.0.0.1:1437",
+    "os": "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "ram": 10452434944,
+    "network": [
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/tags",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/tags",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/show",
+        "allowed": true
+      },
+      {
+        "origin": "http://127.0.0.1:11434",
+        "path": "/api/chat",
+        "allowed": true
+      }
+    ],
+    "runs": [],
+    "inputs": [
+      "DockID,Lane,Freight,Crates,Shipped\n001,Amber,12,2,2025-04-01\n1,Blue,39,5,2025-04-06\n2024-1-2,Amber,24,,2025-04-08\n2024-01-02,Blue,19,3,2025-04-10\n001,Amber,42,7,2025-04-12\n1,Blue,11,,2025-04-18",
+      "DockID,District\n001,Hill\n1,Port\n2024-1-2,Hill\n2024-01-02,Port"
+    ],
+    "cases": [
+      [
+        "basic",
+        "Total Freight",
+        [
+          [
+            147
+          ]
+        ]
+      ],
+      [
+        "follow",
+        "Double that result.",
+        [
+          [
+            294
+          ]
+        ]
+      ],
+      [
+        "category",
+        "Sum Freight for Amber only",
+        [
+          [
+            78
+          ]
+        ]
+      ],
+      [
+        "multiple",
+        "Sum Freight where Lane = Amber and Freight > 20",
+        [
+          [
+            66
+          ]
+        ]
+      ],
+      [
+        "numeric",
+        "Sum Freight where Freight >= 24",
+        [
+          [
+            105
+          ]
+        ]
+      ],
+      [
+        "date",
+        "Sum Freight where Shipped >= 2025-04-10",
+        [
+          [
+            72
+          ]
+        ]
+      ],
+      [
+        "group",
+        "Total Freight by Lane",
+        [
+          [
+            "Amber",
+            78
+          ],
+          [
+            "Blue",
+            69
+          ]
+        ]
+      ],
+      [
+        "rank",
+        "Top 2 Freight values",
+        [
+          [
+            42
+          ],
+          [
+            39
+          ]
+        ]
+      ],
+      [
+        "missing",
+        "Count rows with missing Crates. Return one number.",
+        [
+          [
+            2
+          ]
+        ]
+      ],
+      [
+        "identifier",
+        "Count distinct DockID strings. Return one number.",
+        [
+          [
+            4
+          ]
+        ]
+      ],
+      [
+        "multi",
+        "Sum Freight by Lane, then calculate the range",
+        [
+          [
+            9
+          ]
+        ]
+      ],
+      [
+        "repair",
+        "What is the sum of the two largest Freight values?",
+        [
+          [
+            81
+          ]
+        ]
+      ],
+      [
+        "ambiguous",
+        "Which one is best?",
+        null
+      ],
+      [
+        "unsupported",
+        "Calculate the exact freight billed next year without assumptions.",
+        null
+      ],
+      [
+        "join",
+        "Total Freight by District",
+        [
+          [
+            "Hill",
+            78
+          ],
+          [
+            "Port",
+            69
+          ]
+        ]
+      ]
+    ],
+    "hardware": {
+      "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "webgpu": true,
+      "adapter": false
+    },
+    "installed": {
+      "name": "qwen2.5-coder:1.5b",
+      "model": "qwen2.5-coder:1.5b",
+      "modified_at": "2026-12-23T03:34:27.535537717Z",
+      "size": 986062089,
+      "digest": "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "1.5B",
+        "quantization_level": "Q4_K_M"
+      }
+    },
+    "selectionMs": 831,
+    "cancel": {
+      "uiMs": 362,
+      "results": 0
+    }
+  },
+  "guided": {
+    "mode": "guided",
+    "model": "built-in",
+    "site": "http://127.0.0.1:1440",
+    "os": "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "ram": 10452434944,
+    "network": [],
+    "runs": [
+      {
+        "id": "scale-100",
+        "lang": "SQL",
+        "q": "Total Fee",
+        "expected": [
+          [
+            1783
+          ]
+        ],
+        "responses": [],
+        "ms": 2991,
+        "heap": 30947065,
+        "firstDraftMs": null,
+        "events": [
+          {
+            "at": 203.89999999990687,
+            "cmd": "inspect",
+            "custom": false,
+            "language": "SQL"
+          },
+          {
+            "at": 970.5,
+            "stage": "fields"
+          },
+          {
+            "at": 971.2999999998137,
+            "cmd": "plan"
+          },
+          {
+            "at": 1018.0999999996275,
+            "stage": "planned"
+          },
+          {
+            "at": 1260.7999999998137,
+            "cmd": "compile"
+          },
+          {
+            "at": 1261.3999999999069,
+            "stage": "sql"
+          },
+          {
+            "at": 1713.7999999998137,
+            "cmd": "sql"
+          },
+          {
+            "at": 2352.7999999998137,
+            "stage": "verify"
+          },
+          {
+            "at": 2593.5999999996275,
+            "cmd": "verify"
+          },
+          {
+            "at": 2595,
+            "stage": "result",
+            "rows": [
+              [
+                "All rows",
+                1783,
+                100
+              ]
+            ]
+          }
+        ],
+        "logs": [
+          "07　Analysis complete",
+          "06　Checked against cleaned rows · Charges.csv · SUM Fee · Scope: All rows",
+          "05　Checking calculations",
+          "04　Running SQL · 1 of 1",
+          "03　Plan ready",
+          "02　Planning locally",
+          "01　Reading 1 cleaned sheet"
+        ],
+        "cards": [
+          "Checked against cleaned rows · 1 of 1 groups"
+        ],
+        "error": [],
+        "actual": [
+          [
+            1783
+          ]
+        ],
+        "retries": 0,
+        "correct": true,
+        "verified": false
+      },
+      {
+        "id": "scale-100",
+        "lang": "Python",
+        "q": "Total Fee",
+        "expected": [
+          [
+            1783
+          ]
+        ],
+        "responses": [],
+        "ms": 2495.2000000001863,
+        "heap": 32532583,
+        "firstDraftMs": null,
+        "events": [
+          {
+            "at": 193.10000000009313,
+            "cmd": "inspect",
+            "custom": false,
+            "language": "Python"
+          },
+          {
+            "at": 787.3000000002794,
+            "stage": "fields"
+          },
+          {
+            "at": 787.6000000000931,
+            "cmd": "plan"
+          },
+          {
+            "at": 861.6000000000931,
+            "stage": "planned"
+          },
+          {
+            "at": 1103.8000000002794,
+            "cmd": "compile"
+          },
+          {
+            "at": 1105.8999999999069,
+            "stage": "python"
+          },
+          {
+            "at": 1556.8000000002794,
+            "cmd": "python"
+          },
+          {
+            "at": 1996.3999999999069,
+            "stage": "verify"
+          },
+          {
+            "at": 2256.899999999907,
+            "cmd": "verify"
+          },
+          {
+            "at": 2276.399999999907,
+            "stage": "result",
+            "rows": [
+              [
+                "All rows",
+                1783,
+                100
+              ]
+            ]
+          }
+        ],
+        "logs": [
+          "07　Analysis complete",
+          "06　Checked against cleaned rows · Charges.csv · SUM Fee · Scope: All rows",
+          "05　Checking calculations",
+          "04　Running Python",
+          "03　Plan ready",
+          "02　Planning locally",
+          "01　Reading 1 cleaned sheet"
+        ],
+        "cards": [
+          "Checked against cleaned rows · 1 of 1 groups"
+        ],
+        "error": [],
+        "actual": [
+          [
+            1783
+          ]
+        ],
+        "retries": 0,
+        "correct": true,
+        "verified": false
+      },
+      {
+        "id": "scale-1000",
+        "lang": "SQL",
+        "q": "Total Fee",
+        "expected": [
+          [
+            18983
+          ]
+        ],
+        "responses": [],
+        "ms": 2952.100000000093,
+        "heap": 33258140,
+        "firstDraftMs": null,
+        "events": [
+          {
+            "at": 199.1999999997206,
+            "cmd": "inspect",
+            "custom": false,
+            "language": "SQL"
+          },
+          {
+            "at": 698,
+            "stage": "fields"
+          },
+          {
+            "at": 698.1000000000931,
+            "cmd": "plan"
+          },
+          {
+            "at": 772.1000000000931,
+            "stage": "planned"
+          },
+          {
+            "at": 1051.6999999997206,
+            "cmd": "compile"
+          },
+          {
+            "at": 1056.2999999998137,
+            "stage": "sql"
+          },
+          {
+            "at": 1507.7999999998137,
+            "cmd": "sql"
+          },
+          {
+            "at": 2164.399999999907,
+            "stage": "verify"
+          },
+          {
+            "at": 2405.7999999998137,
+            "cmd": "verify"
+          },
+          {
+            "at": 2463.899999999907,
+            "stage": "result",
+            "rows": [
+              [
+                "All rows",
+                18983,
+                100
+              ]
+            ]
+          }
+        ],
+        "logs": [
+          "07　Analysis complete",
+          "06　Checked against cleaned rows · Charges.csv · SUM Fee · Scope: All rows",
+          "05　Checking calculations",
+          "04　Running SQL · 1 of 1",
+          "03　Plan ready",
+          "02　Planning locally",
+          "01　Reading 1 cleaned sheet"
+        ],
+        "cards": [
+          "Checked against cleaned rows · 1 of 1 groups"
+        ],
+        "error": [],
+        "actual": [
+          [
+            18983
+          ]
+        ],
+        "retries": 0,
+        "correct": true,
+        "verified": false
+      },
+      {
+        "id": "scale-1000",
+        "lang": "Python",
+        "q": "Total Fee",
+        "expected": [
+          [
+            18983
+          ]
+        ],
+        "responses": [],
+        "ms": 2410.399999999907,
+        "heap": 32445010,
+        "firstDraftMs": null,
+        "events": [
+          {
+            "at": 203.29999999981374,
+            "cmd": "inspect",
+            "custom": false,
+            "language": "Python"
+          },
+          {
+            "at": 681.2999999998137,
+            "stage": "fields"
+          },
+          {
+            "at": 681.5,
+            "cmd": "plan"
+          },
+          {
+            "at": 760.5,
+            "stage": "planned"
+          },
+          {
+            "at": 1015.2000000001863,
+            "cmd": "compile"
+          },
+          {
+            "at": 1054.7000000001863,
+            "stage": "python"
+          },
+          {
+            "at": 1507.7999999998137,
+            "cmd": "python"
+          },
+          {
+            "at": 2055.600000000093,
+            "stage": "verify"
+          },
+          {
+            "at": 2296.5,
+            "cmd": "verify"
+          },
+          {
+            "at": 2301.5,
+            "stage": "result",
+            "rows": [
+              [
+                "All rows",
+                18983,
+                100
+              ]
+            ]
+          }
+        ],
+        "logs": [
+          "07　Analysis complete",
+          "06　Checked against cleaned rows · Charges.csv · SUM Fee · Scope: All rows",
+          "05　Checking calculations",
+          "04　Running Python",
+          "03　Plan ready",
+          "02　Planning locally",
+          "01　Reading 1 cleaned sheet"
+        ],
+        "cards": [
+          "Checked against cleaned rows · 1 of 1 groups"
+        ],
+        "error": [],
+        "actual": [
+          [
+            18983
+          ]
+        ],
+        "retries": 0,
+        "correct": true,
+        "verified": false
+      },
+      {
+        "id": "scale-10000",
+        "lang": "SQL",
+        "q": "Total Fee",
+        "expected": [
+          [
+            189875
+          ]
+        ],
+        "responses": [],
+        "ms": 2971,
+        "heap": 33699018,
+        "firstDraftMs": null,
+        "events": [
+          {
+            "at": 109.39999999990687,
+            "cmd": "inspect",
+            "custom": false,
+            "language": "SQL"
+          },
+          {
+            "at": 727,
+            "stage": "fields"
+          },
+          {
+            "at": 727.1000000000931,
+            "cmd": "plan"
+          },
+          {
+            "at": 790.3999999999069,
+            "stage": "planned"
+          },
+          {
+            "at": 1030.6999999997206,
+            "cmd": "compile"
+          },
+          {
+            "at": 1068.6000000000931,
+            "stage": "sql"
+          },
+          {
+            "at": 1520.7999999998137,
+            "cmd": "sql"
+          },
+          {
+            "at": 2312.100000000093,
+            "stage": "verify"
+          },
+          {
+            "at": 2568.600000000093,
+            "cmd": "verify"
+          },
+          {
+            "at": 2728.600000000093,
+            "stage": "result",
+            "rows": [
+              [
+                "All rows",
+                189875,
+                100
+              ]
+            ]
+          }
+        ],
+        "logs": [
+          "07　Analysis complete",
+          "06　Checked against cleaned rows · Charges.csv · SUM Fee · Scope: All rows",
+          "05　Checking calculations",
+          "04　Running SQL · 1 of 1",
+          "03　Plan ready",
+          "02　Planning locally",
+          "01　Reading 1 cleaned sheet"
+        ],
+        "cards": [
+          "Checked against cleaned rows · 1 of 1 groups"
+        ],
+        "error": [],
+        "actual": [
+          [
+            189875
+          ]
+        ],
+        "retries": 0,
+        "correct": true,
+        "verified": false
+      },
+      {
+        "id": "scale-10000",
+        "lang": "Python",
+        "q": "Total Fee",
+        "expected": [
+          [
+            189875
+          ]
+        ],
+        "responses": [],
+        "ms": 3366.600000000093,
+        "heap": 33740219,
+        "firstDraftMs": null,
+        "events": [
+          {
+            "at": 144.70000000018626,
+            "cmd": "inspect",
+            "custom": false,
+            "language": "Python"
+          },
+          {
+            "at": 774.8999999999069,
+            "stage": "fields"
+          },
+          {
+            "at": 775,
+            "cmd": "plan"
+          },
+          {
+            "at": 904.3999999999069,
+            "stage": "planned"
+          },
+          {
+            "at": 1245.6000000000931,
+            "cmd": "compile"
+          },
+          {
+            "at": 1251.8999999999069,
+            "stage": "python"
+          },
+          {
+            "at": 1702.2999999998137,
+            "cmd": "python"
+          },
+          {
+            "at": 2287.2000000001863,
+            "stage": "verify"
+          },
+          {
+            "at": 2543.5,
+            "cmd": "verify"
+          },
+          {
+            "at": 2591.7000000001863,
+            "stage": "result",
+            "rows": [
+              [
+                "All rows",
+                189875,
+                100
+              ]
+            ]
+          }
+        ],
+        "logs": [
+          "07　Analysis complete",
+          "06　Checked against cleaned rows · Charges.csv · SUM Fee · Scope: All rows",
+          "05　Checking calculations",
+          "04　Running Python",
+          "03　Plan ready",
+          "02　Planning locally",
+          "01　Reading 1 cleaned sheet"
+        ],
+        "cards": [
+          "Checked against cleaned rows · 1 of 1 groups"
+        ],
+        "error": [],
+        "actual": [
+          [
+            189875
+          ]
+        ],
+        "retries": 0,
+        "correct": true,
+        "verified": false
+      },
+      {
+        "id": "scale-100000",
+        "lang": "SQL",
+        "q": "Total Fee",
+        "expected": [
+          [
+            1899883
+          ]
+        ],
+        "responses": [],
+        "ms": 5804.899999999907,
+        "heap": 48027900,
+        "firstDraftMs": null,
+        "events": [
+          {
+            "at": 96.20000000018626,
+            "cmd": "inspect",
+            "custom": false,
+            "language": "SQL"
+          },
+          {
+            "at": 1860.1000000000931,
+            "stage": "fields"
+          },
+          {
+            "at": 1860.2000000001863,
+            "cmd": "plan"
+          },
+          {
+            "at": 1878.3000000002794,
+            "stage": "planned"
+          },
+          {
+            "at": 2119.2000000001863,
+            "cmd": "compile"
+          },
+          {
+            "at": 2121.7000000001863,
+            "stage": "sql"
+          },
+          {
+            "at": 2572.100000000093,
+            "cmd": "sql"
+          },
+          {
+            "at": 4975.700000000186,
+            "stage": "verify"
+          },
+          {
+            "at": 5251.899999999907,
+            "cmd": "verify"
+          },
+          {
+            "at": 5454.700000000186,
+            "stage": "result",
+            "rows": [
+              [
+                "All rows",
+                1899883,
+                100
+              ]
+            ]
+          }
+        ],
+        "logs": [
+          "07　Analysis complete",
+          "06　Checked against cleaned rows · Charges.csv · SUM Fee · Scope: All rows",
+          "05　Checking calculations",
+          "04　Running SQL · 1 of 1",
+          "03　Plan ready",
+          "02　Planning locally",
+          "01　Reading 1 cleaned sheet"
+        ],
+        "cards": [
+          "Checked against cleaned rows · 1 of 1 groups"
+        ],
+        "error": [],
+        "actual": [
+          [
+            1899883
+          ]
+        ],
+        "retries": 0,
+        "correct": true,
+        "verified": false
+      },
+      {
+        "id": "scale-100000",
+        "lang": "Python",
+        "q": "Total Fee",
+        "expected": [
+          [
+            1899883
+          ]
+        ],
+        "responses": [],
+        "ms": 6587.600000000093,
+        "heap": 45282565,
+        "firstDraftMs": null,
+        "events": [
+          {
+            "at": 76.79999999981374,
+            "cmd": "inspect",
+            "custom": false,
+            "language": "Python"
+          },
+          {
+            "at": 1276,
+            "stage": "fields"
+          },
+          {
+            "at": 1276.2000000001863,
+            "cmd": "plan"
+          },
+          {
+            "at": 1310.7999999998137,
+            "stage": "planned"
+          },
+          {
+            "at": 1551.2000000001863,
+            "cmd": "compile"
+          },
+          {
+            "at": 1551.7999999998137,
+            "stage": "python"
+          },
+          {
+            "at": 2003.6000000000931,
+            "cmd": "python"
+          },
+          {
+            "at": 5691.399999999907,
+            "stage": "verify"
+          },
+          {
+            "at": 5958.700000000186,
+            "cmd": "verify"
+          },
+          {
+            "at": 6104.700000000186,
+            "stage": "result",
+            "rows": [
+              [
+                "All rows",
+                1899883,
+                100
+              ]
+            ]
+          }
+        ],
+        "logs": [
+          "07　Analysis complete",
+          "06　Checked against cleaned rows · Charges.csv · SUM Fee · Scope: All rows",
+          "05　Checking calculations",
+          "04　Running Python",
+          "03　Plan ready",
+          "02　Planning locally",
+          "01　Reading 1 cleaned sheet"
+        ],
+        "cards": [
+          "Checked against cleaned rows · 1 of 1 groups"
+        ],
+        "error": [],
+        "actual": [
+          [
+            1899883
+          ]
+        ],
+        "retries": 0,
+        "correct": true,
+        "verified": false
+      }
+    ],
+    "inputs": [
+      "DockID,Lane,Freight,Crates,Shipped\n001,Amber,12,2,2025-04-01\n1,Blue,39,5,2025-04-06\n2024-1-2,Amber,24,,2025-04-08\n2024-01-02,Blue,19,3,2025-04-10\n001,Amber,42,7,2025-04-12\n1,Blue,11,,2025-04-18",
+      "DockID,District\n001,Hill\n1,Port\n2024-1-2,Hill\n2024-01-02,Port"
+    ],
+    "cases": [
+      [
+        "basic",
+        "Total Freight",
+        [
+          [
+            147
+          ]
+        ]
+      ],
+      [
+        "follow",
+        "Double that result.",
+        [
+          [
+            294
+          ]
+        ]
+      ],
+      [
+        "category",
+        "Sum Freight for Amber only",
+        [
+          [
+            78
+          ]
+        ]
+      ],
+      [
+        "multiple",
+        "Sum Freight where Lane = Amber and Freight > 20",
+        [
+          [
+            66
+          ]
+        ]
+      ],
+      [
+        "numeric",
+        "Sum Freight where Freight >= 24",
+        [
+          [
+            105
+          ]
+        ]
+      ],
+      [
+        "date",
+        "Sum Freight where Shipped >= 2025-04-10",
+        [
+          [
+            72
+          ]
+        ]
+      ],
+      [
+        "group",
+        "Total Freight by Lane",
+        [
+          [
+            "Amber",
+            78
+          ],
+          [
+            "Blue",
+            69
+          ]
+        ]
+      ],
+      [
+        "rank",
+        "Top 2 Freight values",
+        [
+          [
+            42
+          ],
+          [
+            39
+          ]
+        ]
+      ],
+      [
+        "missing",
+        "Count rows with missing Crates. Return one number.",
+        [
+          [
+            2
+          ]
+        ]
+      ],
+      [
+        "identifier",
+        "Count distinct DockID strings. Return one number.",
+        [
+          [
+            4
+          ]
+        ]
+      ],
+      [
+        "multi",
+        "Sum Freight by Lane, then calculate the range",
+        [
+          [
+            9
+          ]
+        ]
+      ],
+      [
+        "repair",
+        "What is the sum of the two largest Freight values?",
+        [
+          [
+            81
+          ]
+        ]
+      ],
+      [
+        "ambiguous",
+        "Which one is best?",
+        null
+      ],
+      [
+        "unsupported",
+        "Calculate the exact freight billed next year without assumptions.",
+        null
+      ],
+      [
+        "join",
+        "Total Freight by District",
+        [
+          [
+            "Hill",
+            78
+          ],
+          [
+            "Port",
+            69
+          ]
+        ]
+      ]
+    ],
+    "hardware": {
+      "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "webgpu": true,
+      "adapter": false
+    },
+    "selectionMs": 1494,
+    "imports": [
+      {
+        "n": 100,
+        "sum": 1783,
+        "bytes": 672,
+        "importMs": 1287
+      },
+      {
+        "n": 1000,
+        "sum": 18983,
+        "bytes": 7655,
+        "importMs": 1197
+      },
+      {
+        "n": 10000,
+        "sum": 189875,
+        "bytes": 86462,
+        "importMs": 1425
+      },
+      {
+        "n": 100000,
+        "sum": 1899883,
+        "bytes": 964575,
+        "importMs": 2455
+      }
+    ]
+  },
+  "inspect": {
+    "mode": "inspect",
+    "model": "qwen2.5-coder:1.5b",
+    "site": "http://127.0.0.1:1438",
+    "os": "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "ram": 10452434944,
+    "network": [],
+    "runs": [],
+    "inputs": [
+      "DockID,Lane,Freight,Crates,Shipped\n001,Amber,12,2,2025-04-01\n1,Blue,39,5,2025-04-06\n2024-1-2,Amber,24,,2025-04-08\n2024-01-02,Blue,19,3,2025-04-10\n001,Amber,42,7,2025-04-12\n1,Blue,11,,2025-04-18",
+      "DockID,District\n001,Hill\n1,Port\n2024-1-2,Hill\n2024-01-02,Port"
+    ],
+    "cases": [
+      [
+        "basic",
+        "Total Freight",
+        [
+          [
+            147
+          ]
+        ]
+      ],
+      [
+        "follow",
+        "Double that result.",
+        [
+          [
+            294
+          ]
+        ]
+      ],
+      [
+        "category",
+        "Sum Freight for Amber only",
+        [
+          [
+            78
+          ]
+        ]
+      ],
+      [
+        "multiple",
+        "Sum Freight where Lane = Amber and Freight > 20",
+        [
+          [
+            66
+          ]
+        ]
+      ],
+      [
+        "numeric",
+        "Sum Freight where Freight >= 24",
+        [
+          [
+            105
+          ]
+        ]
+      ],
+      [
+        "date",
+        "Sum Freight where Shipped >= 2025-04-10",
+        [
+          [
+            72
+          ]
+        ]
+      ],
+      [
+        "group",
+        "Total Freight by Lane",
+        [
+          [
+            "Amber",
+            78
+          ],
+          [
+            "Blue",
+            69
+          ]
+        ]
+      ],
+      [
+        "rank",
+        "Top 2 Freight values",
+        [
+          [
+            42
+          ],
+          [
+            39
+          ]
+        ]
+      ],
+      [
+        "missing",
+        "Count rows with missing Crates. Return one number.",
+        [
+          [
+            2
+          ]
+        ]
+      ],
+      [
+        "identifier",
+        "Count distinct DockID strings. Return one number.",
+        [
+          [
+            4
+          ]
+        ]
+      ],
+      [
+        "multi",
+        "Sum Freight by Lane, then calculate the range",
+        [
+          [
+            9
+          ]
+        ]
+      ],
+      [
+        "repair",
+        "What is the sum of the two largest Freight values?",
+        [
+          [
+            81
+          ]
+        ]
+      ],
+      [
+        "ambiguous",
+        "Which one is best?",
+        null
+      ],
+      [
+        "unsupported",
+        "Calculate the exact freight billed next year without assumptions.",
+        null
+      ],
+      [
+        "join",
+        "Total Freight by District",
+        [
+          [
+            "Hill",
+            78
+          ],
+          [
+            "Port",
+            69
+          ]
+        ]
+      ]
+    ],
+    "hardware": {
+      "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "webgpu": true,
+      "adapter": false
+    },
+    "inspection": {
+      "ms": 15999,
+      "bytes": 10645658,
+      "profile": [
+        "1,000,000",
+        "2",
+        "0",
+        "0"
+      ],
+      "notice": "Remove large read-only files before asking a question. Use Data to inspect them."
+    }
+  },
+  "cpu5b": {
+    "mode": "cpu",
+    "model": "1.5B",
+    "site": "http://127.0.0.1:3000",
+    "os": "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "ram": 10452434944,
+    "network": [],
+    "runs": [],
+    "inputs": [
+      "DockID,Lane,Freight,Crates,Shipped\n001,Amber,12,2,2025-04-01\n1,Blue,39,5,2025-04-06\n2024-1-2,Amber,24,,2025-04-08\n2024-01-02,Blue,19,3,2025-04-10\n001,Amber,42,7,2025-04-12\n1,Blue,11,,2025-04-18",
+      "DockID,District\n001,Hill\n1,Port\n2024-1-2,Hill\n2024-01-02,Port"
+    ],
+    "cases": [
+      [
+        "basic",
+        "Total Freight",
+        [
+          [
+            147
+          ]
+        ]
+      ],
+      [
+        "follow",
+        "Double that result.",
+        [
+          [
+            294
+          ]
+        ]
+      ],
+      [
+        "category",
+        "Sum Freight for Amber only",
+        [
+          [
+            78
+          ]
+        ]
+      ],
+      [
+        "multiple",
+        "Sum Freight where Lane = Amber and Freight > 20",
+        [
+          [
+            66
+          ]
+        ]
+      ],
+      [
+        "numeric",
+        "Sum Freight where Freight >= 24",
+        [
+          [
+            105
+          ]
+        ]
+      ],
+      [
+        "date",
+        "Sum Freight where Shipped >= 2025-04-10",
+        [
+          [
+            72
+          ]
+        ]
+      ],
+      [
+        "group",
+        "Total Freight by Lane",
+        [
+          [
+            "Amber",
+            78
+          ],
+          [
+            "Blue",
+            69
+          ]
+        ]
+      ],
+      [
+        "rank",
+        "Top 2 Freight values",
+        [
+          [
+            42
+          ],
+          [
+            39
+          ]
+        ]
+      ],
+      [
+        "missing",
+        "Count rows with missing Crates. Return one number.",
+        [
+          [
+            2
+          ]
+        ]
+      ],
+      [
+        "identifier",
+        "Count distinct DockID strings. Return one number.",
+        [
+          [
+            4
+          ]
+        ]
+      ],
+      [
+        "multi",
+        "Sum Freight by Lane, then calculate the range",
+        [
+          [
+            9
+          ]
+        ]
+      ],
+      [
+        "repair",
+        "What is the sum of the two largest Freight values?",
+        [
+          [
+            81
+          ]
+        ]
+      ],
+      [
+        "ambiguous",
+        "Which one is best?",
+        null
+      ],
+      [
+        "unsupported",
+        "Calculate the exact freight billed next year without assumptions.",
+        null
+      ],
+      [
+        "join",
+        "Total Freight by District",
+        [
+          [
+            "Hill",
+            78
+          ],
+          [
+            "Port",
+            69
+          ]
+        ]
+      ]
+    ],
+    "hardware": {
+      "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "webgpu": true,
+      "adapter": false
+    },
+    "stop": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Settings', exact: true })\u001b[22m\n"
+  },
+  "notes": {
+    "direct": "Offline generation deadline, no submitted program. Other cases NOT TESTED.",
+    "cpu5b": "Direct 1.5B setup failed before inference. NOT TESTED.",
+    "privacy": "Browser chat observation only. Server egress NOT TESTED.",
+    "memory": "Sampled aggregate RSS and cgroup charge. No GPU measurement.",
+    "guided": "Non-AI controls. Custom verification flags inapplicable.",
+    "timeouts": "No final result. Unattempted IDs are NOT TESTED.",
+    "model": "Real local inference, no provider mocks. Separate controls excluded."
+  }
+}

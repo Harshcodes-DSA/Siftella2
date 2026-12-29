@@ -1,0 +1,189 @@
+Siftella Phase 5.4 | Chromium web build | Ollama CPU | Qwen2.5 Coder 7B
+Real responses, no injection. Separate browser pages. Reference computed from CSVs in scripts/check-qwen54.mjs.
+Before fixes, SQL used invalid names. Python skipped the accounts table and returned zero. The log below records the corrected build.
+Reference 172 25159
+SQL Join invoices to accounts by AccountID. For Paid invoices from Gold tier accounts only, sum Gross minus Refund. Return one number.
+qwen2.5-coder:7b 2026-12-24T15:58:35.061903591Z {
+  "plan": "Sum Gross minus Refund for Paid invoices from Gold tier accounts",
+  "sql": "SELECT SUM(t0.c2 - t0.c3) AS Total FROM t0 JOIN t1 ON t0.c1 = t1.c0 WHERE t0.c4 = 'Paid' AND t1.c1 = 'Gold'",
+  "check": "SELECT SUM(t0.c2 - t0.c3) AS Total FROM t0 JOIN t1 ON t0.c1 = t1.c0 WHERE t0.c4 = 'Paid' AND t1.c1 = 'Gold'"
+}
+qwen2.5-coder:7b 2026-12-24T16:00:22.661706565Z {"plan":"Sum Gross minus Refund for Paid invoices from Gold tier accounts","sql":"SELECT SUM(t0.c2 - t0.c3) AS Total FROM t0 JOIN t1 ON t0.c1 = t1.c0 WHERE t0.c4 = 'Paid' AND t1.c1 = 'Gold'","check":"SELECT SUM(CASE WHEN t0.c4 = 'Paid' AND t1.c1 = 'Gold' THEN t0.c2 - t0.c3 ELSE 0 END) AS Total FROM t0 JOIN t1 ON t0.c1 = t1.c0"}
+Live
+workspace
+Edit question
+
+Join invoices to accounts by AccountID. For Paid invoices from Gold tier accounts only, sum Gross minus Refund. Return one number.
+
+Possible file matches (1)
+Analysis complete
+Sum Gross minus Refund for Paid invoices from Gold tier accounts
+Code
+Results
+Sum Gross minus Refund for Paid invoices from Gold tier accounts
+Total
+25,159
+SQL calculations agree · Review both for intent
+Activity · 12 events
+
+12　Analysis complete
+
+11　Verified · Sum Gross minus Refund for Paid invoices from Gold tier accounts
+
+10　Comparing calculations
+
+09　Running read-only SQL
+
+08　Plan ready
+
+07　Correcting generated code
+
+06　Retrying · The verification query repeats the input query. Use a separate calculation.
+
+05　Running read-only SQL
+
+04　Plan ready
+
+03　Writing SQL with qwen2.5-coder:7b
+
+02　Possible match · t0.c1 ↔ t1.c0 · many to one · 39 shared keys · 0/1 unmatched rows
+
+01　Reading 2 cleaned sheets
+analysis.sql
+SELECT SUM(t0.c2 - t0.c3) AS Total FROM t0 JOIN t1 ON t0.c1 = t1.c0 WHERE t0.c4 = 'Paid' AND t1.c1 = 'Gold'
+verify.sql
+SELECT SUM(CASE WHEN t0.c4 = 'Paid' AND t1.c1 = 'Gold' THEN t0.c2 - t0.c3 ELSE 0 END) AS Total FROM t0 JOIN t1 ON t0.c1 = t1.c0
+PASS SQL 25159
+SQL Double that result.
+qwen2.5-coder:7b 2026-12-24T16:01:06.599275353Z {
+  "plan": "Double the result",
+  "sql": "SELECT c0 * 2 AS Total FROM prev",
+  "check": "SELECT SUM(c0 * 2) AS Total FROM prev"
+}
+Live
+workspace
+Edit question
+
+Double that result.
+
+Previous questions (1)
+Possible file matches (1)
+Analysis complete
+Double the result
+Code
+Results
+Double the result
+Total
+50,318
+SQL calculations agree · Checked against previous result
+Activity · 9 events
+
+09　Analysis complete
+
+08　Verified · Double the result
+
+07　Comparing calculations
+
+06　Running read-only SQL
+
+05　Plan ready
+
+04　Writing SQL with qwen2.5-coder:7b
+
+03　Possible match · t0.c1 ↔ t1.c0 · many to one · 39 shared keys · 0/1 unmatched rows
+
+02　Continuing · Join invoices to accounts by AccountID. For Paid invoices from Gold tier accounts only, sum Gross minus Refund. Return one number.
+
+01　Reading 2 cleaned sheets
+analysis.sql
+SELECT c0 * 2 AS Total FROM prev
+verify.sql
+SELECT SUM(c0 * 2) AS Total FROM prev
+PASS SQL 50318
+Python Join invoices to accounts by AccountID. For Paid invoices from Gold tier accounts only, sum Gross minus Refund. Return one number.
+qwen2.5-coder:7b 2026-12-24T16:03:12.812940333Z {"plan":"Sum Gross minus Refund for Paid invoices from Gold tier accounts only","python":"result = sum(row0[2] - row0[3] for row0 in tables[0] if row0[4] == 'Paid' and any(row1[0] == row0[1] and row1[1] == 'Gold' for row1 in tables[1]))","check":"total = 0\nfor row0 in tables[0]:\n    if row0[4] == 'Paid':\n        for row1 in tables[1]:\n            if row1[0] == row0[1] and row1[1] == 'Gold':\n                total += row0[2] - row0[3]\nresult = [total]"}
+Live
+workspace
+Edit question
+
+Join invoices to accounts by AccountID. For Paid invoices from Gold tier accounts only, sum Gross minus Refund. Return one number.
+
+Possible file matches (1)
+Analysis complete
+Sum Gross minus Refund for Paid invoices from Gold tier accounts only
+Code
+Results
+Sum Gross minus Refund for Paid invoices from Gold tier accounts only
+Result
+25,159
+Python calculations agree · Review both for intent
+Activity · 8 events
+
+08　Analysis complete
+
+07　Verified · Sum Gross minus Refund for Paid invoices from Gold tier accounts only
+
+06　Comparing calculations
+
+05　Running generated Python
+
+04　Plan ready
+
+03　Writing Python with qwen2.5-coder:7b
+
+02　Possible match · t0.c1 ↔ t1.c0 · many to one · 39 shared keys · 0/1 unmatched rows
+
+01　Reading 2 cleaned sheets
+analysis.py
+result = sum(row0[2] - row0[3] for row0 in tables[0] if row0[4] == 'Paid' and any(row1[0] == row0[1] and row1[1] == 'Gold' for row1 in tables[1]))
+verify.py
+total = 0
+for row0 in tables[0]:
+    if row0[4] == 'Paid':
+        for row1 in tables[1]:
+            if row1[0] == row0[1] and row1[1] == 'Gold':
+                total += row0[2] - row0[3]
+result = [total]
+PASS Python 25159
+Python Double that result.
+qwen2.5-coder:7b 2026-12-24T16:03:57.996458602Z {"plan":"Double the result","python":"result = [[prev[0][0] * 2]]","check":"result = [[prev[0][0] + prev[0][0]]]"}
+Live
+workspace
+Edit question
+
+Double that result.
+
+Previous questions (1)
+Possible file matches (1)
+Analysis complete
+Double the result
+Code
+Results
+Double the result
+Result
+50,318
+Python calculations agree · Checked against previous result
+Activity · 9 events
+
+09　Analysis complete
+
+08　Verified · Double the result
+
+07　Comparing calculations
+
+06　Running generated Python
+
+05　Plan ready
+
+04　Writing Python with qwen2.5-coder:7b
+
+03　Possible match · t0.c1 ↔ t1.c0 · many to one · 39 shared keys · 0/1 unmatched rows
+
+02　Continuing · Join invoices to accounts by AccountID. For Paid invoices from Gold tier accounts only, sum Gross minus Refund. Return one number.
+
+01　Reading 2 cleaned sheets
+analysis.py
+result = [[prev[0][0] * 2]]
+verify.py
+result = [[prev[0][0] + prev[0][0]]]
+PASS Python 50318
